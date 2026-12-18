@@ -30,7 +30,7 @@ export function setAiForceFallback(disabled: boolean): void {
   forceFallback = disabled;
 }
 
-/** Cloudflare Workers AI (free daily allocation) — used when CLOUDFLARE_ACCOUNT_ID + CLOUDFLARE_AI_TOKEN are set. */
+/** Cloudflare Workers AI (free daily allocation) — used when CLOUDFLARE_ACCOUNT_ID + CLOUDFLARE_AI_TOKEN are set (Vercel env). */
 function cloudflareConfigured(): boolean {
   return !!process.env.CLOUDFLARE_ACCOUNT_ID && !!process.env.CLOUDFLARE_AI_TOKEN;
 }
