@@ -3,6 +3,7 @@ import { enforceNonDiagnostic } from "./guardrails/nonDiagnosticFilter";
 import { validateReportQuality } from "./reportQualityValidator";
 import { resolveModelConfig, type AIModelConfig } from "./modelConfig";
 import { bucketConfidence } from "./confidence";
+import { getFallbackPack, levelOf, type FallbackPack } from "./fallbackContent";
 import { compilePrompt, resolvedLanguage, sectionObjectiveFor, type AssessmentPersona, type ReportLanguage } from "./promptEngine";
 
 export interface ReportSectionSpec {
@@ -48,6 +49,9 @@ const GENERIC_PERSONA: AssessmentPersona = {
  * a raw open-text answer. See docs/ARCHITECTURE.md §7.
  */
 export interface ReportContext {
+  /** Lets the no-AI fallback use hand-written text for this assessment, when it has some. */
+  assessmentSlug?: string;
+  primaryProfileKey?: string;
   assessmentName: string;
   assessmentVersion: number;
   primaryProfileName: string;
@@ -118,6 +122,12 @@ const REPORT_MODULE_INSTRUCTIONS =
 /** Deterministic fallback for the 4-6 reflection questions — parameterized by this session's own top dimension/tension/contradiction, never generic filler. */
 function buildFallbackReflectionQuestions(context: ReportContext): string[] {
   const sorted = Object.entries(context.dimensionScores).sort((a, b) => b[1] - a[1]);
+  const authored = getFallbackPack(context.assessmentSlug, resolvedLanguage(context.language));
+  if (authored) {
+    const topKey = sorted[0]?.[0];
+    const topLabel = topKey ? humanize(topKey, context.dimensionLabels) : context.primaryProfileName;
+    return authored.t.reflectionQuestions(topLabel, context.tensions[0]?.label).slice(0, 6);
+  }
   const top = sorted[0] ? humanize(sorted[0][0], context.dimensionLabels).toLowerCase() : "this pattern";
   const bottom = sorted[sorted.length - 1] ? humanize(sorted[sorted.length - 1][0], context.dimensionLabels).toLowerCase() : null;
   const topTension = context.tensions[0];
@@ -362,7 +372,54 @@ async function retryFlaggedSections(
  * generateReport()); a non-English fallback is a known limitation until a
  * template is authored per language.
  */
+function buildAuthoredSections(context: ReportContext, pack: FallbackPack): GeneratedReportSection[] {
+  const sorted = Object.entries(context.dimensionScores).sort((a, b) => b[1] - a[1]);
+  const top = sorted[0];
+  const topLabel = top ? humanize(top[0], context.dimensionLabels) : context.primaryProfileName;
+  const profile = context.primaryProfileKey ? pack.profiles[context.primaryProfileKey] : undefined;
+  const topTension = context.tensions[0];
+  const topContradiction = context.contradictions[0];
+
+  const bodyFor = (key: string): string | undefined => {
+    const dim = pack.sectionDimension[key];
+    if (dim && context.dimensionScores[dim] !== undefined) {
+      return pack.dims[dim]?.[levelOf(context.dimensionScores[dim])];
+    }
+    switch (key) {
+      case "signature":
+        return pack.t.signature(context.primaryProfileName, context.primaryProfileDescription);
+      case "dominant_pattern":
+        return top ? pack.t.dominant(context.primaryProfileName, topLabel, Math.round(top[1])) : undefined;
+      case "strengths":
+        return profile?.strengths;
+      case "friction_points":
+        return profile?.friction;
+      case "misunderstood_aspects":
+        return profile?.misunderstood;
+      case "inner_tension":
+        if (topTension) return pack.t.tension(topTension.label) + (topContradiction ? " " + pack.t.contradiction(topContradiction.label) : "");
+        return topContradiction ? pack.t.contradiction(topContradiction.label) : pack.t.noTension;
+      case "reflection":
+        return pack.t.reflection(topLabel);
+      case "final_note":
+        return pack.t.finalNote(context.primaryProfileName);
+      default:
+        return undefined;
+    }
+  };
+
+  return context.sections.map((spec) => ({
+    key: spec.key,
+    title: spec.title,
+    body: bodyFor(spec.key) ?? context.primaryProfileDescription,
+    aiGenerated: false,
+  }));
+}
+
 function buildFallbackSections(context: ReportContext): GeneratedReportSection[] {
+  const authored = getFallbackPack(context.assessmentSlug, resolvedLanguage(context.language));
+  if (authored) return buildAuthoredSections(context, authored);
+
   const entries = Object.entries(context.dimensionScores);
   const sorted = [...entries].sort((a, b) => b[1] - a[1]);
   const top = sorted[0];

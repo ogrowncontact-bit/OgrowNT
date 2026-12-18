@@ -6,6 +6,7 @@ import { renderReportDeliveryEmail, renderPurchaseConfirmationEmail } from "@inn
 import { dimensionPool } from "@inner/content/dimensions";
 import { getAssessmentConfig } from "./assessments";
 import { isLang } from "./i18n/lang";
+import { localizedDimensionLabel } from "./i18n/content";
 import { getEmailProvider } from "./email";
 import { storeReportPdf } from "./reportStorage";
 import { track } from "./analytics";
@@ -22,7 +23,7 @@ import { getEmergencyControls, applyAiForceFallback } from "./emergencyControls"
 // module realm, not just once globally via instrumentation.ts.
 ensureAiTelemetryRegistered();
 
-const dimensionLabels = Object.fromEntries(dimensionPool.map((d) => [d.key, d.label]));
+const englishDimensionLabels = Object.fromEntries(dimensionPool.map((d) => [d.key, d.label]));
 
 function appBaseUrl(): string {
   return getSiteUrl();
@@ -46,6 +47,10 @@ export async function completeOrder(orderId: string): Promise<void> {
   const session = order.assessmentSession;
   const config = await getAssessmentConfig(session.sourceSlug, isLang(order.language) ? order.language : "en");
   if (!config) throw new Error(`Unknown assessment for order ${orderId}`);
+  const orderLang = isLang(order.language) ? order.language : "en";
+  const dimensionLabels = Object.fromEntries(
+    Object.entries(englishDimensionLabels).map(([k, v]) => [k, localizedDimensionLabel(config.slug, orderLang, k, v)])
+  );
   const assessmentRow = await prisma.assessment.findUniqueOrThrow({ where: { id: session.assessmentId }, select: { releaseVersion: true } });
 
   const existingReport = await prisma.report.findUnique({ where: { orderId: order.id } });
@@ -131,6 +136,8 @@ export async function completeOrder(orderId: string): Promise<void> {
     await applyAiForceFallback();
 
     const reportContext: ReportContext = {
+      assessmentSlug: config.slug,
+      primaryProfileKey: primary.key,
       assessmentName: config.name,
       assessmentVersion: config.version,
       primaryProfileName: primary.name,
