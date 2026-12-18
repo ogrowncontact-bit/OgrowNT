@@ -5,7 +5,6 @@ import { Screen, Button } from "@inner/ui";
 import { getAssessmentConfig } from "@/lib/assessments";
 import { readAnonymousSessionId } from "@/lib/anonymousSession";
 import { track } from "@/lib/analytics";
-import { formatPrice } from "@/lib/money";
 import { getPremiumPreviewItems, TRUST_POINTS } from "@/lib/landingContent";
 import { AbandonmentFeedbackForm } from "@/components/AbandonmentFeedbackForm";
 
@@ -36,7 +35,6 @@ export default async function PaywallPage({
   const profileResult = await prisma.profileResult.findUnique({ where: { assessmentSessionId: id } });
   const primary = profileResult ? config.profiles.find((p) => p.key === profileResult.primaryProfileKey) : undefined;
 
-  const price = config.pricing.individual;
   const previewItems = getPremiumPreviewItems(config);
 
   await track({
@@ -53,9 +51,7 @@ export default async function PaywallPage({
           <Button>
             {paymentFailed
               ? "Try Again"
-              : price
-                ? `See a Preview — ${formatPrice(price.amountCents, price.currency)}`
-                : "See a Preview"}
+              : "See a Free Preview of Your Report"}
           </Button>
         </Link>
       }

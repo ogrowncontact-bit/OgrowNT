@@ -72,7 +72,7 @@ export default async function ReportPreviewPage({ params }: { params: Promise<{ 
           {
             key: "tension_preview",
             title: "A Tension Worth Noticing",
-            body: topTension.label,
+            body: `There's a real pull in your answers between ${topTension.label}. Most people with this pattern feel it without ever naming it — your full report shows where it comes from and what it changes in your relationships.`,
             aiGenerated: false,
             role: "tension",
           } satisfies ReportDocumentSection,
@@ -112,8 +112,9 @@ export default async function ReportPreviewPage({ params }: { params: Promise<{ 
       <div className={`${CARD} mt-8`}>
         <p className={EYEBROW}>Still locked</p>
         <p className="text-[14px] leading-relaxed text-[var(--inner-ink-soft)]">
-          {previewItems.length} more section{previewItems.length === 1 ? "" : "s"} — including {previewItems.slice(0, 3).join(", ")}
-          {previewItems.length > 3 ? ", and more" : ""} — unlock with your full report.
+          {previewItems.length} more section{previewItems.length === 1 ? " is" : "s are"} waiting for you — including{" "}
+          {previewItems.slice(0, 3).join(", ")}
+          {previewItems.length > 3 ? ", and more" : ""}. Delivered instantly, on this page and as a PDF.
         </p>
       </div>
     </Screen>

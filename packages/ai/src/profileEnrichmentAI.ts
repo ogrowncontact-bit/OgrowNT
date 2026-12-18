@@ -207,7 +207,7 @@ function deterministicFallback(params: EnrichProfileParams): ProfileEnrichment {
   if (strongest) {
     insights.push({
       type: "strength",
-      text: `Your responses suggest real strength in ${strongest.label.toLowerCase()}.`,
+      text: `${strongest.label} stands out clearly in your answers. It is one of the things people close to you can rely on most — even on days you don't notice it yourself.`,
       confidence: strongest.confidence,
     });
   }
