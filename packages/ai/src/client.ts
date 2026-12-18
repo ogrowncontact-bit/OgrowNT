@@ -91,7 +91,9 @@ const CF_QUALITY_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
 
 /** Same contract as the Claude path: one JSON object matching params.inputSchema, or { ok: false }. */
 async function callCloudflare<T>(params: CallStructuredParams): Promise<StructuredResult<T>> {
-  const isFast = /haiku/i.test(params.model);
+  // The small model only handles internal tagging (questionAI / responseAI); anything a customer reads
+  // (free result insight, observations, report) uses the large one — the small one's PT/ES is too rough.
+  const isFast = params.module === "questionAI" || params.module === "responseAI";
   const model = (isFast ? process.env.CLOUDFLARE_AI_FAST_MODEL : process.env.CLOUDFLARE_AI_MODEL) || (isFast ? CF_FAST_MODEL : CF_QUALITY_MODEL);
   const start = Date.now();
   const requestedTokens = params.maxTokens ?? 512;
