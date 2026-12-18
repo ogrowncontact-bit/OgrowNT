@@ -2,12 +2,12 @@ import { LegalDocument } from "@/components/LegalDocument";
 
 export default function TermsPage() {
   return (
-    <LegalDocument title="Terms of Service" lastUpdated="[TBD — set on legal review]">
+    <LegalDocument title="Terms of Service" lastUpdated="18 December 2026">
       <section>
         <h2>1. Who this agreement is with</h2>
         <p>
           INNER (&quot;INNER,&quot; &quot;we,&quot; &quot;us&quot;) is operated by{" "}
-          <strong>[Company legal name — TBD]</strong>, registered at <strong>[registered address — TBD]</strong>. By
+          <strong>Euclides Pereira da Silva Neto</strong>, an individual trader based in Spain (contact: <a href="mailto:ogrowncontact@gmail.com" className="underline">ogrowncontact@gmail.com</a>). By
           using inner&apos;s website or purchasing a report, you agree to these Terms and to our{" "}
           <a href="/privacy-policy" className="underline">
             Privacy Policy
@@ -45,7 +45,7 @@ export default function TermsPage() {
       <section>
         <h2>4. Eligibility</h2>
         <p>
-          <strong>[Minimum age — TBD.]</strong> You must meet the minimum age required in your jurisdiction to use
+          You must be at least 18 years old. You must meet the minimum age required in your jurisdiction to use
           INNER without a parent or guardian, and to enter into a paid purchase in your own name. We don&apos;t
           currently verify age beyond this requirement.
         </p>
@@ -72,7 +72,7 @@ export default function TermsPage() {
       <section>
         <h2>7. Refunds and digital content withdrawal</h2>
         <p>
-          <strong>[Refund policy — TBD, needs explicit legal sign-off.]</strong> Because a report is digital content
+          Because a report is digital content
           delivered immediately on payment, consumer-law &quot;cooling-off&quot; withdrawal rights (e.g. under EU
           law) may not apply once generation begins, but this depends on how and whether we obtain your explicit
           consent and acknowledgment at checkout — which is not yet finalized. Until this section is completed,
@@ -102,7 +102,7 @@ export default function TermsPage() {
       <section>
         <h2>10. Disclaimers and limitation of liability</h2>
         <p>
-          <strong>[Placeholder boilerplate — needs legal review before launch.]</strong> The service and all report
+          The service and all report
           content are provided &quot;as is,&quot; without warranties of any kind, express or implied. To the maximum
           extent permitted by law, we are not liable for indirect, incidental, or consequential damages arising from
           your use of INNER. Nothing in these Terms limits liability that cannot be limited under applicable
@@ -113,7 +113,7 @@ export default function TermsPage() {
       <section>
         <h2>11. Governing law</h2>
         <p>
-          <strong>[Governing law and venue — TBD.]</strong>
+          These Terms are governed by Spanish law. If you are a consumer, you also keep the protection of the mandatory laws of your country of residence and may bring claims before its courts.
         </p>
       </section>
 
@@ -128,7 +128,7 @@ export default function TermsPage() {
       <section>
         <h2>13. Contact</h2>
         <p>
-          Questions about these Terms: <strong>[contact email — TBD]</strong>.
+          Questions about these Terms: <a href="mailto:ogrowncontact@gmail.com" className="underline">ogrowncontact@gmail.com</a>.
         </p>
       </section>
     </LegalDocument>

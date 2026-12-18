@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function RefundPage() {
   return (
-    <LegalDocument title="Refund Policy" lastUpdated="[TBD — set on legal review]">
+    <LegalDocument title="Refund Policy" lastUpdated="18 December 2026">
       <section>
         <h2>1. Digital content, delivered immediately</h2>
         <p>
@@ -24,7 +24,7 @@ export default function RefundPage() {
       <section>
         <h2>2. When we do issue a refund</h2>
         <p>
-          <strong>[Refund eligibility criteria — TBD, needs explicit legal sign-off.]</strong> Today, refund requests
+          Refund requests
           are reviewed and handled at our discretion — for example, a duplicate charge, a report that failed to
           generate, or a genuine payment error. Contact us using the details below and we&apos;ll look into it.
         </p>
@@ -42,7 +42,7 @@ export default function RefundPage() {
       <section>
         <h2>4. Contact</h2>
         <p>
-          Questions about a charge or a refund: <strong>[contact email — TBD]</strong>.
+          Questions about a charge or a refund: <a href="mailto:ogrowncontact@gmail.com" className="underline">ogrowncontact@gmail.com</a>.
         </p>
       </section>
     </LegalDocument>

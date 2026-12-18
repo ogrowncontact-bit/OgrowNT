@@ -2,12 +2,11 @@ import { LegalDocument } from "@/components/LegalDocument";
 
 export default function PrivacyPolicyPage() {
   return (
-    <LegalDocument title="Privacy Policy" lastUpdated="[TBD — set on legal review]">
+    <LegalDocument title="Privacy Policy" lastUpdated="18 December 2026">
       <section>
         <h2>1. Who we are</h2>
         <p>
-          INNER is operated by <strong>[Company legal name — TBD]</strong>, registered at{" "}
-          <strong>[registered address — TBD]</strong>, the data controller for the personal data described below.
+          INNER is operated by <strong>Euclides Pereira da Silva Neto</strong>, an individual trader based in Spain (contact: <a href="mailto:ogrowncontact@gmail.com" className="underline">ogrowncontact@gmail.com</a>), the data controller for the personal data described below.
         </p>
       </section>
 
@@ -77,7 +76,7 @@ export default function PrivacyPolicyPage() {
             <strong>Anthropic</strong> — AI generation of adaptive questions and report content (Section 3).
           </li>
           <li>
-            <strong>[Hosting / infrastructure provider — TBD]</strong> — running the application and database.
+            <strong>Vercel</strong> — running the application and database.
           </li>
         </ul>
         <p>We do not sell your personal data.</p>
@@ -118,7 +117,7 @@ export default function PrivacyPolicyPage() {
       <section>
         <h2>9. Children</h2>
         <p>
-          <strong>[Minimum age — TBD, see Terms of Service Section 4.]</strong> INNER is not directed at children,
+          INNER is intended for people aged 18 and over. INNER is not directed at children,
           and we do not knowingly collect personal data from anyone below the applicable minimum age.
         </p>
       </section>
@@ -126,7 +125,7 @@ export default function PrivacyPolicyPage() {
       <section>
         <h2>10. International data transfers</h2>
         <p>
-          <strong>[TBD — depends on final hosting/processor locations and applicable safeguards.]</strong>
+          Some of the processors listed in Section 5 may process data outside the European Economic Area, including in the United States. Where they do, the transfer relies on safeguards recognised under EU law, such as the EU Standard Contractual Clauses or the EU–US Data Privacy Framework.
         </p>
       </section>
 
@@ -141,7 +140,7 @@ export default function PrivacyPolicyPage() {
       <section>
         <h2>12. Contact</h2>
         <p>
-          Questions about this policy, or about your data: <strong>[contact email — TBD]</strong>.
+          Questions about this policy, or about your data: <a href="mailto:ogrowncontact@gmail.com" className="underline">ogrowncontact@gmail.com</a>.
         </p>
       </section>
     </LegalDocument>

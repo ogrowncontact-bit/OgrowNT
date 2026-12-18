@@ -2,7 +2,7 @@ import { LegalDocument } from "@/components/LegalDocument";
 
 export default function CookiesPage() {
   return (
-    <LegalDocument title="Cookie Policy" lastUpdated="[TBD — set on legal review]">
+    <LegalDocument title="Cookie Policy" lastUpdated="18 December 2026">
       <section>
         <h2>1. What this page covers</h2>
         <p>
