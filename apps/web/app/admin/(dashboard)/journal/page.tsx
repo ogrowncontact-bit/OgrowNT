@@ -16,7 +16,7 @@ export default async function AdminJournalPage() {
         <h1 className="font-display text-[24px] text-[var(--inner-ink)]">Journal</h1>
         <Link
           href="/admin/journal/new"
-          className="rounded-[var(--inner-radius-md)] bg-[var(--inner-accent)] px-4 py-2 text-[14px] font-medium text-[var(--inner-accent-contrast)]"
+          className="rounded-[var(--inner-radius-pill)] bg-[var(--inner-accent)] px-4 py-2 text-[14px] font-medium text-[var(--inner-accent-contrast)]"
         >
           + New post
         </Link>

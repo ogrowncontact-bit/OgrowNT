@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { HeartCircles } from "@/components/HeartCircles";
 import type { AssessmentConfig } from "@inner/assessment-engine";
 import { Screen } from "@inner/ui";
 import { LandingViewTracker } from "@/components/LandingViewTracker";
@@ -61,6 +62,7 @@ export function AssessmentLandingTemplate({ slug, assessmentId, config, landingC
       <ScrollDepthTracker slug={slug} />
 
       {/* SECTION 1 — Hero */}
+      <HeartCircles className="mb-4" />
       <h1 className="font-display text-[34px] leading-[1.15] text-[var(--inner-ink)]">{headline}</h1>
       <p className="mt-5 text-[18px] leading-relaxed text-[var(--inner-ink-soft)]">{subheadline}</p>
       <p className="mt-6 text-sm text-[var(--inner-muted)]">

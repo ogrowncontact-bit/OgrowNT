@@ -1,25 +1,27 @@
-/* INNER design tokens — premium editorial, not SaaS-dashboard, not quiz-app.
-   Warm paper background, near-black ink, a single restrained accent.
-   See docs/ARCHITECTURE.md §9. */
+/* INNER design tokens — "romantic modern": blush paper, plum ink, one coral accent.
+   Chosen Dec 2026 to set INNER clearly apart from SoulWeave (cream + gold).
+   Contrast checked: ink 13:1, muted 5.3:1 on paper; white on accent 4.5:1. */
 
 :root {
-  --inner-ink: #1c1a17;
-  --inner-ink-soft: #4a453d;
-  --inner-muted: #635c4e; /* darkened from #78705f — that was 4.55:1 against --inner-paper, right at the WCAG AA line for the small text it's used for throughout; this is 6.15:1 */
-  --inner-paper: #faf6ef;
-  --inner-paper-dim: #f1eadd;
+  --inner-ink: #3b1f2b;
+  --inner-ink-soft: #5e3c4a;
+  --inner-muted: #7a5a68;
+  --inner-paper: #fbefea;
+  --inner-paper-dim: #f6dfd8;
   --inner-card: #ffffff;
-  --inner-line: #e6dcc8;
-  --inner-accent: #6f342a;
-  --inner-accent-soft: #c98f73;
-  --inner-accent-contrast: #fff7ef;
+  --inner-line: #f0d3cc;
+  --inner-accent: #d1434f;
+  --inner-accent-soft: #f6c9c4;
+  --inner-accent-contrast: #ffffff;
 
-  --inner-font-display: Georgia, "Iowan Old Style", "Palatino Linotype", ui-serif, serif;
-  --inner-font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif;
+  /* Fonts are loaded with next/font in apps/web/app/layout.tsx (DM Serif Display + DM Sans). */
+  --inner-font-display: var(--font-dm-serif), Georgia, ui-serif, serif;
+  --inner-font-body: var(--font-dm-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
 
-  --inner-radius-lg: 20px;
-  --inner-radius-md: 14px;
-  --inner-radius-sm: 10px;
+  --inner-radius-lg: 24px;
+  --inner-radius-md: 18px;
+  --inner-radius-sm: 12px;
+  --inner-radius-pill: 999px;
 
-  --inner-shadow-card: 0 1px 2px rgba(28, 26, 23, 0.04), 0 8px 24px rgba(28, 26, 23, 0.06);
+  --inner-shadow-card: 0 1px 2px rgba(59, 31, 43, 0.04), 0 10px 28px rgba(209, 67, 79, 0.08);
 }

@@ -63,7 +63,7 @@ export function AssessmentCTA({ slug, ctaState, label, lang = "en" }: { slug: st
       <Link
         href={ctaState.href}
         onClick={() => trackEvent("hero_cta_clicked", { slug, kind: ctaState.kind })}
-        className="block rounded-[var(--inner-radius-md)] bg-[var(--inner-accent)] px-6 py-4 text-center text-[16px] font-medium text-[var(--inner-accent-contrast)]"
+        className="block rounded-[var(--inner-radius-pill)] bg-[var(--inner-accent)] px-6 py-4 text-center text-[16px] font-medium text-[var(--inner-accent-contrast)]"
       >
         {displayLabel}
       </Link>

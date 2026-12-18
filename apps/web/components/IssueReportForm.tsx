@@ -89,7 +89,7 @@ export function IssueReportForm() {
           type="button"
           onClick={handleSubmit}
           disabled={!canSubmit}
-          className="rounded-[var(--inner-radius-md)] bg-[var(--inner-accent)] px-5 py-3 text-[14px] font-medium text-[var(--inner-accent-contrast)] disabled:opacity-50"
+          className="rounded-[var(--inner-radius-pill)] bg-[var(--inner-accent)] px-5 py-3 text-[14px] font-medium text-[var(--inner-accent-contrast)] disabled:opacity-50"
         >
           {submitting ? "Sending…" : "Send"}
         </button>

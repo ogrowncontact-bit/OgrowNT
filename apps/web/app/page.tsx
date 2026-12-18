@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { HeartCircles } from "@/components/HeartCircles";
 import Link from "next/link";
 import { Screen } from "@inner/ui";
 import { prisma } from "@inner/db";
@@ -87,6 +88,7 @@ export default async function Home() {
 
   return (
     <Screen align="top" eyebrow={<PublicNav lang={lang} />}>
+      <HeartCircles className="mb-4" />
       <h1 className="font-display text-[34px] leading-[1.15] text-[var(--inner-ink)]">{t.title}</h1>
       <p className="mt-5 text-[18px] leading-relaxed text-[var(--inner-ink-soft)]">{t.body}</p>
       <div className="mt-8">
@@ -97,7 +99,7 @@ export default async function Home() {
         ) : (
           <Link
             href="/explore"
-            className="block rounded-[var(--inner-radius-md)] bg-[var(--inner-accent)] px-6 py-4 text-center text-[16px] font-medium text-[var(--inner-accent-contrast)]"
+            className="block rounded-[var(--inner-radius-pill)] bg-[var(--inner-accent)] px-6 py-4 text-center text-[16px] font-medium text-[var(--inner-accent-contrast)]"
           >
             {t.seeAll}
           </Link>

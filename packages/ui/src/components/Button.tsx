@@ -6,7 +6,7 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 export function Button({ variant = "primary", className, ...props }: ButtonProps) {
   const base =
-    "w-full min-h-[52px] rounded-[var(--inner-radius-md)] px-6 text-[16px] font-medium tracking-wide transition-opacity duration-150 disabled:opacity-40";
+    "w-full min-h-[52px] rounded-[var(--inner-radius-pill)] px-6 text-[16px] font-medium tracking-wide transition-opacity duration-150 disabled:opacity-40";
   const styles =
     variant === "primary"
       ? "bg-[var(--inner-accent)] text-[var(--inner-accent-contrast)] active:opacity-90"

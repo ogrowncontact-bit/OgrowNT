@@ -43,7 +43,7 @@ export default function AboutPage() {
 
       <Link
         href="/explore"
-        className="mb-16 mt-10 block rounded-[var(--inner-radius-md)] bg-[var(--inner-accent)] px-6 py-4 text-center text-[16px] font-medium text-[var(--inner-accent-contrast)]"
+        className="mb-16 mt-10 block rounded-[var(--inner-radius-pill)] bg-[var(--inner-accent)] px-6 py-4 text-center text-[16px] font-medium text-[var(--inner-accent-contrast)]"
       >
         Explore Your First Discovery
       </Link>

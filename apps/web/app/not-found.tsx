@@ -7,7 +7,7 @@ export default function NotFound() {
       footer={
         <Link
           href="/explore"
-          className="block rounded-[var(--inner-radius-md)] bg-[var(--inner-accent)] px-6 py-4 text-center text-[16px] font-medium text-[var(--inner-accent-contrast)]"
+          className="block rounded-[var(--inner-radius-pill)] bg-[var(--inner-accent)] px-6 py-4 text-center text-[16px] font-medium text-[var(--inner-accent-contrast)]"
         >
           Explore all experiences
         </Link>

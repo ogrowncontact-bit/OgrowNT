@@ -178,7 +178,7 @@ function RecommendationCard({
         href={`/${recommendation.slug}`}
         fromAssessmentId={fromAssessmentId}
         toSlug={recommendation.slug}
-        className="mt-4 inline-block rounded-[var(--inner-radius-md)] bg-[var(--inner-accent)] px-5 py-3 text-[14px] font-medium text-[var(--inner-accent-contrast)]"
+        className="mt-4 inline-block rounded-[var(--inner-radius-pill)] bg-[var(--inner-accent)] px-5 py-3 text-[14px] font-medium text-[var(--inner-accent-contrast)]"
       >
         Explore {recommendation.name} →
       </RecommendationLink>

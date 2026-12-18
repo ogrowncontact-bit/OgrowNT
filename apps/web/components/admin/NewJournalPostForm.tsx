@@ -61,7 +61,7 @@ export function NewJournalPostForm() {
       <button
         type="submit"
         disabled={submitting}
-        className="rounded-[var(--inner-radius-md)] bg-[var(--inner-accent)] px-6 py-3 text-[15px] font-medium text-[var(--inner-accent-contrast)] disabled:opacity-40"
+        className="rounded-[var(--inner-radius-pill)] bg-[var(--inner-accent)] px-6 py-3 text-[15px] font-medium text-[var(--inner-accent-contrast)] disabled:opacity-40"
       >
         {submitting ? "Creating..." : "Create draft"}
       </button>

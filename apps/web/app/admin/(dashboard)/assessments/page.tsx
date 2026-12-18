@@ -17,7 +17,7 @@ export default async function AdminAssessmentsPage() {
         <h1 className="font-display text-[24px] text-[var(--inner-ink)]">Assessments</h1>
         <Link
           href="/admin/assessments/new"
-          className="rounded-[var(--inner-radius-md)] bg-[var(--inner-accent)] px-4 py-2 text-[14px] font-medium text-[var(--inner-accent-contrast)]"
+          className="rounded-[var(--inner-radius-pill)] bg-[var(--inner-accent)] px-4 py-2 text-[14px] font-medium text-[var(--inner-accent-contrast)]"
         >
           + New experience
         </Link>

@@ -1,5 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { DM_Serif_Display, DM_Sans } from "next/font/google";
+
+const dmSerif = DM_Serif_Display({ weight: "400", subsets: ["latin", "latin-ext"], variable: "--font-dm-serif", display: "swap" });
+const dmSans = DM_Sans({ subsets: ["latin", "latin-ext"], variable: "--font-dm-sans", display: "swap" });
 import { getSiteUrl } from "@/lib/siteUrl";
 import { MetaPixel } from "@/components/MetaPixel";
 
@@ -35,7 +39,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${dmSerif.variable} ${dmSans.variable}`}>
       <body>
         <MetaPixel />
         {children}
