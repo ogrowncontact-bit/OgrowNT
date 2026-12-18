@@ -1,3 +1,4 @@
+import { getSiteUrl } from "../siteUrl";
 import { prisma } from "@inner/db";
 import { renderReportDeliveryEmail, renderReportPreparingEmail } from "@inner/email";
 import { completeOrder } from "../commerce";
@@ -7,7 +8,7 @@ import { readReportPdf } from "../reportStorage";
 import { recordEmailEvent } from "../emailEvents";
 
 function appBaseUrl(): string {
-  return process.env.APP_BASE_URL ?? "http://localhost:3000";
+  return getSiteUrl();
 }
 
 /** completeOrder() is idempotent by design (see its own docstring) — an admin retry is just calling it again. */

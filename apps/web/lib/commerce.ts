@@ -1,3 +1,4 @@
+import { getSiteUrl } from "./siteUrl";
 import { prisma, Prisma } from "@inner/db";
 import { generateReport, assembleReportDocument, validateReportDocument, type ReportContext, type ReportTension, type ReportContradiction, type ReportDocumentRecommendation } from "@inner/ai";
 import { renderReportPdf } from "@inner/pdf";
@@ -23,7 +24,7 @@ ensureAiTelemetryRegistered();
 const dimensionLabels = Object.fromEntries(dimensionPool.map((d) => [d.key, d.label]));
 
 function appBaseUrl(): string {
-  return process.env.APP_BASE_URL ?? "http://localhost:3000";
+  return getSiteUrl();
 }
 
 /**

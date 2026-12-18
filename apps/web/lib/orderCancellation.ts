@@ -1,3 +1,4 @@
+import { getSiteUrl } from "./siteUrl";
 import { prisma } from "@inner/db";
 import { renderPaymentFailedEmail } from "@inner/email";
 import { getEmailProvider } from "./email";
@@ -5,7 +6,7 @@ import { track } from "./analytics";
 import { recordEmailEvent } from "./emailEvents";
 
 function appBaseUrl(): string {
-  return process.env.APP_BASE_URL ?? "http://localhost:3000";
+  return getSiteUrl();
 }
 
 /**

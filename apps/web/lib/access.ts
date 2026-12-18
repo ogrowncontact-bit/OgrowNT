@@ -1,3 +1,4 @@
+import { getSiteUrl } from "./siteUrl";
 import { createHash } from "node:crypto";
 import { cookies } from "next/headers";
 import { prisma, Prisma } from "@inner/db";
@@ -32,7 +33,7 @@ interface AccessTokenPayload extends Record<string, string> {
 }
 
 function appBaseUrl(): string {
-  return process.env.APP_BASE_URL ?? "http://localhost:3000";
+  return getSiteUrl();
 }
 
 /**

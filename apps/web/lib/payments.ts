@@ -1,4 +1,5 @@
 import { MockProvider, StripeProvider, type PaymentProvider } from "@inner/payments";
+import { getSiteUrl } from "./siteUrl";
 
 let provider: PaymentProvider | undefined;
 
@@ -27,7 +28,7 @@ export function getPaymentProvider(): PaymentProvider {
   }
 
   console.warn("[payments] No Stripe keys configured — using MockProvider (dev only).");
-  provider = new MockProvider(process.env.APP_BASE_URL ?? "http://localhost:3000");
+  provider = new MockProvider(getSiteUrl());
   return provider;
 }
 

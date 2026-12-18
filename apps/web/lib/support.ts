@@ -1,3 +1,4 @@
+import { getSiteUrl } from "./siteUrl";
 import { prisma } from "@inner/db";
 import { renderReportDeliveryEmail } from "@inner/email";
 import { getAssessmentConfig } from "./assessments";
@@ -8,7 +9,7 @@ import { recordEmailEvent } from "./emailEvents";
 const RESEND_COOLDOWN_MS = 10 * 60 * 1000;
 
 function appBaseUrl(): string {
-  return process.env.APP_BASE_URL ?? "http://localhost:3000";
+  return getSiteUrl();
 }
 
 /**

@@ -1,3 +1,4 @@
+import { getSiteUrl } from "./siteUrl";
 import { prisma } from "@inner/db";
 import { renderPrivacyConfirmEmail } from "@inner/email";
 import { getEmailProvider } from "./email";
@@ -25,7 +26,7 @@ interface PrivacyTokenPayload extends Record<string, string> {
 const TOKEN_TTL_MS = 30 * 60 * 1000;
 
 function appBaseUrl(): string {
-  return process.env.APP_BASE_URL ?? "http://localhost:3000";
+  return getSiteUrl();
 }
 
 /** Always succeeds from the caller's point of view, whether or not the email is on file — avoids confirming account existence to an unauthenticated caller. */

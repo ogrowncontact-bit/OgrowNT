@@ -1,3 +1,4 @@
+import { getSiteUrl } from "./siteUrl";
 import { prisma } from "@inner/db";
 import { renderCheckoutReminderEmail, renderRecommendationNudgeEmail } from "@inner/email";
 import { getEmailProvider } from "./email";
@@ -18,7 +19,7 @@ import { recordEmailEvent } from "./emailEvents";
  */
 
 function appBaseUrl(): string {
-  return process.env.APP_BASE_URL ?? "http://localhost:3000";
+  return getSiteUrl();
 }
 
 const CHECKOUT_REMINDER_DELAY_MS = 60 * 60 * 1000; // 1h after checkout_started with no payment
