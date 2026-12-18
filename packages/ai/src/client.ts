@@ -30,12 +30,22 @@ export function setAiForceFallback(disabled: boolean): void {
   forceFallback = disabled;
 }
 
+/** Cloudflare Workers AI (free daily allocation) — used when CLOUDFLARE_ACCOUNT_ID + CLOUDFLARE_AI_TOKEN are set. */
+function cloudflareConfigured(): boolean {
+  return !!process.env.CLOUDFLARE_ACCOUNT_ID && !!process.env.CLOUDFLARE_AI_TOKEN;
+}
+
+/** Cloudflare first when configured (free), unless AI_PROVIDER=anthropic. */
+function preferCloudflare(): boolean {
+  return cloudflareConfigured() && process.env.AI_PROVIDER !== "anthropic";
+}
+
 export function isAiEnabled(): boolean {
-  return !forceFallback && !!process.env.ANTHROPIC_API_KEY;
+  return !forceFallback && (!!process.env.ANTHROPIC_API_KEY || cloudflareConfigured());
 }
 
 function getClient(): Anthropic | null {
-  if (!isAiEnabled()) return null;
+  if (forceFallback || !process.env.ANTHROPIC_API_KEY) return null;
   if (client !== undefined) return client;
   client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY! });
   return client;
@@ -62,6 +72,87 @@ interface CallStructuredParams {
 
 /** One Claude call, forced to answer via a single tool call so the output is structured, not free-text we'd have to parse. Every call — including the no-API-key and error paths — is reported via reportAiCall() for cost/latency monitoring. */
 export async function callStructured<T>(params: CallStructuredParams): Promise<StructuredResult<T>> {
+  if (forceFallback) {
+    const reason = "AI disabled (admin fallback switch)";
+    reportAiCall({ module: params.module, model: params.model, latencyMs: 0, inputTokens: null, outputTokens: null, ok: false, errorReason: reason });
+    return { ok: false, reason };
+  }
+  if (preferCloudflare()) {
+    const viaCloudflare = await callCloudflare<T>(params);
+    if (viaCloudflare.ok || !process.env.ANTHROPIC_API_KEY) return viaCloudflare;
+  }
+  const result = await callAnthropic<T>(params);
+  if (!result.ok && cloudflareConfigured() && !preferCloudflare()) return callCloudflare<T>(params);
+  return result;
+}
+
+const CF_FAST_MODEL = "@cf/meta/llama-3.1-8b-instruct-fast";
+const CF_QUALITY_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
+
+/** Same contract as the Claude path: one JSON object matching params.inputSchema, or { ok: false }. */
+async function callCloudflare<T>(params: CallStructuredParams): Promise<StructuredResult<T>> {
+  const isFast = /haiku/i.test(params.model);
+  const model = (isFast ? process.env.CLOUDFLARE_AI_FAST_MODEL : process.env.CLOUDFLARE_AI_MODEL) || (isFast ? CF_FAST_MODEL : CF_QUALITY_MODEL);
+  const start = Date.now();
+  const requestedTokens = params.maxTokens ?? 512;
+  const maxTokens = params.ceilingTokens ? Math.min(requestedTokens, params.ceilingTokens) : requestedTokens;
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), Math.max(params.timeoutMs ?? 0, 60_000));
+    const res = await fetch(`https://api.cloudflare.com/client/v4/accounts/${process.env.CLOUDFLARE_ACCOUNT_ID}/ai/run/${model}`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${process.env.CLOUDFLARE_AI_TOKEN}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        messages: [
+          {
+            role: "system",
+            content:
+              params.system +
+              `\n\nAnswer ONLY with one JSON object (no prose, no markdown) for the action "${params.toolName}": ${params.toolDescription} ` +
+              `It must match this JSON schema: ${JSON.stringify(params.inputSchema)}`,
+          },
+          { role: "user", content: params.userMessage },
+        ],
+        max_tokens: maxTokens,
+        temperature: params.temperature,
+        response_format: { type: "json_schema", json_schema: params.inputSchema },
+      }),
+      signal: controller.signal,
+    });
+    clearTimeout(timer);
+    const latencyMs = Date.now() - start;
+    const body = (await res.json().catch(() => null)) as
+      | { success?: boolean; errors?: { message?: string }[]; result?: { response?: unknown; usage?: { prompt_tokens?: number; completion_tokens?: number } } }
+      | null;
+    const inputTokens = body?.result?.usage?.prompt_tokens ?? null;
+    const outputTokens = body?.result?.usage?.completion_tokens ?? null;
+    if (!res.ok || !body?.success) {
+      const reason = `cloudflare ${res.status} ${body?.errors?.map((e) => e.message).join("; ") ?? ""}`.trim();
+      reportAiCall({ module: params.module, model, latencyMs, inputTokens, outputTokens, ok: false, errorReason: reason });
+      return { ok: false, reason };
+    }
+    const raw = body.result?.response;
+    let data: unknown = raw;
+    if (typeof raw === "string") {
+      const match = raw.match(/\{[\s\S]*\}/);
+      data = match ? JSON.parse(match[0]) : null;
+    }
+    if (!data || typeof data !== "object") {
+      const reason = "cloudflare: response was not a JSON object";
+      reportAiCall({ module: params.module, model, latencyMs, inputTokens, outputTokens, ok: false, errorReason: reason });
+      return { ok: false, reason };
+    }
+    reportAiCall({ module: params.module, model, latencyMs, inputTokens, outputTokens, ok: true, errorReason: null });
+    return { ok: true, data: data as T };
+  } catch (error) {
+    const latencyMs = Date.now() - start;
+    const reason = `cloudflare: ${error instanceof Error ? error.message : "unknown error"}`;
+    reportAiCall({ module: params.module, model, latencyMs, inputTokens: null, outputTokens: null, ok: false, errorReason: reason });
+    return { ok: false, reason };
+  }
+}
+
+async function callAnthropic<T>(params: CallStructuredParams): Promise<StructuredResult<T>> {
   const anthropic = getClient();
   if (!anthropic) {
     const reason = "AI disabled (no ANTHROPIC_API_KEY)";
