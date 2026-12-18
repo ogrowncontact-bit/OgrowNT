@@ -191,7 +191,34 @@ function clamp01(n: unknown): number {
  * AI is reachable. Built directly from the same structured facts the AI
  * path would have received, so it degrades in richness, not in honesty.
  */
+const FALLBACK_COPY: Record<string, {
+  strength: (label: string) => string;
+  friction: (label: string) => string;
+  pattern: (label: string) => string;
+  contradiction: (label: string) => string;
+}> = {
+  en: {
+    strength: (l) => `${l} stands out clearly in your answers. It is one of the things people close to you can rely on most — even on days you don't notice it yourself.`,
+    friction: (l) => `One pattern worth noticing: ${l.toLowerCase()} scored lower relative to your other patterns.`,
+    pattern: (l) => `Your responses suggest two things are true for you at once: ${l.toLowerCase()}.`,
+    contradiction: (l) => `Your answers didn't point the same way on ${l.toLowerCase()} — this can depend a lot on the situation, rather than being one fixed pattern.`,
+  },
+  pt: {
+    strength: (l) => `${l} aparece com força nas suas respostas. É uma das coisas em que as pessoas próximas mais podem confiar em você — mesmo nos dias em que você nem percebe.`,
+    friction: (l) => `Um padrão que vale notar: ${l.toLowerCase()} apareceu mais baixo em relação aos seus outros padrões.`,
+    pattern: (l) => `Suas respostas sugerem que duas coisas são verdade ao mesmo tempo pra você: ${l.toLowerCase()}.`,
+    contradiction: (l) => `Suas respostas não apontaram pro mesmo lado em ${l.toLowerCase()} — isso pode depender muito da situação, e não ser um padrão fixo.`,
+  },
+  es: {
+    strength: (l) => `${l} destaca claramente en tus respuestas. Es una de las cosas en las que las personas cercanas más pueden contar contigo — incluso los días en que tú no lo notas.`,
+    friction: (l) => `Un patrón que merece atención: ${l.toLowerCase()} salió más bajo en relación con tus otros patrones.`,
+    pattern: (l) => `Tus respuestas sugieren que dos cosas son ciertas para ti a la vez: ${l.toLowerCase()}.`,
+    contradiction: (l) => `Tus respuestas no apuntaron en la misma dirección en ${l.toLowerCase()} — esto puede depender mucho de la situación, más que ser un patrón fijo.`,
+  },
+};
+
 function deterministicFallback(params: EnrichProfileParams): ProfileEnrichment {
+  const copy = FALLBACK_COPY[params.language ?? "en"] ?? FALLBACK_COPY.en;
   const sortedByStrength = [...params.dimensions].sort(
     (a, b) => Math.abs(b.normalized - 50) - Math.abs(a.normalized - 50)
   );
@@ -207,7 +234,7 @@ function deterministicFallback(params: EnrichProfileParams): ProfileEnrichment {
   if (strongest) {
     insights.push({
       type: "strength",
-      text: `${strongest.label} stands out clearly in your answers. It is one of the things people close to you can rely on most — even on days you don't notice it yourself.`,
+      text: copy.strength(strongest.label),
       confidence: strongest.confidence,
     });
   }
@@ -216,7 +243,7 @@ function deterministicFallback(params: EnrichProfileParams): ProfileEnrichment {
   if (weakest) {
     insights.push({
       type: "friction",
-      text: `One pattern worth noticing: ${weakest.label.toLowerCase()} scored lower relative to your other patterns.`,
+      text: copy.friction(weakest.label),
       confidence: weakest.confidence,
     });
   }
@@ -225,7 +252,7 @@ function deterministicFallback(params: EnrichProfileParams): ProfileEnrichment {
   if (strongestTension) {
     insights.push({
       type: "pattern",
-      text: `Your responses suggest two things are true for you at once: ${strongestTension.label.toLowerCase()}.`,
+      text: copy.pattern(strongestTension.label),
       confidence: strongestTension.strength,
     });
   }
@@ -234,7 +261,7 @@ function deterministicFallback(params: EnrichProfileParams): ProfileEnrichment {
   if (strongestContradiction) {
     insights.push({
       type: "contradiction",
-      text: `Your answers didn't point the same way on ${strongestContradiction.label.toLowerCase()} — this can depend a lot on the situation, rather than being one fixed pattern.`,
+      text: copy.contradiction(strongestContradiction.label),
       confidence: strongestContradiction.strength,
     });
   }
