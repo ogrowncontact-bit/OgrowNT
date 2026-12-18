@@ -1,6 +1,8 @@
 import { prisma } from "@inner/db";
 import type { AssessmentConfig } from "@inner/assessment-engine";
 import { mapVersionToConfig, VERSION_INCLUDE } from "./catalogMapper";
+import { getRequestLang, type Lang } from "./i18n/lang";
+import { localizeConfig } from "./i18n/content";
 
 /**
  * Public-facing loader — published versions only. This is the live source
@@ -9,7 +11,18 @@ import { mapVersionToConfig, VERSION_INCLUDE } from "./catalogMapper";
  * admin builder meaningful: a change saved there is live the next time
  * this function runs, no deploy involved.
  */
-export async function getAssessmentConfig(slug: string): Promise<AssessmentConfig | null> {
+/**
+ * Text comes back in the visitor's language when a translation exists
+ * (lib/i18n/content); pass lang explicitly outside a request, or "en" for
+ * the raw stored text.
+ */
+export async function getAssessmentConfig(slug: string, lang?: Lang): Promise<AssessmentConfig | null> {
+  const raw = await getRawAssessmentConfig(slug);
+  if (!raw) return null;
+  return localizeConfig(raw, lang ?? (await getRequestLang()));
+}
+
+async function getRawAssessmentConfig(slug: string): Promise<AssessmentConfig | null> {
   const assessment = await prisma.assessment.findUnique({ where: { slug } });
   if (!assessment || assessment.status !== "published") return null;
 

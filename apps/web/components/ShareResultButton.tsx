@@ -6,10 +6,12 @@ import { Button } from "@inner/ui";
 interface ShareResultButtonProps {
   shareTitle: string;
   shareText: string;
+  label?: string;
+  copiedLabel?: string;
 }
 
 /** Never shares raw answers or dimension scores — only the already-resolved profile-name copy passed in from the server. */
-export function ShareResultButton({ shareTitle, shareText }: ShareResultButtonProps) {
+export function ShareResultButton({ shareTitle, shareText, label = "Share my result", copiedLabel = "Copied to clipboard" }: ShareResultButtonProps) {
   const [copied, setCopied] = useState(false);
 
   async function handleShare() {
@@ -30,7 +32,7 @@ export function ShareResultButton({ shareTitle, shareText }: ShareResultButtonPr
 
   return (
     <Button variant="ghost" onClick={handleShare} className="!w-auto px-0">
-      {copied ? "Copied to clipboard" : "Share my result"}
+      {copied ? copiedLabel : label}
     </Button>
   );
 }

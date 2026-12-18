@@ -9,7 +9,8 @@ import { getAssessmentConfig } from "@/lib/assessments";
 import { readAnonymousSessionId } from "@/lib/anonymousSession";
 import { track } from "@/lib/analytics";
 import { ShareResultButton } from "@/components/ShareResultButton";
-import { buildFreeReflectionQuestion } from "@/lib/freeResultContent";
+import { getQuizLang, localizedDimensionLabel } from "@/lib/i18n/content";
+import { getMessages } from "@/lib/i18n/messages";
 
 const dimensionLabels = Object.fromEntries(dimensionPool.map((d) => [d.key, d.label]));
 
@@ -25,6 +26,8 @@ export default async function ResultPage({ params }: { params: Promise<{ slug: s
 
   const config = await getAssessmentConfig(session.sourceSlug);
   if (!config) notFound();
+  const lang = await getQuizLang(session.sourceSlug);
+  const m = getMessages(lang).result;
 
   const profileResult = await prisma.profileResult.findUnique({ where: { assessmentSessionId: id } });
   if (!profileResult) notFound();
@@ -47,12 +50,14 @@ export default async function ResultPage({ params }: { params: Promise<{ slug: s
 
   const dimensionScoreRows = await prisma.dimensionScore.findMany({ where: { assessmentSessionId: id } });
   const topDimension = [...dimensionScoreRows].sort((a, b) => b.normalizedScore - a.normalizedScore)[0];
-  const topDimensionLabel = topDimension ? (dimensionLabels[topDimension.dimensionKey] ?? topDimension.dimensionKey) : primary.name;
+  const topDimensionLabel = topDimension
+    ? localizedDimensionLabel(config.slug, lang, topDimension.dimensionKey, dimensionLabels[topDimension.dimensionKey] ?? topDimension.dimensionKey)
+    : primary.name;
 
-  const reflectionQuestion = buildFreeReflectionQuestion(topDimensionLabel, topTension?.label);
+  const reflectionQuestion = topTension?.label ? m.reflectionTension(topTension.label) : m.reflectionDimension(topDimensionLabel);
 
-  const shareTitle = config.shareTemplate?.shareTitleTemplate ?? "I discovered my INNER profile:";
-  const shareText = (config.shareTemplate?.shareTextTemplate ?? "I discovered my INNER profile: {{profileName}}. Discover yours.").replace(
+  const shareTitle = config.shareTemplate?.shareTitleTemplate ?? m.shareFallbackTitle;
+  const shareText = (config.shareTemplate?.shareTextTemplate ?? m.shareFallbackText).replace(
     "{{profileName}}",
     primary.name
   );
@@ -64,7 +69,7 @@ export default async function ResultPage({ params }: { params: Promise<{ slug: s
       align="top"
       footer={
         <Link href={`/${slug}/session/${id}/paywall`}>
-          <Button>Unlock My Full Profile</Button>
+          <Button>{m.unlock}</Button>
         </Link>
       }
     >
@@ -80,7 +85,7 @@ export default async function ResultPage({ params }: { params: Promise<{ slug: s
 
       {observations.length > 0 && (
         <div className="mt-6">
-          <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-[var(--inner-muted)]">What we noticed</p>
+          <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-[var(--inner-muted)]">{m.noticed}</p>
           <ul className="space-y-3">
             {observations.map((observation, i) => (
               <li key={i} className="flex items-start gap-3">
@@ -94,13 +99,13 @@ export default async function ResultPage({ params }: { params: Promise<{ slug: s
 
       {topTension && (
         <div className="mt-6 rounded-[var(--inner-radius-lg)] border border-[var(--inner-line)] bg-[var(--inner-card)] p-5">
-          <p className="mb-2 text-xs font-medium uppercase tracking-[0.2em] text-[var(--inner-muted)]">A tension worth noticing</p>
-          <p className="text-[15px] leading-relaxed text-[var(--inner-ink-soft)]">{topTension.label}</p>
+          <p className="mb-2 text-xs font-medium uppercase tracking-[0.2em] text-[var(--inner-muted)]">{m.tension}</p>
+          <p className="text-[15px] leading-relaxed text-[var(--inner-ink-soft)]">{m.tensionBody(topTension.label)}</p>
         </div>
       )}
 
       <div className="mt-6 rounded-[var(--inner-radius-lg)] border border-[var(--inner-line)] p-5">
-        <p className="mb-2 text-xs font-medium uppercase tracking-[0.2em] text-[var(--inner-muted)]">A question to sit with</p>
+        <p className="mb-2 text-xs font-medium uppercase tracking-[0.2em] text-[var(--inner-muted)]">{m.question}</p>
         <p className="text-[16px] italic leading-relaxed text-[var(--inner-ink)]">{reflectionQuestion}</p>
       </div>
 
@@ -109,11 +114,11 @@ export default async function ResultPage({ params }: { params: Promise<{ slug: s
           <rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" strokeWidth="2" />
           <path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="currentColor" strokeWidth="2" />
         </svg>
-        {lockedInsightCount} more insight{lockedInsightCount === 1 ? "" : "s"} in your full profile
+        {m.locked(lockedInsightCount)}
       </p>
 
       <div className="mt-4">
-        <ShareResultButton shareTitle={shareTitle} shareText={shareText} />
+        <ShareResultButton shareTitle={shareTitle} shareText={shareText} label={m.share} copiedLabel={m.copied} />
       </div>
     </Screen>
   );

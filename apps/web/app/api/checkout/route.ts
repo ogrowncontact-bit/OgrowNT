@@ -1,3 +1,4 @@
+import { LANG_COOKIE } from "@/lib/i18n/lang";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@inner/db";
 import { SUPPORTED_REPORT_LANGUAGES } from "@inner/ai";
@@ -92,7 +93,7 @@ export async function POST(request: NextRequest) {
   });
   if (!price) return NextResponse.json({ error: "No active price for this assessment" }, { status: 500 });
 
-  const language = resolveReportLanguage(body?.language as string | undefined, request.headers.get("accept-language"));
+  const language = resolveReportLanguage((body?.language as string | undefined) ?? request.cookies.get(LANG_COOKIE)?.value, request.headers.get("accept-language"));
 
   const order = await prisma.order.create({
     data: {

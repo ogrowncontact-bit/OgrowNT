@@ -4,6 +4,8 @@ import { getAssessmentConfig } from "@/lib/assessments";
 import { readAnonymousSessionId } from "@/lib/anonymousSession";
 import { CheckoutForm } from "@/components/CheckoutForm";
 import { formatPrice } from "@/lib/money";
+import { getQuizLang } from "@/lib/i18n/content";
+import { getMessages } from "@/lib/i18n/messages";
 
 export default async function CheckoutPage({ params }: { params: Promise<{ slug: string; id: string }> }) {
   const { slug, id } = await params;
@@ -23,13 +25,15 @@ export default async function CheckoutPage({ params }: { params: Promise<{ slug:
   if (existingEntitlement) redirect(`/${slug}/session/${id}/report`);
 
   const price = config.pricing.individual;
+  const lang = await getQuizLang(session.sourceSlug);
 
   return (
     <CheckoutForm
       slug={slug}
       assessmentSessionId={id}
-      productName={`${config.name} — Personal Report`}
+      productName={getMessages(lang).checkout.product(config.name)}
       priceLabel={price ? formatPrice(price.amountCents, price.currency) : ""}
+      lang={lang}
     />
   );
 }

@@ -1,3 +1,4 @@
+import { getRequestLang } from "@/lib/i18n/lang";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@inner/db";
 import { nextQuestion } from "@inner/assessment-engine";
@@ -52,7 +53,8 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
   const scaleValue = body?.scaleValue as number | undefined;
   const openText = body?.openText as string | undefined;
   const skipped = body?.skipped === true;
-  if (skipped && !expected.sensitive) {
+  // Open-text questions are optional too: writing on a phone is where most people drop off.
+  if (skipped && !expected.sensitive && expected.type !== "open_text") {
     return NextResponse.json({ error: "This question cannot be skipped" }, { status: 400 });
   }
 
@@ -85,6 +87,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
       config,
       state: result.state,
       modelConfig,
+      language: await getRequestLang(),
     });
   }
 

@@ -10,6 +10,8 @@ import { readAnonymousSessionId } from "@/lib/anonymousSession";
 import { track } from "@/lib/analytics";
 import { formatPrice } from "@/lib/money";
 import { getPremiumPreviewItems } from "@/lib/landingContent";
+import { getQuizLang } from "@/lib/i18n/content";
+import { getMessages } from "@/lib/i18n/messages";
 import { ReportSectionBlock, CARD, EYEBROW } from "@/components/ReportView";
 
 /**
@@ -32,6 +34,8 @@ export default async function ReportPreviewPage({ params }: { params: Promise<{ 
   if (session.status !== "completed") redirect(`/${slug}/session/${id}`);
 
   const config = await getAssessmentConfig(session.sourceSlug);
+  const lang = await getQuizLang(session.sourceSlug);
+  const m = getMessages(lang).preview;
   if (!config) notFound();
 
   const existingEntitlement = await prisma.entitlement.findFirst({ where: { assessmentSessionId: id } });
@@ -51,7 +55,7 @@ export default async function ReportPreviewPage({ params }: { params: Promise<{ 
   const previewSections: ReportDocumentSection[] = [
     {
       key: "core_pattern_preview",
-      title: "Your Core Pattern",
+      title: m.core,
       body: aiNotes?.insight || primary.descriptionTemplate,
       aiGenerated: Boolean(aiNotes?.insight),
       role: "core_pattern",
@@ -60,7 +64,7 @@ export default async function ReportPreviewPage({ params }: { params: Promise<{ 
       ? ([
           {
             key: "strength_preview",
-            title: "A Strength We Noticed",
+            title: m.strength,
             body: strengthInsight.text,
             aiGenerated: true,
             role: "strengths",
@@ -71,8 +75,8 @@ export default async function ReportPreviewPage({ params }: { params: Promise<{ 
       ? ([
           {
             key: "tension_preview",
-            title: "A Tension Worth Noticing",
-            body: `There's a real pull in your answers between ${topTension.label}. Most people with this pattern feel it without ever naming it — your full report shows where it comes from and what it changes in your relationships.`,
+            title: m.tension,
+            body: m.tensionBody(topTension.label),
             aiGenerated: false,
             role: "tension",
           } satisfies ReportDocumentSection,
@@ -80,7 +84,7 @@ export default async function ReportPreviewPage({ params }: { params: Promise<{ 
       : []),
   ];
 
-  const previewItems = getPremiumPreviewItems(config);
+  const previewItems = getPremiumPreviewItems(config, lang);
   const price = config.pricing.individual;
 
   await track({ anonymousSessionId, eventName: "report_preview_viewed", assessmentId: session.assessmentId });
@@ -91,16 +95,15 @@ export default async function ReportPreviewPage({ params }: { params: Promise<{ 
       footer={
         <Link href={`/${slug}/session/${id}/checkout`}>
           <Button>
-            {price ? `Unlock My Full Report — ${formatPrice(price.amountCents, price.currency)}` : "Unlock My Full Report"}
+            {m.unlock(price ? formatPrice(price.amountCents, price.currency) : "")}
           </Button>
         </Link>
       }
     >
-      <p className={EYEBROW}>A preview of your report</p>
+      <p className={EYEBROW}>{m.eyebrow}</p>
       <h1 className="font-display text-[28px] leading-tight text-[var(--inner-ink)]">{primary.name}</h1>
       <p className="mt-3 text-[14px] leading-relaxed text-[var(--inner-ink-soft)]">
-        This is what a section of your real report actually looks like — built from your own answers, not a generic
-        template.
+        {m.intro}
       </p>
 
       <div className="mt-8 space-y-6">
@@ -110,11 +113,9 @@ export default async function ReportPreviewPage({ params }: { params: Promise<{ 
       </div>
 
       <div className={`${CARD} mt-8`}>
-        <p className={EYEBROW}>Still locked</p>
+        <p className={EYEBROW}>{m.locked}</p>
         <p className="text-[14px] leading-relaxed text-[var(--inner-ink-soft)]">
-          {previewItems.length} more section{previewItems.length === 1 ? " is" : "s are"} waiting for you — including{" "}
-          {previewItems.slice(0, 3).join(", ")}
-          {previewItems.length > 3 ? ", and more" : ""}. Delivered instantly, on this page and as a PDF.
+          {m.lockedBody(previewItems.length, previewItems.slice(0, 3).join(", "), previewItems.length > 3)}
         </p>
       </div>
     </Screen>

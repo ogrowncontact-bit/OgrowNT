@@ -6,6 +6,8 @@ import { dimensionPool } from "@inner/content";
 import { track } from "@/lib/analytics";
 import { getPublishedPersona } from "@/lib/promptTemplates";
 import type { OpenResponseAiMeta } from "@/lib/openResponseAiMeta";
+import type { Lang } from "@/lib/i18n/lang";
+import { localizedDimensionLabel } from "@/lib/i18n/content";
 
 /**
  * Scores the final session state, runs profile/report-input AI enrichment,
@@ -24,8 +26,12 @@ export async function completeAssessmentSession(params: {
   modelConfig: AIModelConfig;
   /** FASE 31 §QA SIMULATION — see recordSessionAnswer.ts's identical param. */
   skipAnalytics?: boolean;
+  /** Language the visitor took the quiz in — the free insight and enrichment are written in it. */
+  language?: Lang;
 }): Promise<ReturnType<typeof computeResult>> {
   const { id, anonymousSessionId, assessmentId, config, state, modelConfig, skipAnalytics } = params;
+  const language: Lang = params.language ?? "en";
+  const dimLabel = (key: string) => localizedDimensionLabel(config.slug, language, key, dimensionPool.find((d) => d.key === key)?.label ?? key);
 
   const computed = computeResult(config, state);
   const { profileResult, dimensionScores, tensions, contradictions } = computed;
@@ -42,13 +48,14 @@ export async function completeAssessmentSession(params: {
       primaryProfileDescription: profileResult.primary.descriptionTemplate,
       dimensionScores: Object.fromEntries(Object.entries(dimensionScores).map(([k, v]) => [k, v.normalized])),
       openAnswerTags,
+      language,
     },
     modelConfig
   );
 
   const contradictionInputs = contradictions.map((c) => ({
     dimensionKey: c.dimensionKey,
-    label: dimensionPool.find((d) => d.key === c.dimensionKey)?.label ?? c.dimensionKey,
+    label: dimLabel(c.dimensionKey),
     strength: 1 - c.consistency,
   }));
 
@@ -65,13 +72,14 @@ export async function completeAssessmentSession(params: {
       secondaryProfileNames: profileResult.secondary.map((p) => p.name),
       dimensions: Object.entries(dimensionScores).map(([key, score]) => ({
         key,
-        label: dimensionPool.find((d) => d.key === key)?.label ?? key,
+        label: dimLabel(key),
         normalized: score.normalized,
         confidence: score.confidence,
       })),
       tensions,
       contradictions: contradictionInputs,
       openAnswerThemes: openAnswerTags,
+      language,
     },
     modelConfig,
     persona

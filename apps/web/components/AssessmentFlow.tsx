@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Screen, ProgressBar, OptionCard, Button, ScaleInput, OpenTextArea } from "@inner/ui";
 import type { ClientQuestion } from "@/lib/clientQuestion";
+import type { Lang } from "@/lib/i18n/lang";
+import { getMessages } from "@/lib/i18n/messages";
 
 interface Progress {
   asked: number;
@@ -17,9 +19,11 @@ interface AssessmentFlowProps {
   assessmentSessionId: string;
   initialQuestion: ClientQuestion;
   initialProgress: Progress;
+  lang?: Lang;
 }
 
-export function AssessmentFlow({ slug, assessmentSessionId, initialQuestion, initialProgress }: AssessmentFlowProps) {
+export function AssessmentFlow({ slug, assessmentSessionId, initialQuestion, initialProgress, lang = "en" }: AssessmentFlowProps) {
+  const m = getMessages(lang).flow;
   const router = useRouter();
   const reducedMotion = useReducedMotion();
   const [question, setQuestion] = useState(initialQuestion);
@@ -30,12 +34,18 @@ export function AssessmentFlow({ slug, assessmentSessionId, initialQuestion, ini
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [supportMessage, setSupportMessage] = useState<string | null>(null);
+  const inFlight = useRef(false);
 
   function toggleOption(key: string) {
     if (question.type === "multi_select") {
       setSelected((prev) => (prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]));
     } else {
       setSelected([key]);
+      // Single-choice answers move on by themselves: one tap per question instead of two.
+      if (!inFlight.current) {
+        const questionKey = question.key;
+        setTimeout(() => submitAnswer({ questionKey, selectedOptionKeys: [key] }), 220);
+      }
     }
   }
 
@@ -58,7 +68,8 @@ export function AssessmentFlow({ slug, assessmentSessionId, initialQuestion, ini
         : selected.length > 0;
 
   async function submitAnswer(payload: Record<string, unknown>) {
-    if (submitting) return;
+    if (submitting || inFlight.current) return;
+    inFlight.current = true;
     setSubmitting(true);
     setError(null);
 
@@ -68,7 +79,7 @@ export function AssessmentFlow({ slug, assessmentSessionId, initialQuestion, ini
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      if (!res.ok) throw new Error("Couldn't save that answer — please try again.");
+      if (!res.ok) throw new Error(m.saveError);
       const data = await res.json();
 
       setSupportMessage(data.supportResources ?? null);
@@ -84,8 +95,9 @@ export function AssessmentFlow({ slug, assessmentSessionId, initialQuestion, ini
       setScaleValue(undefined);
       setOpenText("");
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Something went wrong.");
+      setError(e instanceof Error ? e.message : m.genericError);
     } finally {
+      inFlight.current = false;
       setSubmitting(false);
     }
   }
@@ -110,22 +122,22 @@ export function AssessmentFlow({ slug, assessmentSessionId, initialQuestion, ini
         <ProgressBar
           current={progress.asked + 1}
           approxTotal={progress.recommended}
-          label={`Question ${progress.asked + 1} of about ${progress.recommended}`}
+          label={m.progress(progress.asked + 1, progress.recommended)}
         />
       }
       footer={
         <>
           <Button onClick={handleContinue} disabled={!canContinue || submitting}>
-            {submitting ? "..." : "Continue"}
+            {submitting ? "..." : m.continue}
           </Button>
-          {question.sensitive && (
+          {(question.sensitive || question.type === "open_text") && (
             <button
               type="button"
               onClick={handleSkip}
               disabled={submitting}
               className="mt-3 w-full text-center text-[13px] text-[var(--inner-muted)] underline underline-offset-2 disabled:opacity-40"
             >
-              Prefer not to answer
+              {m.skip}
             </button>
           )}
           {error && (
@@ -176,8 +188,8 @@ export function AssessmentFlow({ slug, assessmentSessionId, initialQuestion, ini
                   max={question.scaleMax}
                   value={scaleValue}
                   onChange={setScaleValue}
-                  lowLabel="Not much"
-                  highLabel="A lot"
+                  lowLabel={m.scaleLow}
+                  highLabel={m.scaleHigh}
                 />
               )}
 

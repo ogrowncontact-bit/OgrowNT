@@ -5,6 +5,7 @@ import { renderReportPdf } from "@inner/pdf";
 import { renderReportDeliveryEmail, renderPurchaseConfirmationEmail } from "@inner/email";
 import { dimensionPool } from "@inner/content/dimensions";
 import { getAssessmentConfig } from "./assessments";
+import { isLang } from "./i18n/lang";
 import { getEmailProvider } from "./email";
 import { storeReportPdf } from "./reportStorage";
 import { track } from "./analytics";
@@ -43,7 +44,7 @@ export async function completeOrder(orderId: string): Promise<void> {
   if (order.status === "paid") return;
 
   const session = order.assessmentSession;
-  const config = await getAssessmentConfig(session.sourceSlug);
+  const config = await getAssessmentConfig(session.sourceSlug, isLang(order.language) ? order.language : "en");
   if (!config) throw new Error(`Unknown assessment for order ${orderId}`);
   const assessmentRow = await prisma.assessment.findUniqueOrThrow({ where: { id: session.assessmentId }, select: { releaseVersion: true } });
 

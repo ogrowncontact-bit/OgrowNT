@@ -6,6 +6,7 @@ import { readAnonymousSessionId } from "@/lib/anonymousSession";
 import { reconstructSessionState } from "@/lib/sessionState";
 import { toClientQuestion } from "@/lib/clientQuestion";
 import { AssessmentFlow } from "@/components/AssessmentFlow";
+import { getQuizLang } from "@/lib/i18n/content";
 
 export default async function SessionPage({ params }: { params: Promise<{ slug: string; id: string }> }) {
   const { slug, id } = await params;
@@ -20,6 +21,7 @@ export default async function SessionPage({ params }: { params: Promise<{ slug: 
   const config = await getAssessmentConfig(session.sourceSlug);
   if (!config) notFound();
 
+  const lang = await getQuizLang(session.sourceSlug);
   const state = await reconstructSessionState(config, id);
   const question = nextQuestion(config, state);
   if (!question) redirect(`/${slug}/session/${id}/result`);
@@ -34,6 +36,7 @@ export default async function SessionPage({ params }: { params: Promise<{ slug: 
         recommended: config.recommendedQuestions,
         max: config.maxQuestions,
       }}
+      lang={lang}
     />
   );
 }

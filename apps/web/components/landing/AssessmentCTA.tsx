@@ -5,7 +5,8 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Button } from "@inner/ui";
 import type { AssessmentCtaState } from "@/lib/assessmentCtaState";
-import { CTA_LABELS } from "@/lib/assessmentCtaState";
+import type { Lang } from "@/lib/i18n/lang";
+import { getMessages } from "@/lib/i18n/messages";
 import { trackEvent } from "@/lib/clientTrack";
 
 /**
@@ -17,13 +18,14 @@ import { trackEvent } from "@/lib/clientTrack";
  * /api/sessions/start flow BeginButton used), or simply navigate to an
  * existing one.
  */
-export function AssessmentCTA({ slug, ctaState, label }: { slug: string; ctaState: AssessmentCtaState; label?: string }) {
+export function AssessmentCTA({ slug, ctaState, label, lang = "en" }: { slug: string; ctaState: AssessmentCtaState; label?: string; lang?: Lang }) {
+  const m = getMessages(lang).cta;
   const router = useRouter();
   const searchParams = useSearchParams();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const displayLabel = label?.trim() || CTA_LABELS[ctaState.kind];
+  const displayLabel = label?.trim() || m[ctaState.kind];
 
   async function begin() {
     setLoading(true);
@@ -46,7 +48,7 @@ export function AssessmentCTA({ slug, ctaState, label }: { slug: string; ctaStat
       });
       if (!res.ok) {
         const body = await res.json().catch(() => null);
-        throw new Error(body?.message || "Could not start the experience. Please try again.");
+        throw new Error(body?.message || m.startError);
       }
       const data = await res.json();
       router.push(`/${slug}/session/${data.assessmentSessionId}`);
@@ -71,7 +73,7 @@ export function AssessmentCTA({ slug, ctaState, label }: { slug: string; ctaStat
   return (
     <div>
       <Button onClick={begin} disabled={loading}>
-        {loading ? "One moment..." : displayLabel}
+        {loading ? m.loading : displayLabel}
       </Button>
       {error && (
         <p role="alert" className="mt-3 text-sm text-[var(--inner-accent)]">

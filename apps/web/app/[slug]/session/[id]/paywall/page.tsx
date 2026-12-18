@@ -5,7 +5,9 @@ import { Screen, Button } from "@inner/ui";
 import { getAssessmentConfig } from "@/lib/assessments";
 import { readAnonymousSessionId } from "@/lib/anonymousSession";
 import { track } from "@/lib/analytics";
-import { getPremiumPreviewItems, TRUST_POINTS } from "@/lib/landingContent";
+import { getPremiumPreviewItems, getTrustPoints } from "@/lib/landingContent";
+import { getQuizLang } from "@/lib/i18n/content";
+import { getMessages } from "@/lib/i18n/messages";
 import { AbandonmentFeedbackForm } from "@/components/AbandonmentFeedbackForm";
 
 export default async function PaywallPage({
@@ -35,7 +37,9 @@ export default async function PaywallPage({
   const profileResult = await prisma.profileResult.findUnique({ where: { assessmentSessionId: id } });
   const primary = profileResult ? config.profiles.find((p) => p.key === profileResult.primaryProfileKey) : undefined;
 
-  const previewItems = getPremiumPreviewItems(config);
+  const lang = await getQuizLang(session.sourceSlug);
+  const m = getMessages(lang).paywall;
+  const previewItems = getPremiumPreviewItems(config, lang);
 
   await track({
     anonymousSessionId,
@@ -50,38 +54,38 @@ export default async function PaywallPage({
         <Link href={paymentFailed ? `/${slug}/session/${id}/checkout` : `/${slug}/session/${id}/report-preview`}>
           <Button>
             {paymentFailed
-              ? "Try Again"
-              : "See a Free Preview of Your Report"}
+              ? m.tryAgain
+              : m.preview}
           </Button>
         </Link>
       }
     >
       {paymentFailed && (
         <div role="alert" className="mb-6 rounded-[var(--inner-radius-md)] border border-[var(--inner-line)] bg-[var(--inner-card)] p-4">
-          <p className="text-[15px] font-medium text-[var(--inner-ink)]">Your payment wasn&apos;t completed.</p>
+          <p className="text-[15px] font-medium text-[var(--inner-ink)]">{m.failedTitle}</p>
           <p className="mt-1 text-[13px] text-[var(--inner-ink-soft)]">
-            Nothing was charged, and your answers are still saved — pick up right where you left off.
+            {m.failedBody}
           </p>
         </div>
       )}
 
       <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-[var(--inner-muted)]">
-        Your Personal Report
+        {m.eyebrow}
       </p>
       <h1 className="font-display text-[28px] leading-tight text-[var(--inner-ink)]">
-        Everything your answers revealed, in one place.
+        {m.title}
       </h1>
 
       {primary && (
         <div className="mt-6 rounded-[var(--inner-radius-lg)] border border-[var(--inner-line)] bg-[var(--inner-card)] p-5">
-          <p className="text-xs font-medium uppercase tracking-[0.2em] text-[var(--inner-muted)]">What you already discovered</p>
+          <p className="text-xs font-medium uppercase tracking-[0.2em] text-[var(--inner-muted)]">{m.already}</p>
           <p className="mt-2 text-[16px] font-medium text-[var(--inner-ink)]">{primary.name}</p>
           <p className="mt-1 text-[14px] leading-relaxed text-[var(--inner-ink-soft)]">{primary.descriptionTemplate}</p>
         </div>
       )}
 
       <p className="mb-3 mt-8 text-xs font-medium uppercase tracking-[0.2em] text-[var(--inner-muted)]">
-        What&apos;s still inside the full report
+        {m.stillInside}
       </p>
       <ul className="space-y-3">
         {previewItems.map((item) => (
@@ -100,7 +104,7 @@ export default async function PaywallPage({
         ))}
       </ul>
 
-      <p className="mb-3 mt-8 text-xs font-medium uppercase tracking-[0.2em] text-[var(--inner-muted)]">A look inside</p>
+      <p className="mb-3 mt-8 text-xs font-medium uppercase tracking-[0.2em] text-[var(--inner-muted)]">{m.lookInside}</p>
       <div className="space-y-2">
         {config.premiumReportStructure.map((section) => (
           <div
@@ -116,9 +120,9 @@ export default async function PaywallPage({
         ))}
       </div>
 
-      <p className="mb-3 mt-8 text-xs font-medium uppercase tracking-[0.2em] text-[var(--inner-muted)]">Privacy</p>
+      <p className="mb-3 mt-8 text-xs font-medium uppercase tracking-[0.2em] text-[var(--inner-muted)]">{m.privacy}</p>
       <ul className="space-y-2">
-        {TRUST_POINTS.map((point) => (
+        {getTrustPoints(lang).map((point) => (
           <li key={point} className="text-[13px] leading-relaxed text-[var(--inner-ink-soft)]">
             {point}
           </li>

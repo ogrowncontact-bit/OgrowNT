@@ -7,15 +7,17 @@ import { getFaqItems, getLandingContentOverrides } from "@/lib/landingContent";
 import { getAssessmentCtaState } from "@/lib/assessmentCtaState";
 import { readAnonymousSessionId } from "@/lib/anonymousSession";
 import { getSiteUrl } from "@/lib/siteUrl";
+import { getContentOverlay, getQuizLang } from "@/lib/i18n/content";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const config = await getAssessmentConfig(slug);
   if (!config) return {};
+  const lang = await getQuizLang(slug);
   const landingContent = await getLandingContentOverrides(slug);
-
-  const title = landingContent.headline?.trim() || config.name;
-  const description = landingContent.subheadline?.trim() || config.hook;
+  const overlay = getContentOverlay(slug, lang);
+  const title = (lang === "en" ? landingContent.headline?.trim() : overlay?.landingHeadline) || config.name;
+  const description = (lang === "en" ? landingContent.subheadline?.trim() : overlay?.landingSubheadline) || config.hook;
   const url = `${getSiteUrl()}/${slug}`;
   return {
     title,
@@ -40,6 +42,7 @@ export default async function ExperienceLanding({ params }: { params: Promise<{ 
   const config = await getAssessmentConfig(slug);
   if (!config) notFound();
 
+  const lang = await getQuizLang(slug);
   const [assessment, landingContent, anonymousSessionId] = await Promise.all([
     prisma.assessment.findUnique({ where: { slug }, select: { id: true } }),
     getLandingContentOverrides(slug),
@@ -52,7 +55,7 @@ export default async function ExperienceLanding({ params }: { params: Promise<{ 
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: getFaqItems(config, landingContent.extraFaqItems).map((item) => ({
+    mainEntity: getFaqItems(config, landingContent.extraFaqItems, lang).map((item) => ({
       "@type": "Question",
       name: item.question,
       acceptedAnswer: { "@type": "Answer", text: item.answer },
@@ -68,6 +71,7 @@ export default async function ExperienceLanding({ params }: { params: Promise<{ 
         config={config}
         landingContent={landingContent}
         ctaState={ctaState}
+        lang={lang}
       />
     </>
   );

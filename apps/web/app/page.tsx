@@ -1,16 +1,59 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { Screen } from "@inner/ui";
+import { prisma } from "@inner/db";
 import { getAssessmentConfig, listPublishedSlugs } from "@/lib/assessments";
-import { TRUST_POINTS } from "@/lib/landingContent";
+import { getTrustPoints } from "@/lib/landingContent";
 import { PublicNav } from "@/components/PublicNav";
 import { EXPLORE_CATEGORIES, categoryForSlug } from "@/lib/exploreCategories";
+import { AssessmentCTA } from "@/components/landing/AssessmentCTA";
+import { getAssessmentCtaState } from "@/lib/assessmentCtaState";
+import { readAnonymousSessionId } from "@/lib/anonymousSession";
+import { getRequestLang, type Lang } from "@/lib/i18n/lang";
+import { getMessages } from "@/lib/i18n/messages";
+import { hasTranslation } from "@/lib/i18n/content";
 
-const HOW_IT_WORKS = [
-  "Pick an experience that matches how you want to understand yourself",
-  "Answer a short, adaptive set of questions — no two people see the same path",
-  "See your personalized result immediately",
-  "Unlock the complete report if you want to go deeper",
-];
+const CATEGORY_LABELS: Record<Lang, Record<string, string>> = {
+  en: {},
+  pt: { Relationships: "Relacionamentos", Connection: "Conexão", Communication: "Comunicação", "Self Discovery": "Autoconhecimento", Decision: "Decisões" },
+  es: { Relationships: "Relaciones", Connection: "Conexión", Communication: "Comunicación", "Self Discovery": "Autoconocimiento", Decision: "Decisiones" },
+};
+
+/** The quiz the homepage starts in one tap — the most-taken one. */
+const FEATURED_SLUG = "love";
+
+const HOME: Record<Lang, { title: string; body: string; cta: string; seeAll: string; choose: string; tag: string; how: string; steps: string[] }> = {
+  en: {
+    title: "How do you really love? Find out in 5 minutes.",
+    body: "Short, free quizzes that reveal the patterns behind how you love, trust and connect. No account needed — your result appears instantly.",
+    cta: "Start the Free Love Quiz",
+    seeAll: "See all quizzes",
+    choose: "All quizzes",
+    tag: "Free · 5 min · instant result",
+    how: "How it works",
+    steps: ["Pick a quiz", "Answer short questions that adapt to you", "See your result right away — free", "Unlock the full report if you want to go deeper"],
+  },
+  pt: {
+    title: "Como você ama de verdade? Descubra em 5 minutos.",
+    body: "Quizzes curtos e grátis que revelam os padrões por trás do jeito que você ama, confia e se conecta. Sem cadastro — seu resultado aparece na hora.",
+    cta: "Fazer o Quiz do Amor Grátis",
+    seeAll: "Ver todos os quizzes",
+    choose: "Todos os quizzes",
+    tag: "Grátis · 5 min · resultado na hora",
+    how: "Como funciona",
+    steps: ["Escolha um quiz", "Responda perguntas curtas que se adaptam a você", "Veja seu resultado na hora — grátis", "Desbloqueie o relatório completo se quiser ir mais fundo"],
+  },
+  es: {
+    title: "¿Cómo amas de verdad? Descúbrelo en 5 minutos.",
+    body: "Tests breves y gratis que revelan los patrones detrás de cómo amas, confías y conectas. Sin registro — tu resultado aparece al momento.",
+    cta: "Hacer el Test del Amor Gratis",
+    seeAll: "Ver todos los tests",
+    choose: "Todos los tests",
+    tag: "Gratis · 5 min · resultado al instante",
+    how: "Cómo funciona",
+    steps: ["Elige un test", "Responde preguntas breves que se adaptan a ti", "Ve tu resultado al momento — gratis", "Desbloquea el informe completo si quieres profundizar"],
+  },
+};
 
 // The deliberate full-catalog surface stays at /explore
 // (docs/ARCHITECTURE.md — Progressive Discovery / Explore Mode); this
@@ -27,34 +70,48 @@ export default async function Home() {
   const configs = (await Promise.all(slugs.map((slug) => getAssessmentConfig(slug)))).filter(
     (c): c is NonNullable<typeof c> => c !== null
   );
-  configs.sort((a, b) => a.name.localeCompare(b.name));
+  const requestLang = await getRequestLang();
+  // Translated quizzes first for non-English visitors.
+  configs.sort((a, b) => Number(hasTranslation(b.slug, requestLang)) - Number(hasTranslation(a.slug, requestLang)) || a.name.localeCompare(b.name));
+  const lang: Lang = hasTranslation(FEATURED_SLUG, requestLang) ? requestLang : "en";
+  const t = HOME[lang];
+
+  const [featured, anonymousSessionId] = await Promise.all([
+    prisma.assessment.findUnique({ where: { slug: FEATURED_SLUG }, select: { id: true, status: true } }),
+    readAnonymousSessionId(),
+  ]);
+  const featuredCta =
+    featured && featured.status === "published"
+      ? await getAssessmentCtaState({ anonymousSessionId, slug: FEATURED_SLUG, assessmentId: featured.id })
+      : null;
 
   return (
-    <Screen align="top" eyebrow={<PublicNav />}>
-      <h1 className="font-display text-[34px] leading-[1.15] text-[var(--inner-ink)]">
-        Discover the patterns shaping how you connect, communicate and experience yourself.
-      </h1>
-      <p className="mt-5 text-[18px] leading-relaxed text-[var(--inner-ink-soft)]">
-        INNER is a personal discovery platform — short, adaptive conversations that reveal real patterns in how you
-        love, decide, connect, and show up. No account needed, results in minutes.
-      </p>
-      <Link
-        href="/explore"
-        className="mt-8 block rounded-[var(--inner-radius-md)] bg-[var(--inner-accent)] px-6 py-4 text-center text-[16px] font-medium text-[var(--inner-accent-contrast)]"
-      >
-        Explore Your First Discovery
-      </Link>
-      <Link
-        href="/how-it-works"
-        className="mt-3 block rounded-[var(--inner-radius-md)] border border-[var(--inner-line)] px-6 py-4 text-center text-[16px] font-medium text-[var(--inner-ink)]"
-      >
-        How INNER Works
-      </Link>
+    <Screen align="top" eyebrow={<PublicNav lang={lang} />}>
+      <h1 className="font-display text-[34px] leading-[1.15] text-[var(--inner-ink)]">{t.title}</h1>
+      <p className="mt-5 text-[18px] leading-relaxed text-[var(--inner-ink-soft)]">{t.body}</p>
+      <div className="mt-8">
+        {featuredCta ? (
+          <Suspense fallback={null}>
+            <AssessmentCTA slug={FEATURED_SLUG} ctaState={featuredCta} label={featuredCta.kind === "start" ? t.cta : undefined} lang={lang} />
+          </Suspense>
+        ) : (
+          <Link
+            href="/explore"
+            className="block rounded-[var(--inner-radius-md)] bg-[var(--inner-accent)] px-6 py-4 text-center text-[16px] font-medium text-[var(--inner-accent-contrast)]"
+          >
+            {t.seeAll}
+          </Link>
+        )}
+      </div>
+      <p className="mt-3 text-center text-[13px] text-[var(--inner-muted)]">{t.tag}</p>
+      <a href="#quizzes" className="mt-4 block text-center text-[14px] font-medium text-[var(--inner-ink)] underline underline-offset-4">
+        {t.seeAll} ↓
+      </a>
 
       {configs.length > 0 && (
-        <section className="mt-14">
+        <section id="quizzes" className="mt-14 scroll-mt-6">
           <h2 className="font-display text-[13px] font-medium uppercase tracking-[0.15em] text-[var(--inner-muted)]">
-            Choose where to start
+            {t.choose}
           </h2>
           <div className="mt-4 space-y-6">
             {EXPLORE_CATEGORIES.map((category) => {
@@ -62,7 +119,7 @@ export default async function Home() {
               if (inCategory.length === 0) return null;
               return (
                 <div key={category}>
-                  <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.15em] text-[var(--inner-muted)]">{category}</p>
+                  <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.15em] text-[var(--inner-muted)]">{CATEGORY_LABELS[lang][category] ?? category}</p>
                   <div className="space-y-3">
                     {inCategory.map((config) => (
                       <Link
@@ -72,6 +129,7 @@ export default async function Home() {
                       >
                         <h3 className="font-display text-[19px] text-[var(--inner-ink)]">{config.name}</h3>
                         <p className="mt-2 text-[14px] leading-relaxed text-[var(--inner-ink-soft)]">{config.hook}</p>
+                        <p className="mt-3 text-[12px] font-medium text-[var(--inner-accent)]">{t.tag} →</p>
                       </Link>
                     ))}
                   </div>
@@ -83,9 +141,9 @@ export default async function Home() {
       )}
 
       <section className="mt-14">
-        <h2 className="font-display text-[13px] font-medium uppercase tracking-[0.15em] text-[var(--inner-muted)]">How it works</h2>
+        <h2 className="font-display text-[13px] font-medium uppercase tracking-[0.15em] text-[var(--inner-muted)]">{t.how}</h2>
         <ol className="mt-4 space-y-3">
-          {HOW_IT_WORKS.map((step, i) => (
+          {t.steps.map((step, i) => (
             <li key={step} className="flex items-start gap-3 text-[15px] leading-relaxed text-[var(--inner-ink-soft)]">
               <span
                 aria-hidden
@@ -100,9 +158,9 @@ export default async function Home() {
       </section>
 
       <section className="mb-8 mt-14">
-        <h2 className="font-display text-[13px] font-medium uppercase tracking-[0.15em] text-[var(--inner-muted)]">Privacy</h2>
+        <h2 className="font-display text-[13px] font-medium uppercase tracking-[0.15em] text-[var(--inner-muted)]">{getMessages(lang).landing.privacy}</h2>
         <ul className="mt-4 space-y-2">
-          {TRUST_POINTS.map((point) => (
+          {getTrustPoints(lang).map((point) => (
             <li key={point} className="text-[14px] leading-relaxed text-[var(--inner-ink-soft)]">
               {point}
             </li>

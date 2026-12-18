@@ -11,6 +11,8 @@ import { track } from "@/lib/analytics";
 import { ReportPolling } from "@/components/ReportPolling";
 import { RecommendationLink } from "@/components/RecommendationLink";
 import { ReportView } from "@/components/ReportView";
+import { getQuizLang } from "@/lib/i18n/content";
+import { getMessages } from "@/lib/i18n/messages";
 import { ReportFeedbackForm } from "@/components/ReportFeedbackForm";
 import { PurchaseFeedbackForm } from "@/components/PurchaseFeedbackForm";
 
@@ -43,6 +45,8 @@ export default async function ReportPage({
   const anonymousSessionId = session.anonymousSessionId;
 
   const config = await getAssessmentConfig(session.sourceSlug);
+  const lang = await getQuizLang(session.sourceSlug);
+  const rm = getMessages(lang).report;
   if (!config) notFound();
 
   const entitlement = await prisma.entitlement.findFirst({ where: { assessmentSessionId: id } });
@@ -57,9 +61,9 @@ export default async function ReportPage({
       return (
         <Screen align="top">
           <LoadingState
-            eyebrow="One moment"
-            title="We hit a problem preparing your report."
-            body="Your payment went through — nothing was lost. We're on it, and this page will update automatically. If it's still stuck in a few minutes, contact support and we'll sort it out."
+            eyebrow={rm.wait}
+            title={rm.failedTitle}
+            body={rm.failedBody}
           />
           <p className="mt-6">
             <Link href="/support" className="text-[13px] text-[var(--inner-muted)] underline underline-offset-4">
@@ -98,9 +102,9 @@ export default async function ReportPage({
     return (
       <Screen align="top">
         <LoadingState
-          eyebrow="One moment"
-          title="Your INNER profile is being created."
-          body="Your report will be delivered to your email — this page will update on its own."
+          eyebrow={rm.wait}
+          title={rm.pendingTitle}
+          body={rm.pendingBody}
         />
         {recommendation && <RecommendationCard recommendation={recommendation} fromAssessmentId={session.assessmentId} />}
         <ReportPolling />

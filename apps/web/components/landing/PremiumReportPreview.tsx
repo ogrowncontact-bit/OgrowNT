@@ -3,16 +3,20 @@
 import { useEffect, useRef } from "react";
 import { formatPrice } from "@/lib/money";
 import { trackEvent } from "@/lib/clientTrack";
+import type { Lang } from "@/lib/i18n/lang";
+import { getMessages } from "@/lib/i18n/messages";
 
 interface Props {
   items: string[];
   priceCents: number;
   currency: string;
   assessmentId?: string;
+  lang?: Lang;
 }
 
 /** FASE 23 §PREMIUM REPORT SECTION — real structure (see lib/landingContent.ts's getPremiumPreviewItems), never a fabricated page count. Fires premium_preview_viewed once, the first time this section actually scrolls into view. */
-export function PremiumReportPreview({ items, priceCents, currency, assessmentId }: Props) {
+export function PremiumReportPreview({ items, priceCents, currency, assessmentId, lang = "en" }: Props) {
+  const m = getMessages(lang).landing;
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -38,7 +42,7 @@ export function PremiumReportPreview({ items, priceCents, currency, assessmentId
 
   return (
     <section ref={ref} className="mt-12 rounded-[var(--inner-radius-lg)] border border-[var(--inner-line)] bg-[var(--inner-card)] p-6">
-      <p className="text-xs font-medium uppercase tracking-[0.15em] text-[var(--inner-muted)]">Inside the complete report</p>
+      <p className="text-xs font-medium uppercase tracking-[0.15em] text-[var(--inner-muted)]">{m.insideReport}</p>
       <p className="font-display mt-2 text-[24px] text-[var(--inner-ink)]">{formatPrice(priceCents, currency)}</p>
       <ul className="mt-4 space-y-2">
         {items.map((item) => (
@@ -49,7 +53,7 @@ export function PremiumReportPreview({ items, priceCents, currency, assessmentId
         ))}
       </ul>
       <p className="mt-4 text-[13px] leading-relaxed text-[var(--inner-muted)]">
-        Available as a private web page and a downloadable PDF, both yours to keep.
+        {m.reportFormats}
       </p>
     </section>
   );

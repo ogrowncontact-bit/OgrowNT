@@ -3,17 +3,21 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Screen, Button, Checkbox } from "@inner/ui";
+import type { Lang } from "@/lib/i18n/lang";
+import { getMessages } from "@/lib/i18n/messages";
 
 interface CheckoutFormProps {
   slug: string;
   assessmentSessionId: string;
   productName: string;
   priceLabel: string;
+  lang?: Lang;
 }
 
 const CONSENT_VERSION = "v1";
 
-export function CheckoutForm({ slug, assessmentSessionId, productName, priceLabel }: CheckoutFormProps) {
+export function CheckoutForm({ slug, assessmentSessionId, productName, priceLabel, lang = "en" }: CheckoutFormProps) {
+  const m = getMessages(lang).checkout;
   const [email, setEmail] = useState("");
   const [marketingConsent, setMarketingConsent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -29,13 +33,13 @@ export function CheckoutForm({ slug, assessmentSessionId, productName, priceLabe
       const res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ assessmentSessionId, email, marketingConsent, consentVersion: CONSENT_VERSION }),
+        body: JSON.stringify({ assessmentSessionId, email, marketingConsent, consentVersion: CONSENT_VERSION, language: lang === "en" ? undefined : lang }),
       });
-      if (!res.ok) throw new Error((await res.json().catch(() => null))?.error ?? "Couldn't start checkout — please try again.");
+      if (!res.ok) throw new Error((await res.json().catch(() => null))?.error ?? m.error);
       const data = await res.json();
       window.location.href = data.checkoutUrl;
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Something went wrong.");
+      setError(e instanceof Error ? e.message : m.error);
       setSubmitting(false);
     }
   }
@@ -46,7 +50,7 @@ export function CheckoutForm({ slug, assessmentSessionId, productName, priceLabe
       footer={
         <>
           <Button onClick={handleSubmit} disabled={!emailValid || submitting}>
-            {submitting ? "..." : `Continue to Payment — ${priceLabel}`}
+            {submitting ? "..." : m.pay(priceLabel)}
           </Button>
           {error && (
             <p role="alert" className="mt-3 text-sm text-[var(--inner-accent)]">
@@ -56,12 +60,12 @@ export function CheckoutForm({ slug, assessmentSessionId, productName, priceLabe
         </>
       }
     >
-      <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-[var(--inner-muted)]">Almost there</p>
+      <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-[var(--inner-muted)]">{m.eyebrow}</p>
       <h1 id="checkout-email-heading" className="font-display text-[26px] leading-snug text-[var(--inner-ink)]">
-        Where should we send your report?
+        {m.title}
       </h1>
       <p className="mt-3 text-[14px] leading-relaxed text-[var(--inner-ink-soft)]">
-        Your report is generated from your own answers, and delivered privately to this address.
+        {m.intro}
       </p>
 
       <div className="mt-6 flex items-center justify-between rounded-[var(--inner-radius-md)] border border-[var(--inner-line)] bg-[var(--inner-card)] px-4 py-3">
@@ -83,29 +87,32 @@ export function CheckoutForm({ slug, assessmentSessionId, productName, priceLabe
 
         <div className="mt-5">
           <Checkbox checked={marketingConsent} onChange={setMarketingConsent}>
-            I&apos;d like to receive new INNER experiences, recommendations and updates by email.
+            {m.consent}
           </Checkbox>
         </div>
 
         <p className="mt-4 text-xs leading-relaxed text-[var(--inner-muted)]">
-          We&apos;ll always send your report to this address regardless of the box above — that&apos;s required to
-          deliver what you&apos;re paying for. The box only controls future emails, and you can unsubscribe any time.
+          {m.consentNote}
         </p>
 
         <p className="mt-4 text-xs leading-relaxed text-[var(--inner-muted)]">
-          By continuing you agree to our{" "}
+          {m.withdrawal}
+        </p>
+
+        <p className="mt-4 text-xs leading-relaxed text-[var(--inner-muted)]">
+          {m.agree}{" "}
           <Link href="/terms" className="underline">
-            Terms of Service
+            {m.terms}
           </Link>{" "}
-          and{" "}
+          {m.and}{" "}
           <Link href="/privacy-policy" className="underline">
-            Privacy Policy
+            {m.privacy}
           </Link>
-          . See our{" "}
+          {m.see}{" "}
           <Link href="/refund" className="underline">
-            Refund Policy
+            {m.refund}
           </Link>{" "}
-          for how refund requests are handled.
+          {m.refundTail}
         </p>
       </div>
     </Screen>
