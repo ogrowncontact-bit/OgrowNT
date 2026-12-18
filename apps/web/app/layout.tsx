@@ -21,6 +21,9 @@ export const metadata: Metadata = {
     title,
     description,
   },
+  other: {
+    "p:domain_verify": "aadafd2152a18b5bd3de18f4075de714",
+  },
 };
 
 export const viewport: Viewport = {
