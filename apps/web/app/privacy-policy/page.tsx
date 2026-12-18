@@ -39,9 +39,11 @@ export default function PrivacyPolicyPage() {
       <section>
         <h2>3. How we use AI</h2>
         <p>
-          Some of your assessment answers are sent to Anthropic&apos;s Claude API to generate adaptive follow-up
-          questions and to draft the narrative sections of your report. This processing is used only to generate
-          your questions and report — it is not used to build an advertising profile of you.
+          Some of your assessment answers (never your name or email) are sent to an AI
+          provider — Cloudflare Workers AI or Anthropic&apos;s Claude API — to generate adaptive follow-up questions
+          and to draft the narrative sections of your report. This processing is used only to generate your
+          questions and report — it is not used to build an advertising profile of you, and these providers state
+          they do not use it to train their models.
         </p>
       </section>
 
@@ -74,6 +76,9 @@ export default function PrivacyPolicyPage() {
           </li>
           <li>
             <strong>Anthropic</strong> — AI generation of adaptive questions and report content (Section 3).
+          </li>
+          <li>
+            <strong>Cloudflare</strong> — AI generation of adaptive questions and report content (Workers AI, Section 3).
           </li>
           <li>
             <strong>Vercel</strong> — running the application and database.
