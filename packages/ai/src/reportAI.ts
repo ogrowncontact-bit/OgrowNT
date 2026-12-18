@@ -264,7 +264,7 @@ export async function generateReport(
   let sections = context.sections.map((spec, i) => {
     const raw = result.data[spec.key];
     if (typeof raw !== "string" || !raw.trim()) return fallback[i];
-    const filtered = enforceNonDiagnostic(raw.trim());
+    const filtered = enforceNonDiagnostic(stripRepeatedTitle(raw.trim(), spec.title));
     if (!filtered.ok) return fallback[i]; // that section falls back; the rest of the report is unaffected
     return { key: spec.key, title: spec.title, body: filtered.text, aiGenerated: true };
   });
@@ -372,6 +372,12 @@ async function retryFlaggedSections(
  * generateReport()); a non-English fallback is a known limitation until a
  * template is authored per language.
  */
+/** Some models start a body by repeating its heading ("Sua Assinatura: ..."); the heading is already shown. */
+function stripRepeatedTitle(body: string, title: string): string {
+  const escaped = title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return body.replace(new RegExp(`^\\**${escaped}\\**\\s*[:—–-]\\s*`, "i"), "").trim() || body;
+}
+
 function buildAuthoredSections(context: ReportContext, pack: FallbackPack): GeneratedReportSection[] {
   const sorted = Object.entries(context.dimensionScores).sort((a, b) => b[1] - a[1]);
   const top = sorted[0];

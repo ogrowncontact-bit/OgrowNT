@@ -1,5 +1,11 @@
 import type { ReportDocument, ReportDocumentSection } from "@inner/ai";
 
+const REPORT_UI: Record<string, { full: string; dims: string; dimsNote: string }> = {
+  en: { full: "Full Report", dims: "Your Dimensions", dimsNote: "Relative pattern based on your responses — not a clinical measurement." },
+  pt: { full: "Relatório Completo", dims: "Suas Dimensões", dimsNote: "Padrão relativo com base nas suas respostas — não é uma medição clínica." },
+  es: { full: "Informe Completo", dims: "Tus Dimensiones", dimsNote: "Patrón relativo según tus respuestas — no es una medición clínica." },
+};
+
 interface ReportViewProps {
   assessmentLabel: string;
   document: ReportDocument;
@@ -32,18 +38,19 @@ export function ReportView({ assessmentLabel, document, recommendationSlot }: Re
   const otherSections = nonSignatureSections.filter((s) => s !== reflectionSection);
   const closingSection = otherSections.find((s) => s.role === "closing");
   const bodySections = otherSections.filter((s) => s !== closingSection);
+  const ui = REPORT_UI[document.meta?.language ?? "en"] ?? REPORT_UI.en;
 
   return (
     <div>
-      <p className={EYEBROW}>{assessmentLabel} — Full Report</p>
+      <p className={EYEBROW}>{assessmentLabel} — {ui.full}</p>
       <h1 className="font-display text-[30px] leading-tight text-[var(--inner-ink)]">{document.profile.name}</h1>
 
       <p className="mt-6 font-display text-[18px] leading-relaxed text-[var(--inner-ink-soft)]">{document.summary}</p>
 
       {document.dimensions.length > 0 && (
         <div className="mt-10">
-          <p className={EYEBROW}>Your Dimensions</p>
-          <p className="mb-5 text-[12px] text-[var(--inner-muted)]">Relative pattern based on your responses — not a clinical measurement.</p>
+          <p className={EYEBROW}>{ui.dims}</p>
+          <p className="mb-5 text-[12px] text-[var(--inner-muted)]">{ui.dimsNote}</p>
           <div className="space-y-3">
             {[...document.dimensions]
               .sort((a, b) => b.normalized - a.normalized)
