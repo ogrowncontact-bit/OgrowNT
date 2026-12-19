@@ -11,6 +11,8 @@ import { track } from "@/lib/analytics";
 import { ShareResultButton } from "@/components/ShareResultButton";
 import { getQuizLang, localizedDimensionLabel } from "@/lib/i18n/content";
 import { getMessages } from "@/lib/i18n/messages";
+import { getPremiumPreviewItems } from "@/lib/landingContent";
+import { LockedSections } from "@/components/LockedSections";
 
 const dimensionLabels = Object.fromEntries(dimensionPool.map((d) => [d.key, d.label]));
 
@@ -116,6 +118,10 @@ export default async function ResultPage({ params }: { params: Promise<{ slug: s
         </svg>
         {m.locked(lockedInsightCount)}
       </p>
+
+      <div className="mt-4">
+        <LockedSections titles={getPremiumPreviewItems(config, lang)} lang={lang} href={`/${slug}/session/${id}/paywall`} max={3} />
+      </div>
 
       <div className="mt-4">
         <ShareResultButton shareTitle={shareTitle} shareText={shareText} label={m.share} copiedLabel={m.copied} />

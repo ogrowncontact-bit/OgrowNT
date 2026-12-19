@@ -15,6 +15,7 @@ import { getQuizLang } from "@/lib/i18n/content";
 import { getMessages } from "@/lib/i18n/messages";
 import { ReportFeedbackForm } from "@/components/ReportFeedbackForm";
 import { PurchaseFeedbackForm } from "@/components/PurchaseFeedbackForm";
+import { PrintReportButton } from "@/components/PrintReportButton";
 
 export const metadata = { robots: { index: false, follow: false } };
 
@@ -135,12 +136,11 @@ export default async function ReportPage({
         </div>
       )}
 
-      <a
-        href={`/api/reports/${report.id}/pdf`}
-        className="mb-6 inline-block rounded-[var(--inner-radius-md)] border border-[var(--inner-line)] bg-[var(--inner-card)] px-5 py-3 text-[15px] font-medium text-[var(--inner-ink)]"
-      >
-        Download PDF
-      </a>
+      <PrintReportButton
+        label={
+          document.meta?.language === "pt" ? "Salvar como PDF" : document.meta?.language === "es" ? "Guardar como PDF" : "Save as PDF"
+        }
+      />
 
       <ReportView
         assessmentLabel={config.name}

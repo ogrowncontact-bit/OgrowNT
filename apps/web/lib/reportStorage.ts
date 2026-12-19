@@ -1,4 +1,5 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
+import os from "node:os";
 import path from "node:path";
 
 /**
@@ -8,7 +9,7 @@ import path from "node:path";
  * exist; nothing else in the app should know the difference (it only
  * ever sees a `pdfObjectKey` string).
  */
-const REPORTS_DIR = path.join(process.cwd(), ".local-reports");
+const REPORTS_DIR = process.env.VERCEL ? path.join(os.tmpdir(), "inner-reports") : path.join(process.cwd(), ".local-reports");
 
 export async function storeReportPdf(reportId: string, pdf: Buffer): Promise<string> {
   await mkdir(REPORTS_DIR, { recursive: true });

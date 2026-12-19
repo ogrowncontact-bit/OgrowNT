@@ -182,9 +182,17 @@ export async function completeOrder(orderId: string): Promise<void> {
       generatedAt,
     });
 
-    const pdf = await renderReportPdf(document);
+    // The PDF is a bonus copy. It needs a headless browser that serverless
+    // hosting may not have, so a render failure must never block delivery:
+    // the web report page is the primary product.
+    let pdf: Buffer | null = null;
+    try {
+      pdf = await renderReportPdf(document);
+    } catch (error) {
+      console.warn("[commerce] PDF render failed — delivering web report only", error);
+    }
 
-    const quality = validateReportDocument(document, pdf);
+    const quality = validateReportDocument(document, pdf ?? undefined);
     if (!quality.ok) {
       // Never blocks delivery — the deterministic fallback already
       // guarantees a non-empty, complete document, so a hard-fail here
@@ -228,7 +236,14 @@ export async function completeOrder(orderId: string): Promise<void> {
       },
     });
 
-    const objectKey = await storeReportPdf(report.id, pdf);
+    let objectKey: string | null = null;
+    if (pdf) {
+      try {
+        objectKey = await storeReportPdf(report.id, pdf);
+      } catch (error) {
+        console.warn("[commerce] PDF storage failed", error);
+      }
+    }
     const reportViewUrl = `${appBaseUrl()}/${session.sourceSlug}/session/${session.id}/report`;
 
     const emailProvider = getEmailProvider();
@@ -236,7 +251,7 @@ export async function completeOrder(orderId: string): Promise<void> {
       to: user.email,
       subject: `${config.name} — your report is ready`,
       html: renderReportDeliveryEmail({ assessmentName: config.name, profileName: primary.name, reportViewUrl }),
-      attachments: [{ filename: "inner-report.pdf", content: pdf, contentType: "application/pdf" }],
+      attachments: pdf ? [{ filename: "inner-report.pdf", content: pdf, contentType: "application/pdf" }] : [],
     });
     await recordEmailEvent({
       userId: order.userId,

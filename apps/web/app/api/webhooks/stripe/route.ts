@@ -1,8 +1,11 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse, after } from "next/server";
 import { prisma } from "@inner/db";
 import { getPaymentProvider } from "@/lib/payments";
 import { completeOrder } from "@/lib/commerce";
 import { markOrderCancelled } from "@/lib/orderCancellation";
+
+// Report generation (AI + assembly) can take ~1 minute; give the function room.
+export const maxDuration = 300;
 
 /** Real Stripe webhook — the only trigger that grants an entitlement in production. Unreachable/no-op path while MockProvider is active. */
 export async function POST(request: NextRequest) {
@@ -26,7 +29,16 @@ export async function POST(request: NextRequest) {
   }
 
   if (event.type === "payment_completed") {
-    await completeOrder(order.id);
+    // Answer Stripe right away (it times out slow webhooks and retries),
+    // then generate the report after the response. completeOrder is
+    // idempotent, so a Stripe retry can't double-deliver.
+    after(async () => {
+      try {
+        await completeOrder(order.id);
+      } catch (error) {
+        console.error(`[webhooks/stripe] completeOrder failed for ${order.id}`, error);
+      }
+    });
   } else {
     // payment_cancelled (checkout.session.expired) — markOrderCancelled is a
     // no-op if the order already moved past "pending" (completed by a

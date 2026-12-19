@@ -12,7 +12,8 @@ import { formatPrice } from "@/lib/money";
 import { getPremiumPreviewItems } from "@/lib/landingContent";
 import { getQuizLang } from "@/lib/i18n/content";
 import { getMessages } from "@/lib/i18n/messages";
-import { ReportSectionBlock, CARD, EYEBROW } from "@/components/ReportView";
+import { ReportSectionBlock, EYEBROW } from "@/components/ReportView";
+import { LockedSections } from "@/components/LockedSections";
 
 /**
  * FASE 29 §REPORT PREVIEW — sits between the paywall (which lists WHAT the
@@ -112,11 +113,9 @@ export default async function ReportPreviewPage({ params }: { params: Promise<{ 
         ))}
       </div>
 
-      <div className={`${CARD} mt-8`}>
+      <div className="mt-8">
         <p className={EYEBROW}>{m.locked}</p>
-        <p className="text-[14px] leading-relaxed text-[var(--inner-ink-soft)]">
-          {m.lockedBody(previewItems.length, previewItems.slice(0, 3).join(", "), previewItems.length > 3)}
-        </p>
+        <LockedSections titles={previewItems} lang={lang} href={`/${slug}/session/${id}/checkout`} max={6} />
       </div>
     </Screen>
   );
