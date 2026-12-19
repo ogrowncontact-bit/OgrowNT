@@ -19,6 +19,8 @@ const nextConfig: NextConfig = {
   // up reaches the monorepo root where the pnpm store actually lives.
   outputFileTracingIncludes: {
     "/**/*": ["../../node_modules/.pnpm/@prisma+client*/node_modules/.prisma/client/**/*"],
+    // Fonts read from disk by the share-card image route.
+    "/api/share-card/[id]": ["./assets/fonts/**/*"],
   },
   transpilePackages: [
     "@inner/ui",

@@ -123,8 +123,15 @@ export default async function ResultPage({ params }: { params: Promise<{ slug: s
         <LockedSections titles={getPremiumPreviewItems(config, lang)} lang={lang} href={`/${slug}/session/${id}/paywall`} max={3} />
       </div>
 
-      <div className="mt-4">
+      <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
         <ShareResultButton shareTitle={shareTitle} shareText={shareText} label={m.share} copiedLabel={m.copied} />
+        <a
+          href={`/api/share-card/${id}?lang=${lang}`}
+          download={`inner-${slug}.png`}
+          className="text-[15px] font-medium text-[var(--inner-accent)] underline underline-offset-4"
+        >
+          {lang === "pt" ? "Baixar meu cartão para os Stories" : lang === "es" ? "Descargar mi tarjeta para Stories" : "Save my card for Stories"}
+        </a>
       </div>
     </Screen>
   );
