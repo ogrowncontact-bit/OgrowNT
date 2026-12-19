@@ -3,10 +3,14 @@ import type { Lang } from "../lang";
 import type { ContentOverlay } from "./types";
 import { lovePt } from "./love.pt";
 import { loveEs } from "./love.es";
+import { intimacyPt } from "./intimacy.pt";
+import { intimacyEs } from "./intimacy.es";
+import { relationshipPt } from "./relationship.pt";
+import { relationshipEs } from "./relationship.es";
 
 const OVERLAYS: Partial<Record<Lang, Record<string, ContentOverlay>>> = {
-  pt: { love: lovePt },
-  es: { love: loveEs },
+  pt: { love: lovePt, intimacy: intimacyPt, relationship: relationshipPt },
+  es: { love: loveEs, intimacy: intimacyEs, relationship: relationshipEs },
 };
 
 export function getContentOverlay(slug: string, lang: Lang): ContentOverlay | null {
