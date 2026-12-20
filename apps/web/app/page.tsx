@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { HeartCircles } from "@/components/HeartCircles";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { Screen } from "@inner/ui";
 import { prisma } from "@inner/db";
 import { getAssessmentConfig, listPublishedSlugs } from "@/lib/assessments";
@@ -10,6 +11,7 @@ import { EXPLORE_CATEGORIES, categoryForSlug } from "@/lib/exploreCategories";
 import { AssessmentCTA } from "@/components/landing/AssessmentCTA";
 import { getAssessmentCtaState } from "@/lib/assessmentCtaState";
 import { readAnonymousSessionId } from "@/lib/anonymousSession";
+import { socialStartHref, type SearchParams } from "@/lib/socialEntry";
 import { getRequestLang, type Lang } from "@/lib/i18n/lang";
 import { getMessages } from "@/lib/i18n/messages";
 import { hasTranslation } from "@/lib/i18n/content";
@@ -66,8 +68,13 @@ const HOME: Record<Lang, { title: string; body: string; cta: string; seeAll: str
 // immediately, not just at the next build.
 export const dynamic = "force-dynamic";
 
-export default async function Home() {
+export default async function Home({ searchParams }: { searchParams: Promise<SearchParams> }) {
   const slugs = await listPublishedSlugs();
+  // Visitors from our Instagram/Pinterest go straight into the featured quiz.
+  if (slugs.includes(FEATURED_SLUG)) {
+    const directHref = await socialStartHref(FEATURED_SLUG, await searchParams);
+    if (directHref) redirect(directHref);
+  }
   const configs = (await Promise.all(slugs.map((slug) => getAssessmentConfig(slug)))).filter(
     (c): c is NonNullable<typeof c> => c !== null
   );

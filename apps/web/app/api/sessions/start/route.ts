@@ -57,6 +57,12 @@ export async function POST(request: NextRequest) {
     },
   });
 
+  // Direct links (/[slug]/start) skip the landing page; count the visit here so
+  // the funnel's first stage still covers everyone who arrived.
+  if (body?.direct === true) {
+    await track({ anonymousSessionId, eventName: "landing_view", assessmentId: assessment.id, properties: { slug, direct: true }, utm });
+  }
+
   await track({
     anonymousSessionId,
     eventName: "assessment_started",

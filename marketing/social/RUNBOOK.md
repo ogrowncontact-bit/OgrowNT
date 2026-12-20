@@ -26,6 +26,10 @@ Responda comentários novos em @inner.quiz (no máximo ~15/dia, nada automático
 ## 4. Melhorar o funil
 Com os números, identifique ONDE está o maior vazamento (alcance → clique → início do quiz → conclusão → paywall → compra) e proponha até 3 melhorias concretas (gancho, criativo, legenda, página, preço/oferta). Mudanças pequenas de texto/criativo podem ser preparadas; mudanças de código, preço ou gasto de dinheiro só com OK do Neto.
 
+## Links
+Todo link de divulgação abre direto na primeira pergunta do quiz ligado ao post: `https://ogrownt.vercel.app/<quiz>/start?lang=<pt|es|en>&utm_source=<instagram|pinterest>`.
+Nunca divulgue a página inicial nem a lista de quizzes.
+
 ## Regras
 - Nunca digitar senhas/códigos; se pedir login, avise o Neto.
 - Gastar dinheiro (anúncios, ferramentas pagas) só com OK explícito.

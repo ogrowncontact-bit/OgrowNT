@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { prisma } from "@inner/db";
 import { getAssessmentConfig } from "@/lib/assessments";
 import { AssessmentLandingTemplate } from "@/components/AssessmentLandingTemplate";
 import { getFaqItems, getLandingContentOverrides } from "@/lib/landingContent";
 import { getAssessmentCtaState } from "@/lib/assessmentCtaState";
 import { readAnonymousSessionId } from "@/lib/anonymousSession";
+import { socialStartHref, type SearchParams } from "@/lib/socialEntry";
 import { getSiteUrl } from "@/lib/siteUrl";
 import { getContentOverlay, getQuizLang } from "@/lib/i18n/content";
 
@@ -37,10 +38,19 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
-export default async function ExperienceLanding({ params }: { params: Promise<{ slug: string }> }) {
+export default async function ExperienceLanding({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<SearchParams>;
+}) {
   const { slug } = await params;
   const config = await getAssessmentConfig(slug);
   if (!config) notFound();
+
+  const directHref = await socialStartHref(slug, await searchParams);
+  if (directHref) redirect(directHref);
 
   const lang = await getQuizLang(slug);
   const [assessment, landingContent, anonymousSessionId] = await Promise.all([
