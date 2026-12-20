@@ -10,3 +10,10 @@
 - Instagram, Pinterest, comentários e /admin: **não coletados** — a rotina rodou na nuvem, sem o Chrome do Neto. Sem números ≠ zero.
 - Site verificado: /love e /love?lang=pt respondem 200.
 - Agenda conferida: todos os arquivos dos posts de 20 a 30/12 existem no repo.
+
+## 2026-12-20 (rotina automática, 18:58 Madri)
+- Post do dia (carrossel-pt, "Os 8 padrões de amor"): **não publicado pela rotina** — rodou na nuvem, sem o Chrome do Neto. Entrada continua pendente na agenda.
+- Instagram, Pinterest, comentários e /admin: **não coletados**, pelo mesmo motivo (2º dia seguido). Sem números ≠ zero; sem comparação com ontem.
+- Site verificado: home, /love, /love?lang=pt e /love?lang=es respondem 200; /admin redireciona (exige login).
+- Agenda conferida: todos os arquivos dos posts de 20 a 30/12 existem no repo.
+- Medição: os links da agenda não têm UTM; o site já lê utm_source/medium/campaign/content.
