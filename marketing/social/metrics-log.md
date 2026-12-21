@@ -17,3 +17,9 @@
 - Site verificado: home, /love, /love?lang=pt e /love?lang=es respondem 200; /admin redireciona (exige login).
 - Agenda conferida: todos os arquivos dos posts de 20 a 30/12 existem no repo.
 - Medição: os links da agenda não têm UTM; o site já lê utm_source/medium/campaign/content.
+
+## 2026-12-21 (rotina automática, 18:58 Madri)
+- Post do dia (Reel pt-3-menos-brigas, "Ano novo, menos brigas"): **não publicado pela rotina** — rodou na nuvem, sem o Chrome do Neto (3º dia seguido). Pendentes na agenda: carrossel-pt (20/12) e este Reel (21/12).
+- Instagram, Pinterest, comentários e /admin: **não coletados**, pelo mesmo motivo. Sem números ≠ zero; sem comparação com ontem.
+- Site verificado: home, /love, /love?lang=pt e /love?lang=es respondem 200; /admin redireciona (exige login).
+- Arquivos dos próximos posts (22–30/12) presentes no repo.
