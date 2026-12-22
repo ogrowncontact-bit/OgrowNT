@@ -23,3 +23,9 @@
 - Instagram, Pinterest, comentários e /admin: **não coletados**, pelo mesmo motivo. Sem números ≠ zero; sem comparação com ontem.
 - Site verificado: home, /love, /love?lang=pt e /love?lang=es respondem 200; /admin redireciona (exige login).
 - Arquivos dos próximos posts (22–30/12) presentes no repo.
+
+## 2026-12-22 (rotina automática, 18:58 Madri)
+- Post do dia (Reel pt-2-antes-2027): **não publicado pela rotina** — rodou na nuvem, sem o Chrome do Neto (4º dia seguido). Pendentes na agenda: carrossel-pt (20/12), Reel pt-3 (21/12) e este Reel (22/12).
+- Instagram, Pinterest, comentários e /admin: **não coletados**, pelo mesmo motivo. Sem números ≠ zero; sem comparação com ontem.
+- Site verificado: home, /love, /love?lang=pt e /love?lang=es respondem 200; /admin redireciona (exige login).
+- Arquivos dos próximos posts (22–30/12) presentes no repo.
