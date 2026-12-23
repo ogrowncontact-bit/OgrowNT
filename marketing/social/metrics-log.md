@@ -29,3 +29,9 @@
 - Instagram, Pinterest, comentários e /admin: **não coletados**, pelo mesmo motivo. Sem números ≠ zero; sem comparação com ontem.
 - Site verificado: home, /love, /love?lang=pt e /love?lang=es respondem 200; /admin redireciona (exige login).
 - Arquivos dos próximos posts (22–30/12) presentes no repo.
+
+## 2026-12-23 (rotina automática, 18:58 Madri)
+- Post do dia (Reel es-1-tarda, "Tarda en responder… ¿A, B, C o D?"): **não publicado pela rotina** — rodou na nuvem, sem o Chrome do Neto (5º dia seguido). Pendentes na agenda: 20, 21, 22 e 23/12.
+- Instagram, Pinterest, comentários e /admin: **não coletados**, pelo mesmo motivo. Sem números ≠ zero; sem comparação com ontem.
+- Site verificado: home, /love, /love?lang=pt e /love?lang=es respondem 200; /admin redireciona (exige login).
+- Arquivos dos próximos posts (23–30/12) presentes no repo.
