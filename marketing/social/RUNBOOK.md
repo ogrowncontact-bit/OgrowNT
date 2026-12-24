@@ -4,6 +4,7 @@ Projeto: INNER (quizzes) — site https://ogrownt.vercel.app, quiz principal /lo
 Contas deste projeto (e SOMENTE estas — nunca usar/misturar a REFUGIO ou outras contas do Neto):
 - Instagram: **@inner.quiz** ("INNER · Quizzes"), conta de criador.
 - Pinterest: **Your Love Pattern | Relationship Quizzes** (@yourlovepattern), quadro "Love Pattern Quiz | Relationships".
+- YouTube: **INNER · Quizzes** (@inner.quizzes), na conta ogrowncontact@gmail.com. Nunca postar no canal OGzen (@OGzen10), que fica na mesma conta.
 
 ## 1. Post do dia (Instagram)
 1. Abra `schedule.json`, pegue a entrada com `date` = hoje (Europe/Madrid) e `status` diferente de `posted`.
@@ -11,6 +12,15 @@ Contas deste projeto (e SOMENTE estas — nunca usar/misturar a REFUGIO ou outra
 3. Create → Post → envie os arquivos (`file_upload`, caminhos absolutos desta pasta). Reel: recorte 9:16. Carrossel: selecione as 10 imagens em ordem, recorte 4:5.
 4. Cole a legenda (`caption`) e publique. Depois marque a entrada como `posted` no `schedule.json`, faça commit e push no repo (`marketing: posted <date>`).
 5. Pinterest: se em br.pinterest.com/settings/claim o Instagram já estiver ligado (auto-publish), não faça nada. Se não estiver, publique o mesmo conteúdo como Pin (imagem/vídeo) no quadro do projeto, com título curto, descrição e o `link` da entrada.
+
+## 1b. YouTube Shorts
+Só para entradas do dia que tenham o campo `youtube` com `status` diferente de `posted` (Reels em ES e EN; carrossel não vai para o YouTube).
+1. Abra youtube.com/channel_switcher e escolha **INNER · Quizzes**. O canal ativo costuma ser o OGzen: só continue se o YouTube Studio mostrar INNER · Quizzes.
+2. Veja se o vídeo já não está no canal; se estiver, não repita.
+3. Create → Upload videos → envie o mesmo mp4 do Reel. Use `youtube.title` e `youtube.description`. Público: "No, it's not made for kids". Visibilidade: Public.
+4. Confira se apareceu na lista de conteúdo e marque `youtube.status` como `posted` (commit e push).
+5. Se pedir senha, código ou verificação, pare só esta parte e avise o Neto. Falha no YouTube não impede o post do Instagram, nem o contrário.
+6. No fim, volte para o canal que estava ativo antes.
 
 ## 2. Comentários
 Responda comentários novos em @inner.quiz (no máximo ~15/dia, nada automático em massa):
