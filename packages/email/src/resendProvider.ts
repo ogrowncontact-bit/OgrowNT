@@ -23,7 +23,11 @@ export class ResendProvider implements EmailProvider {
         content: a.content,
       })),
     });
-    if (result.error) return { ok: false };
+    if (result.error) {
+      // Without this the reason (e.g. "verify a domain") was lost.
+      console.warn("[email:resend] rejected", result.error.name, result.error.message);
+      return { ok: false };
+    }
     return { ok: true, providerRef: result.data?.id };
   }
 }

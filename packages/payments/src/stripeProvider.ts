@@ -109,6 +109,8 @@ export class StripeProvider implements PaymentProvider {
     try {
       const session = await this.stripe.checkout.sessions.retrieve(providerRef);
       if (session.payment_status === "paid") return "paid";
+      // Zero-amount orders (test purchases, 100% discounts) complete without a charge.
+      if (session.status === "complete" && session.payment_status === "no_payment_required") return "paid";
       if (session.status === "expired") return "cancelled";
       return "pending";
     } catch {
