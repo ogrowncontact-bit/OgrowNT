@@ -4,6 +4,7 @@ import { prisma } from "@inner/db";
 import { Screen, LoadingState } from "@inner/ui";
 import type { ReportDocument } from "@inner/ai";
 import { getAssessmentConfig } from "@/lib/assessments";
+import { hasPaidOrderInProgress } from "@/lib/paidOrder";
 import { readAnonymousSessionId } from "@/lib/anonymousSession";
 import { readAccessUserId } from "@/lib/access";
 import { selectRecommendation } from "@/lib/recommendation";
@@ -71,7 +72,15 @@ export default async function ReportPage({
               Contact support
             </Link>
           </p>
-          <ReportPolling />
+          <ReportPolling lang={lang} />
+        </Screen>
+      );
+    }
+    if (await hasPaidOrderInProgress(id)) {
+      return (
+        <Screen align="top">
+          <LoadingState eyebrow={rm.wait} title={rm.pendingTitle} body={rm.pendingBody} />
+          <ReportPolling lang={lang} />
         </Screen>
       );
     }
@@ -108,7 +117,7 @@ export default async function ReportPage({
           body={rm.pendingBody}
         />
         {recommendation && <RecommendationCard recommendation={recommendation} fromAssessmentId={session.assessmentId} />}
-        <ReportPolling />
+        <ReportPolling lang={lang} />
       </Screen>
     );
   }

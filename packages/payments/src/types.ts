@@ -12,6 +12,10 @@ export interface CreateCheckoutSessionParams {
   customerEmail: string;
   successUrl: string;
   cancelUrl: string;
+  /** Shown on the provider's hosted page; the Stripe account is shared by several shops. */
+  branding?: { displayName: string; iconUrl: string; buttonColor: string; backgroundColor: string };
+  /** Hosted page language (ISO 639-1); omitted = the browser's. */
+  locale?: "en" | "es" | "pt";
 }
 
 export interface CheckoutSession {

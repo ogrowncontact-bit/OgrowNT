@@ -1,9 +1,11 @@
-import { LANG_COOKIE } from "@/lib/i18n/lang";
+import { LANG_COOKIE, isLang } from "@/lib/i18n/lang";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@inner/db";
 import { SUPPORTED_REPORT_LANGUAGES } from "@inner/ai";
 import { getAssessmentConfig } from "@/lib/assessments";
 import { readAnonymousSessionId } from "@/lib/anonymousSession";
+import { hasPaidOrderInProgress } from "@/lib/paidOrder";
+import { getMessages } from "@/lib/i18n/messages";
 import { getPaymentProvider } from "@/lib/payments";
 import { track } from "@/lib/analytics";
 import { getEmergencyControls } from "@/lib/emergencyControls";
@@ -48,7 +50,7 @@ export async function POST(request: NextRequest) {
 
   // Already purchased — don't charge twice.
   const existingEntitlement = await prisma.entitlement.findFirst({ where: { assessmentSessionId } });
-  if (existingEntitlement) {
+  if (existingEntitlement || (await hasPaidOrderInProgress(assessmentSessionId))) {
     return NextResponse.json({
       checkoutUrl: `${appBaseUrl(request)}/${session.sourceSlug}/session/${assessmentSessionId}/report`,
     });
@@ -112,8 +114,10 @@ export async function POST(request: NextRequest) {
     orderId: order.id,
     amountCents: price.amountCents,
     currency: price.currency,
-    productName: `${config.name} — Personal Report`,
+    productName: getMessages(isLang(language) ? language : "en").checkout.product(config.name),
     customerEmail: email,
+    locale: isLang(language) ? language : undefined,
+    branding: { displayName: "INNER", iconUrl: `${appBaseUrl(request)}/inner-icon.png`, buttonColor: "#d1434f", backgroundColor: "#fbefea" },
     successUrl: `${appBaseUrl(request)}/${session.sourceSlug}/session/${assessmentSessionId}/report?checkout=success`,
     cancelUrl: `${appBaseUrl(request)}/${session.sourceSlug}/session/${assessmentSessionId}/paywall?payment=failed`,
   });

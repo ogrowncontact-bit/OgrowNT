@@ -20,8 +20,9 @@ export class StripeProvider implements PaymentProvider {
   }
 
   async createCheckoutSession(params: CreateCheckoutSessionParams): Promise<CheckoutSession> {
-    const session = await this.stripe.checkout.sessions.create({
+    const base: Stripe.Checkout.SessionCreateParams = {
       mode: "payment",
+      ...(params.locale ? { locale: params.locale } : {}),
       customer_email: params.customerEmail,
       line_items: [
         {
@@ -36,10 +37,37 @@ export class StripeProvider implements PaymentProvider {
       success_url: params.successUrl,
       cancel_url: params.cancelUrl,
       metadata: { orderId: params.orderId },
-    });
+    };
+    const session = await this.createBranded(base, params.branding);
 
     if (!session.url) throw new Error("Stripe did not return a checkout URL");
     return { url: session.url, providerRef: session.id };
+  }
+
+  /**
+   * branding_settings arrived in API 2025-09-30, newer than this SDK's default,
+   * so that one call pins a newer version. If Stripe ever refuses it, the sale
+   * matters more than the look: fall back to the plain page.
+   */
+  private async createBranded(base: Stripe.Checkout.SessionCreateParams, branding: CreateCheckoutSessionParams["branding"]) {
+    if (branding) {
+      try {
+        const branded = {
+          ...base,
+          branding_settings: {
+            display_name: branding.displayName,
+            icon: { type: "url", url: branding.iconUrl },
+            button_color: branding.buttonColor,
+            background_color: branding.backgroundColor,
+            border_style: "pill",
+          },
+        } as Stripe.Checkout.SessionCreateParams;
+        return await this.stripe.checkout.sessions.create(branded, { apiVersion: "2025-09-30.clover" });
+      } catch (error) {
+        console.warn("[payments] branded checkout refused, using the default look", error);
+      }
+    }
+    return this.stripe.checkout.sessions.create(base);
   }
 
   async parseWebhookEvent(rawBody: string, signature: string | null): Promise<PaymentWebhookEvent | null> {

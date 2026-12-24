@@ -112,13 +112,11 @@ const en = {
   },
   checkout: {
     product: (name: string) => `${name} — Personal Report`,
-    pay: (price: string) => `Continue to Payment — ${price}`,
-    eyebrow: "Almost there",
-    title: "Where should we send your report?",
-    intro: "Your report is generated from your own answers, and delivered privately to this address.",
+    pay: (price: string) => `Go to secure payment — ${price}`,
+    title: "Unlock your full report",
+    intro: "Your report opens on this same screen a minute or two after you pay.",
     consent: "I'd like to receive new quizzes, recommendations and updates by email.",
-    consentNote:
-      "We'll always send your report to this address regardless of the box above — that's required to deliver what you're paying for. The box only controls future emails, and you can unsubscribe any time.",
+    consentNote: "We use your email for this purchase. The box above only controls future emails, and you can unsubscribe any time.",
     withdrawal:
       "Your report is created and delivered immediately after payment. By continuing, you ask for immediate delivery and acknowledge that the 14-day right of withdrawal ends once the report has been delivered.",
     agree: "By continuing you agree to our",
@@ -129,6 +127,19 @@ const en = {
     refund: "Refund Policy",
     refundTail: "for how refund requests are handled.",
     error: "Couldn't start checkout — please try again.",
+    secure: "Secure payment",
+    secureLine: "Payment processed by Stripe · we never see your card",
+    oneTime: "One-time payment · no subscription",
+    opening: "Opening secure payment…",
+    emailLabel: "Your email",
+    emailPlaceholder: "you@example.com",
+    emailInvalid: "Please check your email address.",
+    youGet: "What you'll get",
+    trust: [
+      ["Is it a subscription?", "No. You pay once and that's it. Nothing renews."],
+      ["Is it safe to pay?", "Yes. You pay on Stripe's page. Your card details never reach us."],
+      ["Who sees my answers?", "They're private: never sold or published."],
+    ],
   },
   report: {
     wait: "One moment",
@@ -136,7 +147,7 @@ const en = {
     failedBody:
       "Your payment went through — nothing was lost. We're on it, and this page will update automatically. If it's still stuck in a few minutes, contact support and we'll sort it out.",
     pendingTitle: "Your profile is being created.",
-    pendingBody: "Your report will be delivered to your email — this page will update on its own.",
+    pendingBody: "This takes about a minute. Keep this page open — it updates on its own.",
   },
 };
 
@@ -249,13 +260,11 @@ const pt: Messages = {
   },
   checkout: {
     product: (name: string) => `${name} — Relatório Pessoal`,
-    pay: (price: string) => `Ir para o Pagamento — ${price}`,
-    eyebrow: "Quase lá",
-    title: "Pra onde enviamos o seu relatório?",
-    intro: "Seu relatório é gerado a partir das suas respostas e enviado de forma privada pra este endereço.",
+    pay: (price: string) => `Ir para o pagamento seguro — ${price}`,
+    title: "Desbloqueie seu relatório completo",
+    intro: "Seu relatório abre nesta mesma tela, um ou dois minutos depois do pagamento.",
     consent: "Quero receber novos quizzes, recomendações e novidades por e-mail.",
-    consentNote:
-      "Sempre enviaremos seu relatório pra este endereço, marcando ou não a caixa acima — isso é necessário pra entregar o que você está comprando. A caixa só vale pra e-mails futuros, e você pode cancelar quando quiser.",
+    consentNote: "Usamos seu e-mail para esta compra. A caixa acima só vale para e-mails futuros, e você pode cancelar quando quiser.",
     withdrawal:
       "Seu relatório é criado e entregue logo após o pagamento. Ao continuar, você pede a entrega imediata e reconhece que o direito de arrependimento de 14 dias termina quando o relatório é entregue.",
     agree: "Ao continuar, você concorda com nossos",
@@ -266,6 +275,19 @@ const pt: Messages = {
     refund: "Política de Reembolso",
     refundTail: "pra saber como tratamos pedidos de reembolso.",
     error: "Não foi possível abrir o pagamento — tente de novo.",
+    secure: "Pagamento seguro",
+    secureLine: "Pagamento pela Stripe · não vemos seu cartão",
+    oneTime: "Pagamento único · sem assinatura",
+    opening: "Abrindo o pagamento seguro…",
+    emailLabel: "Seu e-mail",
+    emailPlaceholder: "voce@exemplo.com",
+    emailInvalid: "Confira o seu e-mail.",
+    youGet: "O que você vai receber",
+    trust: [
+      ["É uma assinatura?", "Não. Você paga uma vez e pronto. Nada se renova."],
+      ["É seguro pagar?", "Sim. Você paga na página da Stripe. Os dados do cartão nunca chegam até nós."],
+      ["Quem vê minhas respostas?", "Elas são privadas: nunca vendidas nem publicadas."],
+    ],
   },
   report: {
     wait: "Só um momento",
@@ -273,7 +295,7 @@ const pt: Messages = {
     failedBody:
       "Seu pagamento foi aprovado — nada se perdeu. Já estamos cuidando disso, e esta página vai atualizar sozinha. Se continuar travado daqui a alguns minutos, fale com o suporte que a gente resolve.",
     pendingTitle: "Seu perfil está sendo criado.",
-    pendingBody: "Seu relatório também vai chegar no seu e-mail — esta página atualiza sozinha.",
+    pendingBody: "Leva cerca de um minuto. Não feche esta página: ela atualiza sozinha.",
   },
 };
 
@@ -384,13 +406,11 @@ const es: Messages = {
   },
   checkout: {
     product: (name: string) => `${name} — Informe Personal`,
-    pay: (price: string) => `Ir al Pago — ${price}`,
-    eyebrow: "Ya casi está",
-    title: "¿A dónde te enviamos el informe?",
-    intro: "Tu informe se genera a partir de tus respuestas y se envía de forma privada a esta dirección.",
+    pay: (price: string) => `Ir al pago seguro — ${price}`,
+    title: "Desbloquea tu informe completo",
+    intro: "Tu informe se abre en esta misma pantalla, uno o dos minutos después de pagar.",
     consent: "Quiero recibir nuevos tests, recomendaciones y novedades por email.",
-    consentNote:
-      "Siempre enviaremos tu informe a esta dirección, marques o no la casilla — es necesario para entregarte lo que compras. La casilla solo afecta a emails futuros y puedes darte de baja cuando quieras.",
+    consentNote: "Usamos tu email para esta compra. La casilla de arriba solo afecta a emails futuros y puedes darte de baja cuando quieras.",
     withdrawal:
       "Tu informe se crea y se entrega justo después del pago. Al continuar, solicitas la entrega inmediata y aceptas que el derecho de desistimiento de 14 días termina una vez entregado el informe.",
     agree: "Al continuar aceptas nuestros",
@@ -401,6 +421,19 @@ const es: Messages = {
     refund: "Política de Reembolsos",
     refundTail: "para saber cómo gestionamos los reembolsos.",
     error: "No se pudo abrir el pago — inténtalo de nuevo.",
+    secure: "Pago seguro",
+    secureLine: "Pago procesado por Stripe · no vemos tu tarjeta",
+    oneTime: "Pago único · sin suscripción",
+    opening: "Abriendo el pago seguro…",
+    emailLabel: "Tu email",
+    emailPlaceholder: "tu@email.com",
+    emailInvalid: "Revisa tu dirección de email.",
+    youGet: "Lo que vas a recibir",
+    trust: [
+      ["¿Es una suscripción?", "No. Pagas una vez y ya está. No se renueva nada."],
+      ["¿Es seguro pagar?", "Sí. Pagas en la página de Stripe. Los datos de tu tarjeta nunca nos llegan."],
+      ["¿Quién ve mis respuestas?", "Son privadas: nunca se venden ni se publican."],
+    ],
   },
   report: {
     wait: "Un momento",
@@ -408,7 +441,7 @@ const es: Messages = {
     failedBody:
       "Tu pago se ha realizado — no se ha perdido nada. Ya estamos en ello y esta página se actualizará sola. Si en unos minutos sigue igual, contacta con soporte y lo solucionamos.",
     pendingTitle: "Tu perfil se está creando.",
-    pendingBody: "Tu informe también llegará a tu email — esta página se actualiza sola.",
+    pendingBody: "Tarda alrededor de un minuto. No cierres esta página: se actualiza sola.",
   },
 };
 

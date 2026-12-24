@@ -3,6 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { prisma } from "@inner/db";
 import { Screen, Button } from "@inner/ui";
 import { getAssessmentConfig } from "@/lib/assessments";
+import { hasPaidOrderInProgress } from "@/lib/paidOrder";
 import { readAnonymousSessionId } from "@/lib/anonymousSession";
 import { track } from "@/lib/analytics";
 import { getPremiumPreviewItems, getTrustPoints } from "@/lib/landingContent";
@@ -33,6 +34,7 @@ export default async function PaywallPage({
 
   const existingEntitlement = await prisma.entitlement.findFirst({ where: { assessmentSessionId: id } });
   if (existingEntitlement) redirect(`/${slug}/session/${id}/report`);
+  if (await hasPaidOrderInProgress(id)) redirect(`/${slug}/session/${id}/report`);
 
   const profileResult = await prisma.profileResult.findUnique({ where: { assessmentSessionId: id } });
   const primary = profileResult ? config.profiles.find((p) => p.key === profileResult.primaryProfileKey) : undefined;
