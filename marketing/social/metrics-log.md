@@ -35,3 +35,12 @@
 - Instagram, Pinterest, comentários e /admin: **não coletados**, pelo mesmo motivo. Sem números ≠ zero; sem comparação com ontem.
 - Site verificado: home, /love, /love?lang=pt e /love?lang=es respondem 200; /admin redireciona (exige login).
 - Arquivos dos próximos posts (23–30/12) presentes no repo.
+
+## 2026-12-24 (revisão manual com o Chrome, 11h40 Madri)
+- Rotina automática de 20 a 23/12 **não postou**: roda na nuvem sem o Chrome (falta ligar "Require this computer" na tarefa, no app de computador).
+- Postado hoje: carrossel ES "Los 8 patrones de amor". Agenda reorganizada priorizando ES/EN (foco Europa); PT foi para 01–03/01.
+- Instagram — Reel pt-1 (5 dias): 113 views, 100 contas, 100% não seguidores; 3 curtidas, 2 salvamentos, 0 comentários, 0 compartilhamentos; 0 visitas ao perfil, 0 seguidores.
+- Bio do Instagram ainda **sem link** → nenhum clique possível para o quiz.
+- Pinterest (30 dias): 3 impressões no total; 5 pins ainda agendados (24–25/12); Instagram ainda não ligado ao Pinterest.
+- Site /admin: deslogado no Chrome → funil não coletado.
+- Leitura: o gancho segura (2 salvamentos em 100 contas), mas o funil está fechado na saída do Instagram (sem link) e o Pinterest ainda não ganhou distribuição.
