@@ -32,6 +32,17 @@ const nextConfig: NextConfig = {
     "@inner/email",
     "@inner/pdf",
   ],
+  // Short, readable link for the Instagram bio. Temporary (307) so the target
+  // can change later; the utm tags keep Instagram visits identifiable.
+  async redirects() {
+    return [
+      {
+        source: "/amor",
+        destination: "/love?lang=es&utm_source=instagram&utm_medium=bio",
+        permanent: false,
+      },
+    ];
+  },
   async headers() {
     return [
       {
