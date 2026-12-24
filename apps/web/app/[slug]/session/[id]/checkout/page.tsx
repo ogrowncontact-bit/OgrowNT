@@ -2,6 +2,7 @@ import { notFound, redirect } from "next/navigation";
 import { prisma } from "@inner/db";
 import { getAssessmentConfig } from "@/lib/assessments";
 import { readAnonymousSessionId } from "@/lib/anonymousSession";
+import { track } from "@/lib/analytics";
 import { CheckoutForm } from "@/components/CheckoutForm";
 import { formatPrice } from "@/lib/money";
 import { getQuizLang } from "@/lib/i18n/content";
@@ -26,6 +27,10 @@ export default async function CheckoutPage({ params }: { params: Promise<{ slug:
 
   const price = config.pricing.individual;
   const lang = await getQuizLang(session.sourceSlug);
+
+  // This page is now where a visitor first sees the paid offer, so it keeps the
+  // funnel's "Paywall viewed" stage alive (checkout_started fires on submit).
+  await track({ anonymousSessionId, eventName: "paywall_viewed", assessmentId: session.assessmentId });
 
   return (
     <CheckoutForm

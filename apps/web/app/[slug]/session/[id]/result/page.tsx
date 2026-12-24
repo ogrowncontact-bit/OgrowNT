@@ -8,6 +8,7 @@ import type { TensionResult } from "@inner/assessment-engine";
 import { getAssessmentConfig } from "@/lib/assessments";
 import { readAnonymousSessionId } from "@/lib/anonymousSession";
 import { track } from "@/lib/analytics";
+import { formatPrice } from "@/lib/money";
 import { ShareResultButton } from "@/components/ShareResultButton";
 import { getQuizLang, localizedDimensionLabel } from "@/lib/i18n/content";
 import { getMessages } from "@/lib/i18n/messages";
@@ -64,14 +65,19 @@ export default async function ResultPage({ params }: { params: Promise<{ slug: s
     primary.name
   );
 
+  // "Unlock" goes straight to checkout: the paywall and report-preview pages
+  // in between lost buyers. The paywall now only serves failed payments.
+  const checkoutHref = `/${slug}/session/${id}/checkout`;
+  const price = config.pricing.individual;
+
   await track({ anonymousSessionId, eventName: "free_result_viewed", assessmentId: session.assessmentId });
 
   return (
     <Screen
       align="top"
       footer={
-        <Link href={`/${slug}/session/${id}/paywall`}>
-          <Button>{m.unlock}</Button>
+        <Link href={checkoutHref}>
+          <Button>{price ? getMessages(lang).preview.unlock(formatPrice(price.amountCents, price.currency)) : m.unlock}</Button>
         </Link>
       }
     >
@@ -120,7 +126,7 @@ export default async function ResultPage({ params }: { params: Promise<{ slug: s
       </p>
 
       <div className="mt-4">
-        <LockedSections titles={getPremiumPreviewItems(config, lang)} lang={lang} href={`/${slug}/session/${id}/paywall`} max={3} />
+        <LockedSections titles={getPremiumPreviewItems(config, lang)} lang={lang} href={checkoutHref} max={3} />
       </div>
 
       <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
