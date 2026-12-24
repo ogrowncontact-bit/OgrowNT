@@ -32,13 +32,19 @@ const nextConfig: NextConfig = {
     "@inner/email",
     "@inner/pdf",
   ],
-  // Short, readable link for the Instagram bio. Temporary (307) so the target
-  // can change later; the utm tags keep Instagram visits identifiable.
+  // Short, readable links for the Instagram bio and the YouTube profile (YouTube
+  // shows the address itself, so the path doubles as the call to action). Temporary (307) so the target
+  // can change later; the utm tags keep each network's visits identifiable.
   async redirects() {
     return [
       {
         source: "/amor",
         destination: "/love?lang=es&utm_source=instagram&utm_medium=bio",
+        permanent: false,
+      },
+      {
+        source: "/test-gratis",
+        destination: "/love?lang=es&utm_source=youtube&utm_medium=organic&utm_campaign=perfil",
         permanent: false,
       },
     ];
