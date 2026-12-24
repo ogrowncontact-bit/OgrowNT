@@ -47,6 +47,13 @@ export class StripeProvider implements PaymentProvider {
     const event = this.stripe.webhooks.constructEvent(rawBody, signature, this.webhookSecret);
     const session = event.data.object as Stripe.Checkout.Session;
 
+    // The Stripe account is shared with other projects (e.g. REFUGIO payment
+    // links), and Stripe sends their events here too. createCheckoutSession
+    // always sets metadata.orderId, so a session without it isn't ours.
+    // Ignore it: answering with an error counts as a failed delivery, and
+    // Stripe disables an endpoint after enough of those.
+    if (!session.metadata?.orderId) return null;
+
     if (event.type === "checkout.session.completed") return { type: "payment_completed", providerRef: session.id };
     // Fired ~24h after an unpaid session's default expiry — the real, provider-confirmed signal for an abandoned checkout.
     if (event.type === "checkout.session.expired") return { type: "payment_cancelled", providerRef: session.id };
