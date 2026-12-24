@@ -6,6 +6,9 @@ const REPORT_UI: Record<string, { full: string; dims: string; dimsNote: string }
   es: { full: "Informe Completo", dims: "Tus Dimensiones", dimsNote: "Patrón relativo según tus respuestas — no es una medición clínica." },
 };
 
+/** Same rule as cleanModelText in @inner/ai, applied on display so reports already sold are fixed too. */
+const clean = (text: string) => text.replace(/\*\*/g, "").replace(/^[\s:>#*•–—-]+/, "");
+
 interface ReportViewProps {
   assessmentLabel: string;
   document: ReportDocument;
@@ -45,7 +48,7 @@ export function ReportView({ assessmentLabel, document, recommendationSlot }: Re
       <p className={EYEBROW}>{assessmentLabel} — {ui.full}</p>
       <h1 className="font-display text-[30px] leading-tight text-[var(--inner-ink)]">{document.profile.name}</h1>
 
-      <p className="mt-6 font-display text-[18px] leading-relaxed text-[var(--inner-ink-soft)]">{document.summary}</p>
+      <p className="mt-6 font-display text-[18px] leading-relaxed text-[var(--inner-ink-soft)]">{clean(document.summary)}</p>
 
       {document.dimensions.length > 0 && (
         <div className="mt-10">
@@ -76,13 +79,13 @@ export function ReportView({ assessmentLabel, document, recommendationSlot }: Re
       {reflectionSection && (
         <div className="mt-10">
           <h2 className="font-display text-[19px] text-[var(--inner-accent)]">{reflectionSection.title}</h2>
-          {reflectionSection.body && <p className="mt-2 text-[15px] leading-relaxed text-[var(--inner-ink-soft)]">{reflectionSection.body}</p>}
+          {reflectionSection.body && <p className="mt-2 text-[15px] leading-relaxed text-[var(--inner-ink-soft)]">{clean(reflectionSection.body)}</p>}
           {document.reflectionQuestions.length > 0 && (
             <ol className="mt-4 space-y-3">
               {document.reflectionQuestions.map((q, i) => (
                 <li key={i} className="flex gap-3 text-[15px] leading-relaxed text-[var(--inner-ink)]">
                   <span className="text-[var(--inner-accent)]">{i + 1}.</span>
-                  <span>{q}</span>
+                  <span>{clean(q)}</span>
                 </li>
               ))}
             </ol>
@@ -94,7 +97,7 @@ export function ReportView({ assessmentLabel, document, recommendationSlot }: Re
 
       {closingSection && (
         <div className={`${CARD} mt-10 bg-[var(--inner-paper)]`}>
-          <p className="text-[15px] italic leading-relaxed text-[var(--inner-ink-soft)]">{closingSection.body}</p>
+          <p className="text-[15px] italic leading-relaxed text-[var(--inner-ink-soft)]">{clean(closingSection.body)}</p>
         </div>
       )}
     </div>
@@ -107,7 +110,7 @@ export function ReportSectionBlock({ section }: { section: ReportDocumentSection
     return (
       <div className="border-l-2 border-[var(--inner-accent)] pl-4">
         <h2 className="font-display text-[19px] text-[var(--inner-accent)]">{section.title}</h2>
-        <p className="mt-2 text-[16px] leading-relaxed text-[var(--inner-ink)]">{section.body}</p>
+        <p className="mt-2 text-[16px] leading-relaxed text-[var(--inner-ink)]">{clean(section.body)}</p>
       </div>
     );
   }
@@ -116,7 +119,7 @@ export function ReportSectionBlock({ section }: { section: ReportDocumentSection
     return (
       <div className={CARD}>
         <p className={EYEBROW}>{section.title}</p>
-        <p className="text-[15px] leading-relaxed text-[var(--inner-ink)]">{section.body}</p>
+        <p className="text-[15px] leading-relaxed text-[var(--inner-ink)]">{clean(section.body)}</p>
       </div>
     );
   }
@@ -126,7 +129,7 @@ export function ReportSectionBlock({ section }: { section: ReportDocumentSection
     return (
       <div className={`rounded-[var(--inner-radius-lg)] border-l-4 ${accent} border-y border-r border-[var(--inner-line)] bg-[var(--inner-card)] p-5`}>
         <p className="mb-1.5 text-[13px] font-medium text-[var(--inner-ink)]">{section.title}</p>
-        <p className="text-[14px] leading-relaxed text-[var(--inner-ink-soft)]">{section.body}</p>
+        <p className="text-[14px] leading-relaxed text-[var(--inner-ink-soft)]">{clean(section.body)}</p>
       </div>
     );
   }
@@ -135,7 +138,7 @@ export function ReportSectionBlock({ section }: { section: ReportDocumentSection
     return (
       <div>
         <p className={EYEBROW}>{section.title}</p>
-        <p className="text-[15px] leading-relaxed text-[var(--inner-ink-soft)]">{section.body}</p>
+        <p className="text-[15px] leading-relaxed text-[var(--inner-ink-soft)]">{clean(section.body)}</p>
       </div>
     );
   }
@@ -143,7 +146,7 @@ export function ReportSectionBlock({ section }: { section: ReportDocumentSection
   return (
     <div>
       <h2 className="font-display text-[19px] text-[var(--inner-accent)]">{section.title}</h2>
-      <p className="mt-2 text-[15px] leading-relaxed text-[var(--inner-ink-soft)]">{section.body}</p>
+      <p className="mt-2 text-[15px] leading-relaxed text-[var(--inner-ink-soft)]">{clean(section.body)}</p>
     </div>
   );
 }

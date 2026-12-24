@@ -20,6 +20,12 @@ import { PrintReportButton } from "@/components/PrintReportButton";
 
 export const metadata = { robots: { index: false, follow: false } };
 
+const REPORT_PAGE_UI = {
+  en: { save: "Save as PDF", saveNote: "Save it now: that way you keep it even if you change phone or browser.", next: "Next discovery", go: "Explore", explore: "Explore all INNER experiences" },
+  es: { save: "Guardar como PDF", saveNote: "Guárdalo ahora: así lo conservas aunque cambies de móvil o de navegador.", next: "Tu siguiente test", go: "Hacer", explore: "Ver todos los tests de INNER" },
+  pt: { save: "Salvar como PDF", saveNote: "Salve agora: assim você não perde, mesmo se trocar de celular ou de navegador.", next: "Seu próximo teste", go: "Fazer", explore: "Ver todos os testes da INNER" },
+};
+
 export default async function ReportPage({
   params,
   searchParams,
@@ -99,6 +105,7 @@ export default async function ReportPage({
       anonymousSessionId,
       fromConfig: config,
       primaryProfileName: primary.name,
+      language: lang,
       dimensionScores: Object.fromEntries(dimensionScoreRows.map((d) => [d.dimensionKey, d.normalizedScore])),
     });
   }
@@ -116,7 +123,7 @@ export default async function ReportPage({
           title={rm.pendingTitle}
           body={rm.pendingBody}
         />
-        {recommendation && <RecommendationCard recommendation={recommendation} fromAssessmentId={session.assessmentId} />}
+        {recommendation && <RecommendationCard recommendation={recommendation} fromAssessmentId={session.assessmentId} ui={REPORT_PAGE_UI[lang]} />}
         <ReportPolling lang={lang} />
       </Screen>
     );
@@ -134,38 +141,37 @@ export default async function ReportPage({
   }
 
   const document = report.content as unknown as ReportDocument;
+  const reportLang = document.meta?.language === "es" || document.meta?.language === "pt" ? document.meta.language : "en";
+  const ui = REPORT_PAGE_UI[reportLang];
   const existingFeedback = await prisma.reportFeedback.findUnique({ where: { reportId: report.id } });
   const existingPurchaseFeedback = await prisma.purchaseFeedback.findUnique({ where: { orderId: entitlement.orderId } });
 
   return (
     <Screen align="top">
-      {checkout === "success" && !existingPurchaseFeedback && (
-        <div className="mb-8">
-          <PurchaseFeedbackForm orderId={entitlement.orderId} />
-        </div>
-      )}
-
-      <PrintReportButton
-        label={
-          document.meta?.language === "pt" ? "Salvar como PDF" : document.meta?.language === "es" ? "Guardar como PDF" : "Save as PDF"
-        }
-      />
+      <PrintReportButton label={ui.save} />
+      <p className="-mt-3 mb-8 text-[14px] leading-relaxed text-[var(--inner-ink-soft)] print:hidden">{ui.saveNote}</p>
 
       <ReportView
         assessmentLabel={config.name}
         document={document}
-        recommendationSlot={recommendation && <RecommendationCard recommendation={recommendation} fromAssessmentId={session.assessmentId} />}
+        recommendationSlot={recommendation && <RecommendationCard recommendation={recommendation} fromAssessmentId={session.assessmentId} ui={ui} />}
       />
 
       {!existingFeedback && (
         <div className="mb-8">
-          <ReportFeedbackForm reportId={report.id} />
+          <ReportFeedbackForm reportId={report.id} lang={reportLang} />
+        </div>
+      )}
+
+      {checkout === "success" && !existingPurchaseFeedback && (
+        <div className="mb-8">
+          <PurchaseFeedbackForm orderId={entitlement.orderId} lang={reportLang} />
         </div>
       )}
 
       <p className="mb-12 mt-12 text-center">
         <Link href="/explore" className="text-[13px] text-[var(--inner-muted)] underline underline-offset-4">
-          Explore all INNER experiences
+          {ui.explore}
         </Link>
       </p>
     </Screen>
@@ -175,13 +181,15 @@ export default async function ReportPage({
 function RecommendationCard({
   recommendation,
   fromAssessmentId,
+  ui,
 }: {
   recommendation: NonNullable<Awaited<ReturnType<typeof selectRecommendation>>>;
   fromAssessmentId: string;
+  ui: (typeof REPORT_PAGE_UI)["en"];
 }) {
   return (
     <div className="mb-12 mt-12 rounded-[var(--inner-radius-lg)] border border-[var(--inner-line)] bg-[var(--inner-card)] p-6">
-      <p className="mb-2 text-xs font-medium uppercase tracking-[0.2em] text-[var(--inner-muted)]">Next discovery</p>
+      <p className="mb-2 text-xs font-medium uppercase tracking-[0.2em] text-[var(--inner-muted)]">{ui.next}</p>
       <p className="text-[15px] leading-relaxed text-[var(--inner-ink-soft)]">{recommendation.bridgeCopy}</p>
       <RecommendationLink
         href={`/${recommendation.slug}`}
@@ -189,7 +197,7 @@ function RecommendationCard({
         toSlug={recommendation.slug}
         className="mt-4 inline-block rounded-[var(--inner-radius-pill)] bg-[var(--inner-accent)] px-5 py-3 text-[14px] font-medium text-[var(--inner-accent-contrast)]"
       >
-        Explore {recommendation.name} →
+        {ui.go} {recommendation.name} →
       </RecommendationLink>
     </div>
   );

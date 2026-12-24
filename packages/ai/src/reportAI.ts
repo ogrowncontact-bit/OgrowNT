@@ -255,7 +255,7 @@ export async function generateReport(
   const reflectionQuestions = Array.isArray(result.data.reflection_questions)
     ? result.data.reflection_questions
         .filter((q): q is string => typeof q === "string" && q.trim().length > 0)
-        .map((q) => enforceNonDiagnostic(q.trim()))
+        .map((q) => enforceNonDiagnostic(cleanModelText(q)))
         .filter((f) => f.ok)
         .map((f) => f.text)
         .slice(0, 6)
@@ -355,7 +355,7 @@ async function retryFlaggedSections(
   for (const spec of flaggedSpecs) {
     const raw = result.data[spec.key];
     if (typeof raw !== "string" || !raw.trim()) continue;
-    const filtered = enforceNonDiagnostic(raw.trim());
+    const filtered = enforceNonDiagnostic(stripRepeatedTitle(raw.trim(), spec.title));
     if (!filtered.ok) continue;
     out.set(spec.key, { key: spec.key, title: spec.title, body: filtered.text, aiGenerated: true });
   }
@@ -372,10 +372,15 @@ async function retryFlaggedSections(
  * generateReport()); a non-English fallback is a known limitation until a
  * template is authored per language.
  */
+/** Drops markdown leftovers some models emit (": texto", ">¿...?", "**negrita**"), which showed up in a paid report. */
+export function cleanModelText(text: string): string {
+  return text.replace(/\*\*/g, "").replace(/^[\s:>#*•–—-]+/, "").trim();
+}
+
 /** Some models start a body by repeating its heading ("Sua Assinatura: ..."); the heading is already shown. */
 function stripRepeatedTitle(body: string, title: string): string {
   const escaped = title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  return body.replace(new RegExp(`^\\**${escaped}\\**\\s*[:—–-]\\s*`, "i"), "").trim() || body;
+  return cleanModelText(cleanModelText(body).replace(new RegExp(`^\\**${escaped}\\**\\s*[:.—–-]\\s*`, "i"), "")) || body;
 }
 
 function buildAuthoredSections(context: ReportContext, pack: FallbackPack): GeneratedReportSection[] {

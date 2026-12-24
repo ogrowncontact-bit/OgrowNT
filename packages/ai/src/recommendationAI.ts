@@ -2,12 +2,16 @@ import { callStructured, isAiEnabled } from "./client";
 import { enforceNonDiagnostic } from "./guardrails/nonDiagnosticFilter";
 import { resolveModelConfig, type AIModelConfig } from "./modelConfig";
 
+const LANGUAGE_NAME: Record<string, string> = { es: "Spanish from Spain", pt: "Brazilian Portuguese" };
+
 interface GenerateRecommendationParams {
   fromAssessmentName: string;
   primaryProfileName: string;
   topDimensionLabel: string;
   targetAssessmentName: string;
   targetAssessmentHook: string;
+  /** ISO 639-1; defaults to English. */
+  language?: string;
 }
 
 export interface GeneratedRecommendation {
@@ -33,7 +37,8 @@ export async function generateRecommendationCopy(params: GenerateRecommendationP
       "You write one warm, specific sentence bridging a just-completed self-reflection experience to a " +
       "related one, for a premium app. It should feel like a natural next question the person might have " +
       "about themselves, not an advertisement. Never claim certainty about what the next experience will " +
-      "reveal. Use hedged language ('your answers showed...', 'curious how...'). Max 200 characters.",
+      "reveal. Use hedged language ('your answers showed...', 'curious how...'). Max 200 characters." +
+      (LANGUAGE_NAME[params.language ?? ""] ? ` Write the sentence only in ${LANGUAGE_NAME[params.language ?? ""]}, addressing the reader informally.` : ""),
     userMessage:
       `They just finished "${params.fromAssessmentName}" and their primary pattern was ${params.primaryProfileName}, ` +
       `with ${params.topDimensionLabel} standing out most.\n` +

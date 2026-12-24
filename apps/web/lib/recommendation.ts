@@ -33,6 +33,7 @@ export async function selectRecommendation(params: {
   fromConfig: AssessmentConfig;
   primaryProfileName: string;
   dimensionScores: Record<string, number>;
+  language?: "en" | "es" | "pt";
 }): Promise<Recommendation | null> {
   const completedSessions = await prisma.assessmentSession.findMany({
     where: { anonymousSessionId: params.anonymousSessionId, status: "completed" },
@@ -58,7 +59,7 @@ export async function selectRecommendation(params: {
   }
   if (!chosenSlug) return null;
 
-  const targetConfig = await getAssessmentConfig(chosenSlug);
+  const targetConfig = await getAssessmentConfig(chosenSlug, params.language);
   if (!targetConfig) return null;
 
   const topDimension = Object.entries(params.dimensionScores).sort((a, b) => b[1] - a[1])[0];
@@ -72,11 +73,12 @@ export async function selectRecommendation(params: {
       topDimensionLabel,
       targetAssessmentName: targetConfig.name,
       targetAssessmentHook: targetConfig.hook,
+      language: params.language,
     },
     modelConfig
   );
 
-  const bridgeCopy = generated?.bridgeCopy ?? staticBridgeCopy ?? `Curious what "${targetConfig.name}" might reveal?`;
+  const bridgeCopy = generated?.bridgeCopy ?? (params.language && params.language !== "en" ? targetConfig.hook : staticBridgeCopy) ?? `Curious what "${targetConfig.name}" might reveal?`;
 
   return { slug: targetConfig.slug, name: targetConfig.name, hook: targetConfig.hook, bridgeCopy };
 }
