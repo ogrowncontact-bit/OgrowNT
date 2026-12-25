@@ -65,6 +65,6 @@ O Neto ligou a @inner.quiz ao Meta Business Suite (portfólio Neto). De 26/12 a 
 - Sobram para a semana seguinte: es-9-tenemos-que-hablar e es-10-despues-de-discutir (reels/), ainda sem legenda aprovada.
 
 ## Temporada 1, Lola e Dani (2 a 15 de janeiro de 2027)
-- Tudo em `temporada-1/`: por dia, carrossel, enquete, vídeo de mensagens e `plan.json` com legendas. **PARA APROVAR: não postar pela rotina.** Vai ser programado direto nas redes.
-- Capítulos animados com voz são feitos no Muse (conversa "Create INNER couple animation video"), arquivos `inner-cNN-...-15s`. Falta passar para cá pelo Google Drive.
+- Tudo em `temporada-1/`: por dia, carrossel, enquete, vídeo de mensagens e `plan.json` com legendas. **APROVADO em 25/12 e PROGRAMADO direto nas redes: a rotina NÃO deve repostar.** Instagram: 42 posts (10:30 carrossel, 14:00 mensagens, 17:30 enquete). Pinterest: 28 pins (12:00 mensagens, 20:30 enquete). YouTube: 0 de 14 vídeos de mensagens, por limite diário de envio; falta programar às 14:00.
+- Capítulos animados com voz são feitos no Muse (conversa "Create INNER couple animation video"), arquivos `inner-cNN-...-15s`. Os 14 estão prontos; falta o dono ligar o Google Drive no Muse para trazê-los e programar às 21:00.
 - Refazer imagens: `scripts/season1.py`; legendas e roteiros: `scripts/season1_plan.py`; desenhos: `scripts/cast.py`.
