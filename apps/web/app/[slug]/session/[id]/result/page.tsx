@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getSiteUrl } from "@/lib/siteUrl";
 import { notFound, redirect } from "next/navigation";
 import { prisma } from "@inner/db";
 import { Screen, Button } from "@inner/ui";
@@ -130,7 +131,7 @@ export default async function ResultPage({ params }: { params: Promise<{ slug: s
       </div>
 
       <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
-        <ShareResultButton shareTitle={shareTitle} shareText={shareText} label={m.share} copiedLabel={m.copied} />
+        <ShareResultButton shareTitle={shareTitle} shareText={shareText} shareUrl={`${getSiteUrl()}/${slug}?lang=${lang}&utm_source=share&utm_medium=friend`} label={m.share} copiedLabel={m.copied} />
         <a
           href={`/api/share-card/${id}?lang=${lang}`}
           download={`inner-${slug}.png`}
