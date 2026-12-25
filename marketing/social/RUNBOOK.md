@@ -63,3 +63,8 @@ O Neto ligou a @inner.quiz ao Meta Business Suite (portfólio Neto). De 26/12 a 
 - Nunca clicar em "Turbinar" (anúncio pago).
 - YouTube: um Short por dia às 13:00 de 26/12 a 01/01, já programados no YouTube Studio. Pinterest: três pins por dia (10:00, 12:00, 20:30), já programados. Não repetir nenhum.
 - Sobram para a semana seguinte: es-9-tenemos-que-hablar e es-10-despues-de-discutir (reels/), ainda sem legenda aprovada.
+
+## Temporada 1, Lola e Dani (2 a 15 de janeiro de 2027)
+- Tudo em `temporada-1/`: por dia, carrossel, enquete, vídeo de mensagens e `plan.json` com legendas. **PARA APROVAR: não postar pela rotina.** Vai ser programado direto nas redes.
+- Capítulos animados com voz são feitos no Muse (conversa "Create INNER couple animation video"), arquivos `inner-cNN-...-15s`. Falta passar para cá pelo Google Drive.
+- Refazer imagens: `scripts/season1.py`; legendas e roteiros: `scripts/season1_plan.py`; desenhos: `scripts/cast.py`.

@@ -1,0 +1,780 @@
+{
+ "posts": [
+  {
+   "date": "2027-01-02",
+   "time": "10:30",
+   "kind": "carrusel",
+   "title": null,
+   "caption": "¿Cuál es la tuya? Pon el número en comentarios. Test gratis, 5 minutos: enlace en el perfil. #pareja #amor #humor",
+   "quiz": "love",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-02",
+   "time": "14:00",
+   "kind": "mensajes",
+   "title": "Te escribe “tenemos que hablar”",
+   "caption": "Te escribe “tenemos que hablar”. ¿A, B, C o D? Test gratis, 5 minutos: enlace en el perfil. #pareja #amor #humor",
+   "quiz": "love",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-02",
+   "time": "17:30",
+   "kind": "encuesta",
+   "title": null,
+   "caption": "Cuando dices “no me pasa nada”… ¿A o B? Test gratis, 5 minutos: enlace en el perfil. #pareja #amor #humor",
+   "quiz": "love",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-02",
+   "time": "21:00",
+   "kind": "capitulo",
+   "title": "¿Y si tu pareja dijera “no me pasa nada” 7 días seguidos?",
+   "caption": "Capítulo 1. El gato sabe algo. Mañana, el final. Test gratis, 5 minutos: enlace en el perfil. #pareja #amor #humor",
+   "quiz": "love",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-03",
+   "time": "10:30",
+   "kind": "carrusel",
+   "title": null,
+   "caption": "¿Tu pareja cómo lo dice? Etiquétala. Test gratis, 5 minutos: enlace en el perfil. #pareja #amor #humor",
+   "quiz": "love",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-03",
+   "time": "14:00",
+   "kind": "mensajes",
+   "title": "“¿Has llegado?” también es un “te quiero”",
+   "caption": "Dos pisos sin ascensor. ¿A ti quién te deja la luz encendida? Test gratis, 5 minutos: enlace en el perfil. #pareja #amor #humor",
+   "quiz": "love",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-03",
+   "time": "17:30",
+   "kind": "encuesta",
+   "title": null,
+   "caption": "¿Con palabras o con hechos? Vota: A o B. Test gratis, 5 minutos: enlace en el perfil. #pareja #amor #humor",
+   "quiz": "love",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-03",
+   "time": "21:00",
+   "kind": "capitulo",
+   "title": "El secreto de Dani",
+   "caption": "Capítulo 2. A veces el silencio no es enfado. ¿El tuyo qué suele ser? Test gratis, 5 minutos: enlace en el perfil. #pareja #amor #humor",
+   "quiz": "love",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "10:30",
+   "kind": "carrusel",
+   "title": null,
+   "caption": "¿Cuál te da más miedo? Yo, el tercero. Test gratis, 5 minutos: enlace en el perfil. #pareja #amor #humor",
+   "quiz": "love",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "14:00",
+   "kind": "mensajes",
+   "title": "¿Ok con punto o sin punto?",
+   "caption": "El corrector no pone puntos, Dani. ¿Tú qué pones: “ok” u “ok.”? Test gratis, 5 minutos: enlace en el perfil. #pareja #amor #humor",
+   "quiz": "love",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "17:30",
+   "kind": "encuesta",
+   "title": null,
+   "caption": "Un “ok” a secas: ¿normal o crisis? A o B. Test gratis, 5 minutos: enlace en el perfil. #pareja #amor #humor",
+   "quiz": "love",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "21:00",
+   "kind": "capitulo",
+   "title": "¿Y si tu pareja contestara siempre “ok”?",
+   "caption": "Capítulo 3. Etiqueta a quien contesta “ok”. Test gratis, 5 minutos: enlace en el perfil. #pareja #amor #humor",
+   "quiz": "love",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-05",
+   "time": "10:30",
+   "kind": "carrusel",
+   "title": null,
+   "caption": "¿Y tú qué pides? Los Reyes leen los comentarios. Test gratis, 5 minutos: enlace en el perfil. #pareja #amor #humor",
+   "quiz": "love",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-05",
+   "time": "14:00",
+   "kind": "mensajes",
+   "title": "“No quiero nada para Reyes”",
+   "caption": "“Nada, de verdad.” ¿Quién ha salido corriendo hoy a comprar? Test gratis, 5 minutos: enlace en el perfil. #pareja #amor #humor",
+   "quiz": "love",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-05",
+   "time": "17:30",
+   "kind": "encuesta",
+   "title": null,
+   "caption": "“No me regales nada”: ¿A o B? Test gratis, 5 minutos: enlace en el perfil. #pareja #amor #humor",
+   "quiz": "love",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-05",
+   "time": "21:00",
+   "kind": "capitulo",
+   "title": "¿Y si tu pareja dijera “no me regales nada”?",
+   "caption": "Capítulo 4. Feliz noche de Reyes. ¿Tú hablas este idioma? Test gratis, 5 minutos: enlace en el perfil. #pareja #amor #humor",
+   "quiz": "love",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-06",
+   "time": "10:30",
+   "kind": "carrusel",
+   "title": null,
+   "caption": "¿Cuál has dicho esta semana? Pon el número. Test gratis, 5 minutos: enlace en el perfil. #pareja #amor #humor",
+   "quiz": "love",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-06",
+   "time": "14:00",
+   "kind": "mensajes",
+   "title": "¿Te gusta mi corte de pelo?",
+   "caption": "La sinceridad tiene un tiempo de carga. ¿Tú qué habrías contestado? Test gratis, 5 minutos: enlace en el perfil. #pareja #amor #humor",
+   "quiz": "love",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-06",
+   "time": "17:30",
+   "kind": "encuesta",
+   "title": null,
+   "caption": "¿Verdad incómoda o mentira piadosa? A o B. Test gratis, 5 minutos: enlace en el perfil. #pareja #amor #humor",
+   "quiz": "love",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-06",
+   "time": "21:00",
+   "kind": "capitulo",
+   "title": "¿Y si dijeras la verdad en todo durante una semana?",
+   "caption": "Capítulo 5. Con los regalos de hoy, más todavía. ¿Qué verdad te cuesta más decir? Test gratis, 5 minutos: enlace en el perfil. #pareja #amor #humor",
+   "quiz": "love",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-07",
+   "time": "10:30",
+   "kind": "carrusel",
+   "title": null,
+   "caption": "¿Cuál celebráis vosotros? Escríbela en comentarios. Test gratis, 5 minutos: enlace en el perfil. #pareja #amor #humor",
+   "quiz": "love",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-07",
+   "time": "14:00",
+   "kind": "mensajes",
+   "title": "¿Qué día es hoy, Dani?",
+   "caption": "Hay fechas que no salen en el calendario. ¿Quién se acuerda en tu casa? Test gratis, 5 minutos: enlace en el perfil. #pareja #amor #humor",
+   "quiz": "love",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-07",
+   "time": "17:30",
+   "kind": "encuesta",
+   "title": null,
+   "caption": "¿Quién se acuerda de las fechas? A o B. Test gratis, 5 minutos: enlace en el perfil. #pareja #amor #humor",
+   "quiz": "love",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-07",
+   "time": "21:00",
+   "kind": "capitulo",
+   "title": "¿Y si tu pareja olvidara vuestro aniversario?",
+   "caption": "Capítulo 6. Etiqueta a quien vive sin calendario. Test gratis, 5 minutos: enlace en el perfil. #pareja #amor #humor",
+   "quiz": "love",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-08",
+   "time": "10:30",
+   "kind": "carrusel",
+   "title": null,
+   "caption": "¿Cuánto duró la última visita? Sin nombres. Test gratis, 5 minutos: enlace en el perfil. #pareja #amor #humor",
+   "quiz": "love",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-08",
+   "time": "14:00",
+   "kind": "mensajes",
+   "title": "El grupo de la familia",
+   "caption": "Las croquetas arreglan casi todo. ¿Quién ha salido del grupo alguna vez? Test gratis, 5 minutos: enlace en el perfil. #pareja #amor #humor",
+   "quiz": "love",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-08",
+   "time": "17:30",
+   "kind": "encuesta",
+   "title": null,
+   "caption": "¿Cuánto aguanta una visita? A o B. Test gratis, 5 minutos: enlace en el perfil. #pareja #amor #humor",
+   "quiz": "love",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-08",
+   "time": "21:00",
+   "kind": "capitulo",
+   "title": "¿Y si tu suegra viniera “solo un finde”?",
+   "caption": "Capítulo 7. ¿A quién le pasa esto? Pregunto por un gato. Test gratis, 5 minutos: enlace en el perfil. #pareja #amor #humor",
+   "quiz": "love",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-09",
+   "time": "10:30",
+   "kind": "carrusel",
+   "title": null,
+   "caption": "¿Qué hace tu pareja que nadie ve? Etiquétala y dale las gracias. Test gratis, 5 minutos: enlace en el perfil. #pareja #amor #humor",
+   "quiz": "love",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-09",
+   "time": "14:00",
+   "kind": "mensajes",
+   "title": "¿Qué hay de cena?",
+   "caption": "Tardaremos el doble. Ese es el plan. ¿Quién cocina hoy en tu casa? Test gratis, 5 minutos: enlace en el perfil. #pareja #amor #humor",
+   "quiz": "love",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-09",
+   "time": "17:30",
+   "kind": "encuesta",
+   "title": null,
+   "caption": "¿Quién hace más en casa? A o B. Con cariño. Test gratis, 5 minutos: enlace en el perfil. #pareja #amor #humor",
+   "quiz": "love",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-09",
+   "time": "21:00",
+   "kind": "capitulo",
+   "title": "Tu pareja está callada toda la cena",
+   "caption": "Capítulo 8. ¿Qué piensas tú primero? Test gratis, 5 minutos: enlace en el perfil. #pareja #amor #humor",
+   "quiz": "love",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-10",
+   "time": "10:30",
+   "kind": "carrusel",
+   "title": null,
+   "caption": "¿Cuánto aguantaríais? Sé sincero. O sincera. Test gratis, 5 minutos: enlace en el perfil. #pareja #amor #humor",
+   "quiz": "love",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-10",
+   "time": "14:00",
+   "kind": "mensajes",
+   "title": "Un domingo sin móvil",
+   "caption": "“¿Lo has apagado?” “Sí.” ¿Aguantaríais un domingo entero? Test gratis, 5 minutos: enlace en el perfil. #pareja #amor #humor",
+   "quiz": "love",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-10",
+   "time": "17:30",
+   "kind": "encuesta",
+   "title": null,
+   "caption": "Un domingo entero sin móvil: ¿A o B? Test gratis, 5 minutos: enlace en el perfil. #pareja #amor #humor",
+   "quiz": "love",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-10",
+   "time": "21:00",
+   "kind": "capitulo",
+   "title": "¿Y si os quitaran el móvil 7 días?",
+   "caption": "Capítulo 9. El gato ha votado que no. ¿Vosotros? Test gratis, 5 minutos: enlace en el perfil. #pareja #amor #humor",
+   "quiz": "love",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-11",
+   "time": "10:30",
+   "kind": "carrusel",
+   "title": null,
+   "caption": "¿Qué se hace “solo” en tu casa? Etiqueta a quien lo hace de verdad. Test gratis, 5 minutos: enlace en el perfil. #pareja #amor #humor",
+   "quiz": "love",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-11",
+   "time": "14:00",
+   "kind": "mensajes",
+   "title": "¿Dónde están las toallas?",
+   "caption": "En su sitio. Donde siempre. ¿Quién pregunta esto en tu casa? Test gratis, 5 minutos: enlace en el perfil. #pareja #amor #humor",
+   "quiz": "love",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-11",
+   "time": "17:30",
+   "kind": "encuesta",
+   "title": null,
+   "caption": "Si os cambiáis las tareas una semana: ¿A o B? Test gratis, 5 minutos: enlace en el perfil. #pareja #amor #humor",
+   "quiz": "love",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-11",
+   "time": "21:00",
+   "kind": "capitulo",
+   "title": "¿Y si os cambiarais los papeles una semana?",
+   "caption": "Capítulo 10. ¿Qué tarea no cambiarías nunca? Test gratis, 5 minutos: enlace en el perfil. #pareja #amor #humor",
+   "quiz": "love",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-12",
+   "time": "10:30",
+   "kind": "carrusel",
+   "title": null,
+   "caption": "¿Preguntas o adivinas? Dilo en comentarios. Test gratis, 5 minutos: enlace en el perfil. #pareja #amor #humor",
+   "quiz": "love",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-12",
+   "time": "14:00",
+   "kind": "mensajes",
+   "title": "¿En qué piensas? En nada",
+   "caption": "Preguntar cansa menos que adivinar. ¿Tú preguntas? Test gratis, 5 minutos: enlace en el perfil. #pareja #amor #humor",
+   "quiz": "love",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-12",
+   "time": "17:30",
+   "kind": "encuesta",
+   "title": null,
+   "caption": "¿Querrías oír lo que piensa tu pareja? A o B. Test gratis, 5 minutos: enlace en el perfil. #pareja #amor #humor",
+   "quiz": "love",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-12",
+   "time": "21:00",
+   "kind": "capitulo",
+   "title": "¿Y si pudieras oír lo que piensa tu pareja?",
+   "caption": "Capítulo 11. ¿En qué piensa ahora la tuya? Test gratis, 5 minutos: enlace en el perfil. #pareja #amor #humor",
+   "quiz": "love",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-13",
+   "time": "10:30",
+   "kind": "carrusel",
+   "title": null,
+   "caption": "¿Cuál es el tuyo? Pon el número. No se lo decimos a nadie. Test de celos gratis, 5 minutos: enlace en el perfil. #celos #pareja #humor",
+   "quiz": "jealousy",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-13",
+   "time": "14:00",
+   "kind": "mensajes",
+   "title": "“En el sofá, con mi amor”",
+   "caption": "¿Qué tiene él que no tenga yo? Bigotes. ¿Celos de una mascota, alguna vez? Test de celos gratis, 5 minutos: enlace en el perfil. #celos #pareja #humor",
+   "quiz": "jealousy",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-13",
+   "time": "17:30",
+   "kind": "encuesta",
+   "title": null,
+   "caption": "¿Tienes celos alguna vez? A o B. Test de celos gratis, 5 minutos: enlace en el perfil. #celos #pareja #humor",
+   "quiz": "jealousy",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-13",
+   "time": "21:00",
+   "kind": "capitulo",
+   "title": "¿Y si tu pareja tuviera celos… del gato?",
+   "caption": "Capítulo 12. ¿Y tú, de qué has tenido celos sin decirlo? Test de celos gratis, 5 minutos: enlace en el perfil. #celos #pareja #humor",
+   "quiz": "jealousy",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-14",
+   "time": "10:30",
+   "kind": "carrusel",
+   "title": null,
+   "caption": "¿Cuál dices tú? Pon el número en comentarios. Test gratis, 5 minutos: enlace en el perfil. #pareja #amor #humor",
+   "quiz": "love",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-14",
+   "time": "14:00",
+   "kind": "mensajes",
+   "title": "¿Cómo va el mueble?",
+   "caption": "“Mejor cuando acabe.” ¿Quién llama al tío carpintero en tu casa? Test gratis, 5 minutos: enlace en el perfil. #pareja #amor #humor",
+   "quiz": "love",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-14",
+   "time": "17:30",
+   "kind": "encuesta",
+   "title": null,
+   "caption": "Con un mueble nuevo: ¿A o B? Test gratis, 5 minutos: enlace en el perfil. #pareja #amor #humor",
+   "quiz": "love",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-14",
+   "time": "21:00",
+   "kind": "capitulo",
+   "title": "¿Y si montarais un mueble sin discutir?",
+   "caption": "Capítulo 13. ¿Vosotros habéis sobrevivido a uno? Test gratis, 5 minutos: enlace en el perfil. #pareja #amor #humor",
+   "quiz": "love",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-15",
+   "time": "10:30",
+   "kind": "carrusel",
+   "title": null,
+   "caption": "¿Qué repetirías de la tuya? Cuéntanoslo. Test gratis, 5 minutos: enlace en el perfil. #pareja #amor #humor",
+   "quiz": "love",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-15",
+   "time": "14:00",
+   "kind": "mensajes",
+   "title": "Hola, ¿eres Lola?",
+   "caption": "Se puede empezar otra vez un viernes cualquiera. Mándaselo. Test gratis, 5 minutos: enlace en el perfil. #pareja #amor #humor",
+   "quiz": "love",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-15",
+   "time": "17:30",
+   "kind": "encuesta",
+   "title": null,
+   "caption": "¿Repetirías vuestra primera cita? A o B. Test gratis, 5 minutos: enlace en el perfil. #pareja #amor #humor",
+   "quiz": "love",
+   "status": "para aprobar"
+  },
+  {
+   "date": "2027-01-15",
+   "time": "21:00",
+   "kind": "capitulo",
+   "title": "¿Y si repitierais vuestra primera cita?",
+   "caption": "Capítulo 14, final de temporada. ¿Qué “¿Y si…?” quieres ver en la siguiente? Test gratis, 5 minutos: enlace en el perfil. #pareja #amor #humor",
+   "quiz": "love",
+   "status": "para aprobar"
+  }
+ ],
+ "episodes": {
+  "05": [
+   [
+    "0 a 3s",
+    "Dani, muito tranquilo, cruza os braços e sorri; Lola na frente dele olha de lado para a câmera, sobrancelha erguida",
+    "¿Y si tu pareja te dijera: no me regales nada?"
+   ],
+   [
+    "3 a 6s",
+    "Lola deixa um catálogo aberto na mesa, depois no sofá, depois dentro do chuveiro",
+    "Día uno. Deja el catálogo abierto. En la ducha."
+   ],
+   [
+    "6 a 9s",
+    "Lola fala muito alto no ouvido do Churro, e olha para ver se o Dani escuta",
+    "Día dos. Se lo cuenta al gato. Muy alto."
+   ],
+   [
+    "9 a 12s",
+    "Dani entende de repente, olhos arregalados, e sai correndo; um relógio de parede quase no fim do dia",
+    "Día tres. Él lo entiende. Son las ocho menos cinco."
+   ],
+   [
+    "12 a 15s",
+    "Dani descabelado entrega uma caixa com laço; Lola abraça a caixa com cara de surpresa fingida; Churro já está dentro da tampa",
+    "“¡Pero si te dije que nada!”"
+   ]
+  ],
+  "06": [
+   [
+    "0 a 3s",
+    "close da Lola, olhos arregalados, mãos tapando a boca",
+    "¿Y si dijeras la verdad en todo, una semana?"
+   ],
+   [
+    "3 a 6s",
+    "Dani serve uma sopa cinza, orgulhoso; Lola prova; o sorriso dele cai",
+    "Día uno. “¿Está rica?” “No.”"
+   ],
+   [
+    "6 a 9s",
+    "uma vizinha pergunta algo no elevador e Lola fala sem parar, com muitas bolhas vazias; a vizinha encolhe",
+    "Día tres. “¿Qué tal?” Y se lo cuentas. Todo."
+   ],
+   [
+    "9 a 12s",
+    "Dani nervoso, mãos juntas, faz uma pergunta; Churro olha para um e para outro",
+    "Día siete. “¿Tú eres feliz conmigo?”"
+   ],
+   [
+    "12 a 15s",
+    "Lola responde na hora, com ternura; Dani chora de alegria e serve mais sopa cinza",
+    "“Sí. Hasta con la sopa.”"
+   ]
+  ],
+  "07": [
+   [
+    "0 a 3s",
+    "Lola na porta da cozinha, braços cruzados, esperando; Dani passa com uma xícara, feliz, sem notar",
+    "¿Y si tu pareja olvidara vuestro aniversario?"
+   ],
+   [
+    "3 a 6s",
+    "Lola suspira olhando a janela e aponta o céu; Dani olha e põe um guarda-chuva",
+    "Le das una pista: “Qué día más bonito.” “Nublado.”"
+   ],
+   [
+    "6 a 9s",
+    "Churro sentado em cima do calendário, encarando a câmera",
+    "El gato lleva una hora sentado en el calendario."
+   ],
+   [
+    "9 a 12s",
+    "Lola explode de raiva apontando o calendário; Dani em pânico levanta o gato e olha",
+    "Explotas. Él mira la fecha. Tú también."
+   ],
+   [
+    "12 a 15s",
+    "Lola congela, sorri amarelo e esconde o calendário atrás das costas; Churro julga",
+    "Es el mes que viene."
+   ]
+  ],
+  "08": [
+   [
+    "0 a 3s",
+    "olho enorme da Lola no olho mágico da porta; do outro lado, a sogra (cabelo grisalho em coque, óculos, vestido roxo) sorri",
+    "¿Y si tu suegra viniera solo un finde?"
+   ],
+   [
+    "3 a 6s",
+    "a sogra entra com três malas enormes; Dani some atrás delas",
+    "Día uno. Tres maletas. Para dos noches."
+   ],
+   [
+    "6 a 9s",
+    "Lola abre todos os armários da cozinha, perdida; a sogra passa cantarolando",
+    "Día tres. Ya no sabes dónde están las cucharas."
+   ],
+   [
+    "9 a 12s",
+    "Churro com um suéter de tricô roxo, boca para baixo, mas ronronando",
+    "Día cinco. El gato lleva jersey. Y le gusta."
+   ],
+   [
+    "12 a 15s",
+    "a sogra na porta com as malas; Lola segura uma mala e não solta; Dani cai para trás",
+    "Día diez. “¿Y si te quedas… solo un finde?”"
+   ]
+  ],
+  "10": [
+   [
+    "0 a 3s",
+    "close do Dani, polegar mexendo no ar como se tivesse um celular",
+    "¿Y si os quitaran el móvil siete días?"
+   ],
+   [
+    "3 a 6s",
+    "os dois apalpam os bolsos vazios ao mesmo tempo, em pânico",
+    "Día uno. Os tocáis el bolsillo cuarenta veces."
+   ],
+   [
+    "6 a 9s",
+    "Dani sentado lê o rótulo de um frasco de xampu, emocionado",
+    "Día dos. Se ha leído el champú. Entero."
+   ],
+   [
+    "9 a 12s",
+    "Lola e Dani frente a frente, muito perto, se examinando como se fosse a primeira vez",
+    "Día cuatro. “¿Siempre has tenido ese lunar?”"
+   ],
+   [
+    "12 a 15s",
+    "os dois rindo no sofá de noite; Churro empurra uma caixa com dois celulares para fora da mesa",
+    "Día siete. Os los devuelven. El gato vota que no."
+   ]
+  ],
+  "11": [
+   [
+    "0 a 3s",
+    "Lola e Dani trocam uma lista enorme um com o outro, e os dois fazem cara de fácil",
+    "¿Y si os cambiarais los papeles una semana?"
+   ],
+   [
+    "3 a 6s",
+    "Dani diante de um rolo de papel higiênico vazio, espera que apareça outro, olha para cima",
+    "Día uno. Descubre que el papel no aparece solo."
+   ],
+   [
+    "6 a 9s",
+    "Lola aperta uma torneira com uma chave; agora saem dois jatos de água",
+    "Día dos. Arreglas el grifo. Ahora hay dos goteras."
+   ],
+   [
+    "9 a 12s",
+    "Dani ao telefone, cada vez mais afundado na cadeira; o relógio gira",
+    "Día cuatro. Llama a tu madre. Una hora y veinte."
+   ],
+   [
+    "12 a 15s",
+    "os dois destruídos no sofá se dão as mãos; Churro dorme em cima da lista",
+    "Día siete. “No sabía que hacías todo eso.”"
+   ]
+  ],
+  "12": [
+   [
+    "0 a 3s",
+    "Lola encosta a orelha na cabeça do Dani, que olha para o nada",
+    "¿Y si pudieras oír lo que piensa tu pareja?"
+   ],
+   [
+    "3 a 6s",
+    "Lola ouve com um estetoscópio; uma bolha de pensamento com uma tortilla de batatas",
+    "Día uno. “¿Habrá tortilla?” Eso es todo."
+   ],
+   [
+    "6 a 9s",
+    "Lola preocupada, mordendo a unha; Dani pensa em um pinguim olhando os próprios joelhos",
+    "Tú: “Está raro.” Él: “¿Los pingüinos tienen rodillas?”"
+   ],
+   [
+    "9 a 12s",
+    "Lola descabelada, de pijama, passa na frente dele; na bolha do Dani aparece ela com brilhos em volta",
+    "Día seis. Pasas despeinada. “Qué suerte tengo.”"
+   ],
+   [
+    "12 a 15s",
+    "Lola se derrete; a bolha muda de volta para a tortilla; Churro julga",
+    "Y luego: “¿Habrá tortilla?”"
+   ]
+  ],
+  "13": [
+   [
+    "0 a 3s",
+    "Lola faz carinho no Churro no sofá; Dani espia por trás, com ciúme",
+    "¿Y si tu pareja tuviera celos del gato?"
+   ],
+   [
+    "3 a 6s",
+    "na cama, Churro dorme esticado no meio; Dani na beiradinha, quase caindo",
+    "Día uno. El gato duerme en su lado."
+   ],
+   [
+    "6 a 9s",
+    "Dani anota em um caderno cada carinho que a Lola faz no gato",
+    "Día dos. Cuenta tus caricias. Gato, treinta y una. Él, cuatro."
+   ],
+   [
+    "9 a 12s",
+    "duelo de olhares entre Dani e Churro, bem perto; Dani pisca primeiro",
+    "Día tres. Duelo de miradas. Gana el gato."
+   ],
+   [
+    "12 a 15s",
+    "Dani, tímido, fala com a Lola; ela faz carinho no cabelo dele; Churro observa, indignado",
+    "Día cuatro. Por fin lo dice. Él, treinta y dos."
+   ]
+  ],
+  "14": [
+   [
+    "0 a 3s",
+    "Lola e Dani diante de uma caixa enorme, confiantes, jogam as instruções para trás",
+    "¿Y si montarais un mueble sin discutir?"
+   ],
+   [
+    "3 a 6s",
+    "Dani mostra três parafusos na mão e encolhe os ombros; Lola desconfia",
+    "Minuto veinte. Sobran tres tornillos. “Son de repuesto.”"
+   ],
+   [
+    "6 a 9s",
+    "os dois trabalham em silêncio total, de costas um para o outro; só o Churro se mexe, entrando na caixa",
+    "Hora dos. Nadie habla. El gato ya vive en la caja."
+   ],
+   [
+    "9 a 12s",
+    "a sogra (cabelo grisalho em coque, óculos, vestido roxo) entra, monta tudo em um segundo e sai",
+    "Hora tres. Llega tu suegra. Diez minutos."
+   ],
+   [
+    "12 a 15s",
+    "os dois abraçados admiram a estante, que inclina devagar; Dani esconde os três parafusos",
+    "Queda precioso. No lo toques."
+   ]
+  ],
+  "15": [
+   [
+    "0 a 3s",
+    "Lola se arruma em um lado da casa e Dani no outro, divididos por uma parede no meio da tela",
+    "¿Y si repitierais vuestra primera cita?"
+   ],
+   [
+    "3 a 6s",
+    "Dani sai pela porta, dá a volta e toca a própria campainha, com flores",
+    "Las ocho. Toca su propio timbre."
+   ],
+   [
+    "6 a 9s",
+    "jantar à luz de velas; Dani muito sério pergunta, Lola ri",
+    "“¿Y tú a qué te dedicas?” Se lo toma en serio."
+   ],
+   [
+    "9 a 12s",
+    "Dani conta uma história com gestos enormes e uma cabra aparece na bolha; Lola ri igual, já sabe o final",
+    "Te cuenta lo de la cabra. Te ríes igual."
+   ],
+   [
+    "12 a 15s",
+    "na porta, Dani tímido faz uma pergunta; Lola aponta para dentro; Churro abre a porta para ele",
+    "“¿Te puedo volver a ver?” “Vives aquí.”"
+   ]
+  ]
+ }
+}
