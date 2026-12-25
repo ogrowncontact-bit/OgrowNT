@@ -40,3 +40,7 @@ Com os números, identifique ONDE está o maior vazamento (alcance → clique �
 - Nunca digitar senhas/códigos; se pedir login, avise o Neto.
 - Gastar dinheiro (anúncios, ferramentas pagas) só com OK explícito.
 - Relatório final pro Neto em português do Brasil, curto, bom pra ser lido em voz alta.
+
+## Música dos vídeos (pedido do Neto, 25/12/2026)
+Cada vídeo novo leva uma trilha própria e suave, sem bateria: `python3 scripts/soft_music.py VIDEO.mp4 piano|guitar|celesta NÚMERO`. Nunca repetir instrumento + número já usado, e alternar o instrumento de um dia para o outro.
+Usados: guitar 5 26 32 41, celesta 10 29 38, piano 7 23 35 44.

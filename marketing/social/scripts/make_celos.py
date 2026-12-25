@@ -4,7 +4,7 @@ Usage: SERIF_TTF=... SANS_TTF=... python3 make_celos.py OUTDIR [stills] [1 2 3]"
 import math, os, random, subprocess, sys, wave
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.dont_write_bytecode = True
-import make_reels_cta as C
+import make_reels_cta as C, soft_music as Q
 from PIL import Image, ImageDraw
 M, U = C.M, C.U
 W, H, FPS = 1080, 1920, 30
@@ -204,24 +204,27 @@ def video3():
     snd += [(tap - .2, "in"), (like, "heart"), (like + .5, "thud"), (end, "thud")]
     return "es-7-celos-una-foto", "list", frame, end, 3.0, snd, [.5, 4.2, 9.6, end + 1.8]
 
+MUSIC = {"story": ("guitar", 5), "question": ("celesta", 10), "list": ("piano", 7)}  # one piece per video
 def sound(kind, total, cuts, snd, path):
-    pcm = U.compose(kind, total, cuts).astype(float) / 32767 * .55; SR = U.SR; rng = np.random.default_rng(3)
+    pcm = Q.compose(total, *MUSIC[kind]); SR = Q.SR; rng = np.random.default_rng(3)
     P = {"me": (520, 980, .09, .5), "in": (760, 430, .09, .45), "thud": (240, 90, .3, .7), "heart": (180, 620, .22, .7)}
     for t, k in snd:
         i = int(t * SR)
         if k in P: a, b, d, v = P[k]; n = int(d * SR); x = np.arange(n) / SR; s = np.sin(2 * np.pi * np.cumsum(np.linspace(a, b, n)) / SR) * np.exp(-x * (38 if d < .2 else 12)) * v
         else: n = int(.03 * SR); x = np.arange(n) / SR; s = (rng.standard_normal(n) * .5 + np.sin(2 * np.pi * (1900 if k == "k" else 1100) * x)) * np.exp(-x * 260) * (.17 if k == "k" else .11)
-        s = s[: len(pcm) - i]; pcm[i:i + len(s)] += s[:, None]
+        s = .3 * s[: len(pcm) - i]; pcm[i:i + len(s)] += s[:, None]
     with wave.open(path, "wb") as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(pcm, -1, 1) * 32767).astype(np.int16).tobytes())
 
 def build(v, out, stills):
     name, kind, frame, end, clos, snd, looks = v; body = end + clos; total = body + C.END
+    if "sound" in sys.argv:  # new sound only, picture untouched
+        f = f"{out}/{name}"; sound(kind, total, None, snd, f + ".wav"); Q.mux(f + ".mp4", f + ".wav", f + ".new.mp4"); os.remove(f + ".wav"); os.replace(f + ".new.mp4", f + ".mp4"); print("ok", name); return
     if stills:
         fs = [frame(t) for t in looks] + [C.end_card("es", 2.0)]; o = Image.new("RGB", (548 * len(fs), 960), WHITE)
         for i, f in enumerate(fs): o.paste(f.resize((540, 960), Image.LANCZOS), (548 * i, 0))
         o.save(f"{out}/{name}.jpg", quality=90); return
     wav, tmp = f"{out}/{name}.wav", f"{out}/{name}.tmp.mp4"; sound(kind, total, [0, end, body], snd, wav)
-    p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", "30", "-i", "-", "-i", wav, "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-af", "loudnorm=I=-15:TP=-1.5:LRA=9", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", "-movflags", "+faststart", tmp], stdin=subprocess.PIPE)
+    p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", "30", "-i", "-", "-i", wav, "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-af", "loudnorm=I=-18:TP=-2:LRA=11", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", "-movflags", "+faststart", tmp], stdin=subprocess.PIPE)
     for i in range(round(total * FPS)): t = i / FPS; p.stdin.write((frame(t) if t < body else C.end_card("es", t - body)).tobytes())
     p.stdin.close()
     if p.wait(): raise SystemExit("ffmpeg failed: " + name)
