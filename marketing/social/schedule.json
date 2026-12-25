@@ -46,29 +46,23 @@
   "date": "2026-12-26",
   "type": "reel",
   "files": [
-   "reels/en-1-slow-reply.mp4"
+   "reels/es-5-celos-borrador.mp4"
   ],
-  "caption": "They take longer to reply… what's your first thought? A, B, C or D? Tell me below 👇 Every answer points to a different love pattern. Free 5-minute quiz, link in bio.\n\n#relationships #couples #love #lovequiz #attachmentstyle",
-  "link": "https://ogrownt.vercel.app/love",
-  "youtube": {
-   "title": "They take longer to reply… what's your first thought? 💬 #Shorts",
-   "description": "They take longer to reply… what's your first thought? A, B, C or D? Tell me below 👇 Every answer points to a different love pattern. Free 5-minute quiz, link on our channel page.\n\n#relationships #couples #love #lovequiz #attachmentstyle",
-   "status": "pending"
-  }
+  "caption": "Lo que escribes, lo que borras y lo que mandas. ¿Cuántos borradores llevas tú? Test de celos gratis, 5 minutos: enlace en el perfil. #celos #pareja #relaciones",
+  "link": "https://ogrownt.vercel.app/jealousy?lang=es",
+  "only": "instagram",
+  "note": "Só Instagram: YouTube e Pinterest deste vídeo já estão programados nos próprios sites. Não repostar lá."
  },
  {
   "date": "2026-12-27",
   "type": "reel",
   "files": [
-   "reels/es-3-menos-peleas.mp4"
+   "reels/es-6-celos-like.mp4"
   ],
-  "caption": "Año nuevo, menos peleas. Casi nunca es por el tema: es por cómo cada uno se protege. Descubre tu patrón en 5 minutos (enlace en la bio). Etiqueta a quien necesita verlo.\n\n#pareja #relaciones #amor #añonuevo #parejasfelices",
-  "link": "https://ogrownt.vercel.app/love?lang=es",
-  "youtube": {
-   "title": "Año nuevo, menos peleas 💞 #Shorts",
-   "description": "Año nuevo, menos peleas. Casi nunca es por el tema: es por cómo cada uno se protege. Descubre tu patrón en 5 minutos (enlace en el perfil del canal). Etiqueta a quien necesita verlo.\n\n#pareja #relaciones #amor #añonuevo #parejasfelices",
-   "status": "pending"
-  }
+  "caption": "¿A, B, C o D? Déjala en comentarios. Test de celos gratis, 5 minutos: enlace en el perfil. #celos #pareja #relaciones",
+  "link": "https://ogrownt.vercel.app/jealousy?lang=es",
+  "only": "instagram",
+  "note": "Só Instagram: YouTube e Pinterest deste vídeo já estão programados nos próprios sites. Não repostar lá."
  },
  {
   "date": "2026-12-28",
@@ -165,5 +159,33 @@
   ],
   "caption": "Antes de 2027, entenda como você ama. Por que você se aproxima — ou recua — e do que precisa pra se sentir seguro(a). Resultado na hora, grátis, link na bio.\n\n#anonovo #relacionamento #casal #amorproprio #quizdoamor",
   "link": "https://ogrownt.vercel.app/love?lang=pt"
+ },
+ {
+  "date": "2027-01-04",
+  "type": "reel",
+  "files": [
+   "reels/en-1-slow-reply.mp4"
+  ],
+  "caption": "They take longer to reply… what's your first thought? A, B, C or D? Tell me below 👇 Every answer points to a different love pattern. Free 5-minute quiz, link in bio.\n\n#relationships #couples #love #lovequiz #attachmentstyle",
+  "link": "https://ogrownt.vercel.app/love",
+  "youtube": {
+   "title": "They take longer to reply… what's your first thought? 💬 #Shorts",
+   "description": "They take longer to reply… what's your first thought? A, B, C or D? Tell me below 👇 Every answer points to a different love pattern. Free 5-minute quiz, link on our channel page.\n\n#relationships #couples #love #lovequiz #attachmentstyle",
+   "status": "pending"
+  }
+ },
+ {
+  "date": "2027-01-05",
+  "type": "reel",
+  "files": [
+   "reels/es-3-menos-peleas.mp4"
+  ],
+  "caption": "Año nuevo, menos peleas. Casi nunca es por el tema: es por cómo cada uno se protege. Descubre tu patrón en 5 minutos (enlace en la bio). Etiqueta a quien necesita verlo.\n\n#pareja #relaciones #amor #añonuevo #parejasfelices",
+  "link": "https://ogrownt.vercel.app/love?lang=es",
+  "youtube": {
+   "title": "Año nuevo, menos peleas 💞 #Shorts",
+   "description": "Año nuevo, menos peleas. Casi nunca es por el tema: es por cómo cada uno se protege. Descubre tu patrón en 5 minutos (enlace en el perfil del canal). Etiqueta a quien necesita verlo.\n\n#pareja #relaciones #amor #añonuevo #parejasfelices",
+   "status": "pending"
+  }
  }
 ]

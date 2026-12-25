@@ -49,4 +49,9 @@ Usados: guitar 5 26 32 41, celesta 10 29 38, piano 7 23 35 44.
 - es-7-celos-una-foto: publicado 25/12 — youtube.com/shorts/_9SUNiKamfA
 - es-5-celos-borrador: 26/12 13:00 — youtube.com/shorts/6p7nY_ah7rg
 - es-6-celos-like: 27/12 13:00 — youtube.com/shorts/rFnlp7wGoOQ
-Instagram: só depois que a bio tiver o link "Test de celos" (https://ogrownt.vercel.app/celos).
+Pinterest: 1º publicado 25/12 (pin 243757398582962827); 2º e 3º programados no Pinterest para 26/12 e 27/12 às 12:00.
+Instagram: 1º publicado 25/12; 2º e 3º na `schedule.json` (26/12 e 27/12, campo `only: instagram` = não postar em YouTube nem Pinterest).
+Bio: quem chega em /love pelo link da bio vê no topo um botão para o Test de celos.
+
+## Pinterest (desde 25/12/2026)
+A ligação automática com o Instagram caiu com o bloqueio da conta: em settings/claim aparece "Reconnect". Enquanto aparecer, trate como NÃO ligado e publique o pin direto, com o `link` da entrada. Marque "AI-Modified" nos vídeos feitos por nós.
