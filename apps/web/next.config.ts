@@ -47,6 +47,16 @@ const nextConfig: NextConfig = {
         destination: "/love?lang=es&utm_source=youtube&utm_medium=organic&utm_campaign=perfil",
         permanent: false,
       },
+      {
+        source: "/celos",
+        destination: "/jealousy?lang=es&utm_source=instagram&utm_medium=bio&utm_campaign=celos",
+        permanent: false,
+      },
+      {
+        source: "/test-de-celos",
+        destination: "/jealousy?lang=es&utm_source=youtube&utm_medium=organic&utm_campaign=celos",
+        permanent: false,
+      },
     ];
   },
   async headers() {
