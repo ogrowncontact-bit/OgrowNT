@@ -1,7 +1,7 @@
 import { prisma } from "@inner/db";
 import { computeResult } from "@inner/assessment-engine";
 import type { AssessmentConfig, SessionState } from "@inner/assessment-engine";
-import { enrichProfileWithAI, generateFreeInsight, type AIModelConfig } from "@inner/ai";
+import { buildPracticalGuide, enrichProfileWithAI, generateFreeInsight, type AIModelConfig } from "@inner/ai";
 import { dimensionPool } from "@inner/content";
 import { track } from "@/lib/analytics";
 import { getPublishedPersona } from "@/lib/promptTemplates";
@@ -42,7 +42,7 @@ export async function completeAssessmentSession(params: {
   const openResponses = await prisma.openResponse.findMany({ where: { assessmentSessionId: id } });
   const openAnswerTags = openResponses.flatMap((r) => (r.aiTags as OpenResponseAiMeta | null)?.tags ?? []);
 
-  const generatedInsight = await generateFreeInsight(
+  const insightCall = () => generateFreeInsight(
     {
       primaryProfileName: profileResult.primary.name,
       primaryProfileDescription: profileResult.primary.descriptionTemplate,
@@ -64,7 +64,7 @@ export async function completeAssessmentSession(params: {
   // premium report. Never the decision-maker — profileResult/tensions/
   // contradictions above are already final by the time this runs. Always
   // resolves to *something* structured, AI or not.
-  const enrichment = await enrichProfileWithAI(
+  const enrichmentCall = () => enrichProfileWithAI(
     {
       assessmentSlug: config.slug,
       assessmentVersion: config.version,
@@ -84,6 +84,18 @@ export async function completeAssessmentSession(params: {
     modelConfig,
     persona
   );
+
+  // With a hand-written guide for this language, the result page is built from the scores alone:
+  // better text than the free model writes, and the result opens at once instead of after ~7 seconds.
+  const hasGuide =
+    buildPracticalGuide({
+      assessmentSlug: config.slug,
+      language,
+      dimensionScores: Object.fromEntries(Object.entries(dimensionScores).map(([k, v]) => [k, v.normalized])),
+    }).length >= 3;
+  const [generatedInsight, enrichment] = hasGuide
+    ? [null, { themes: [], insights: [], aiGenerated: false }]
+    : await Promise.all([insightCall(), enrichmentCall()]);
 
   const aiSemanticNotes = {
     insight: generatedInsight?.insight,

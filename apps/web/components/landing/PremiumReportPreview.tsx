@@ -42,17 +42,17 @@ export function PremiumReportPreview({ items, priceCents, currency, assessmentId
 
   return (
     <section ref={ref} className="mt-12 rounded-[var(--inner-radius-lg)] border border-[var(--inner-line)] bg-[var(--inner-card)] p-6">
-      <p className="text-xs font-medium uppercase tracking-[0.15em] text-[var(--inner-muted)]">{m.insideReport}</p>
-      <p className="font-display mt-2 text-[24px] text-[var(--inner-ink)]">{formatPrice(priceCents, currency)}</p>
+      <p className="font-display text-[22px] leading-tight text-[var(--inner-ink)]">{m.insideReport}</p>
+      <p className="mt-1 text-[20px] font-semibold text-[var(--inner-accent)]">{formatPrice(priceCents, currency, lang)}</p>
       <ul className="mt-4 space-y-2">
         {items.map((item) => (
-          <li key={item} className="flex items-start gap-3 text-[14px] leading-relaxed text-[var(--inner-ink-soft)]">
+          <li key={item} className="flex items-start gap-3 text-[16px] leading-relaxed text-[var(--inner-ink-soft)]">
             <span aria-hidden className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--inner-accent)]" />
             {item}
           </li>
         ))}
       </ul>
-      <p className="mt-4 text-[13px] leading-relaxed text-[var(--inner-muted)]">
+      <p className="mt-4 text-[15px] leading-relaxed text-[var(--inner-muted)]">
         {m.reportFormats}
       </p>
     </section>

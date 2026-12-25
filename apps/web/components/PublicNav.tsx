@@ -3,35 +3,52 @@ import type { Lang } from "@/lib/i18n/lang";
 import { getMessages } from "@/lib/i18n/messages";
 
 /**
- * The one shared nav element for browsing pages (home, explore, landing
- * pages) — deliberately excluded from assessment-taking session subroutes
- * to preserve the "one primary action, no distraction" flow (see Screen's
- * own doc comment in packages/ui).
+ * Header of the browsing pages: logo and the two places people actually go.
+ * Everything else lives in PublicFooter, so on a phone the first screen
+ * belongs to the quiz and not to a row of tiny links.
  */
 export function PublicNav({ lang = "en" }: { lang?: Lang }) {
   const n = getMessages(lang).nav;
+  const link = "flex min-h-[44px] items-center text-[14px] font-medium text-[var(--inner-ink-soft)]";
   return (
-    <nav className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-      <Link href="/" className="text-xs font-medium uppercase tracking-[0.2em] text-[var(--inner-muted)]">
+    <nav className="-mt-3 flex items-center justify-between">
+      <Link href="/" className="flex min-h-[44px] items-center text-[14px] font-semibold tracking-[0.18em] text-[var(--inner-accent)]">
         INNER
       </Link>
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 sm:gap-x-4">
-        <Link href="/explore" className="text-xs font-medium text-[var(--inner-muted)] underline underline-offset-4">
+      <div className="flex items-center gap-5">
+        <Link href="/explore" className={link}>
           {n.explore}
         </Link>
-        <Link href="/how-it-works" className="text-xs font-medium text-[var(--inner-muted)] underline underline-offset-4">
-          {n.howItWorks}
-        </Link>
-        <Link href="/my-discoveries" className="text-xs font-medium text-[var(--inner-muted)] underline underline-offset-4">
+        <Link href="/my-discoveries" className={link}>
           {n.myDiscoveries}
-        </Link>
-        <Link href="/about" className="text-xs font-medium text-[var(--inner-muted)] underline underline-offset-4">
-          {n.about}
-        </Link>
-        <Link href="/privacy-policy" className="text-xs text-[var(--inner-muted)] underline underline-offset-4 opacity-70">
-          {n.privacy}
         </Link>
       </div>
     </nav>
+  );
+}
+
+export function PublicFooter({ lang = "en" }: { lang?: Lang }) {
+  const n = getMessages(lang).nav;
+  const links: [string, string][] = [
+    ["/how-it-works", n.howItWorks],
+    ["/about", n.about],
+    ["/support", n.support],
+    ["/terms", n.terms],
+    ["/privacy-policy", n.privacy],
+    ["/cookies", n.cookies],
+    ["/refund", n.refunds],
+  ];
+  return (
+    <footer className="mt-12 border-t border-[var(--inner-line)] pt-4">
+      <ul className="grid grid-cols-2 gap-x-4">
+        {links.map(([href, label]) => (
+          <li key={href}>
+            <Link href={href} className="flex min-h-[44px] items-center text-[14px] text-[var(--inner-muted)]">
+              {label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </footer>
   );
 }

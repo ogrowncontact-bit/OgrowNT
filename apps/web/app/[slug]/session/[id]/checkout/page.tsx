@@ -42,7 +42,7 @@ export default async function CheckoutPage({ params }: { params: Promise<{ slug:
     <CheckoutForm
       assessmentSessionId={id}
       productName={getMessages(lang).checkout.product(config.name)}
-      priceLabel={price ? formatPrice(price.amountCents, price.currency) : ""}
+      priceLabel={price ? formatPrice(price.amountCents, price.currency, lang) : ""}
       profileName={primary?.name}
       items={getPremiumPreviewItems(config, lang).slice(0, 5)}
       lang={lang}

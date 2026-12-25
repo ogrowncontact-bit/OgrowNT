@@ -7,10 +7,11 @@ import { intimacyPt } from "./intimacy.pt";
 import { intimacyEs } from "./intimacy.es";
 import { relationshipPt } from "./relationship.pt";
 import { relationshipEs } from "./relationship.es";
+import { jealousyEs } from "./jealousy.es";
 
 const OVERLAYS: Partial<Record<Lang, Record<string, ContentOverlay>>> = {
   pt: { love: lovePt, intimacy: intimacyPt, relationship: relationshipPt },
-  es: { love: loveEs, intimacy: intimacyEs, relationship: relationshipEs },
+  es: { love: loveEs, intimacy: intimacyEs, relationship: relationshipEs, jealousy: jealousyEs },
 };
 
 export function getContentOverlay(slug: string, lang: Lang): ContentOverlay | null {

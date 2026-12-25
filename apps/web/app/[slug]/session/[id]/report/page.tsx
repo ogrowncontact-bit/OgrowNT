@@ -2,7 +2,8 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { prisma } from "@inner/db";
 import { Screen, LoadingState } from "@inner/ui";
-import type { ReportDocument } from "@inner/ai";
+import { buildPracticalGuide, type ReportDocument } from "@inner/ai";
+import { taglineFor } from "@/lib/taglines";
 import { getAssessmentConfig } from "@/lib/assessments";
 import { hasPaidOrderInProgress } from "@/lib/paidOrder";
 import { readAnonymousSessionId } from "@/lib/anonymousSession";
@@ -161,6 +162,13 @@ export default async function ReportPage({
       <ReportView
         assessmentLabel={config.name}
         document={document}
+        profileKey={profileResult?.primaryProfileKey}
+        tagline={profileResult ? taglineFor(session.sourceSlug, profileResult.primaryProfileKey, reportLang) : undefined}
+        guide={buildPracticalGuide({
+          assessmentSlug: session.sourceSlug,
+          language: reportLang,
+          dimensionScores: Object.fromEntries(document.dimensions.map((d) => [d.key, d.normalized])),
+        })}
         recommendationSlot={recommendation && <RecommendationCard recommendation={recommendation} fromAssessmentId={session.assessmentId} ui={ui} />}
       />
 

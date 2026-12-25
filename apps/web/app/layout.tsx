@@ -7,41 +7,33 @@ const dmSans = DM_Sans({ subsets: ["latin", "latin-ext"], variable: "--font-dm-s
 import { getSiteUrl } from "@/lib/siteUrl";
 import { MetaPixel } from "@/components/MetaPixel";
 
-const title = "INNER — Discover what makes you, you.";
-const description = "A short, adaptive conversation that reveals a pattern in how you relate to others.";
+import { getRequestLang } from "@/lib/i18n/lang";
+import { getPages } from "@/lib/i18n/pages";
 
-export const metadata: Metadata = {
-  metadataBase: new URL(getSiteUrl()),
-  title: { default: title, template: "%s — INNER" },
-  description,
-  openGraph: {
-    title,
+export async function generateMetadata(): Promise<Metadata> {
+  const { metaTitle: title, metaDescription: description } = getPages(await getRequestLang());
+  return {
+    metadataBase: new URL(getSiteUrl()),
+    title: { default: title, template: "%s — INNER" },
     description,
-    siteName: "INNER",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-  },
-  other: {
-    "p:domain_verify": "aadafd2152a18b5bd3de18f4075de714",
-  },
-};
+    openGraph: { title, description, siteName: "INNER", type: "website" },
+    twitter: { card: "summary_large_image", title, description },
+    other: { "p:domain_verify": "aadafd2152a18b5bd3de18f4075de714" },
+  };
+}
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
   viewportFit: "cover",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const lang = await getRequestLang();
   return (
-    <html lang="en" className={`${dmSerif.variable} ${dmSans.variable}`}>
+    <html lang={lang} className={`${dmSerif.variable} ${dmSans.variable}`}>
       <body>
-        <MetaPixel />
+        <MetaPixel pixelId={process.env.NEXT_PUBLIC_META_PIXEL_ID} copy={getPages(lang).consent} />
         {children}
       </body>
     </html>

@@ -14,7 +14,7 @@ export const loveEs: ContentOverlay = {
     emotional_openness: "Apertura emocional",
     validation: "Necesidad de validación",
     security: "Seguridad",
-    conflict: "Conflicto",
+    conflict: "Evitar el conflicto",
     affection_expression: "Expresión del cariño",
     distance_response: "Reacción a la distancia",
   },

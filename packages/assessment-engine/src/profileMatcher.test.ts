@@ -166,3 +166,20 @@ describe("explainability", () => {
     expect(ranked[0].profile.key).toBe(matched.primary.key);
   });
 });
+
+describe("best fit over authored priority", () => {
+  const dim = (normalized: number) => ({ raw: 0, normalized, confidence: 1, consistency: 1 });
+  const config = {
+    profiles: [
+      { key: "close", name: "", descriptionTemplate: "", matchingRule: { dimensionRanges: { a: [60, 100] }, optionalConditions: { b: [50, 100] } }, priority: 5 },
+      { key: "far", name: "", descriptionTemplate: "", matchingRule: { dimensionRanges: { b: [55, 100] } }, priority: 0 },
+    ],
+  } as unknown as Parameters<typeof rankProfiles>[0];
+
+  it("never prefers a profile the scores contradict because of its optional matches", () => {
+    expect(rankProfiles(config, { a: dim(29), b: dim(52) })[0].profile.key).toBe("far");
+  });
+  it("prefers the profile the scores express most clearly", () => {
+    expect(rankProfiles(config, { a: dim(61), b: dim(95) })[0].profile.key).toBe("far");
+  });
+});

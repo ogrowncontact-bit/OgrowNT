@@ -92,7 +92,7 @@ export const loveEn: FallbackPack = {
     },
   },
   t: {
-    signature: (name, description) => `${name}. ${description}`,
+    signature: (_name, description) => description,
     dominant: (name, label, score) =>
       `The strongest signal in your answers is ${label.toLowerCase()} (${score}/100). It shapes much of how the ${name.replace(/^The /, "")} pattern shows up for you day to day — in who you're drawn to, how fast you let people in, and what you need to feel okay.`,
     tension: (label) =>

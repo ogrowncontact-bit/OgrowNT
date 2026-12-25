@@ -14,7 +14,7 @@ export const lovePt: ContentOverlay = {
     emotional_openness: "Abertura emocional",
     validation: "Necessidade de validação",
     security: "Segurança",
-    conflict: "Conflito",
+    conflict: "Evitar o conflito",
     affection_expression: "Expressão de carinho",
     distance_response: "Reação à distância",
   },

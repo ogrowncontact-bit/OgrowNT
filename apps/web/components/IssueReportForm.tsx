@@ -1,17 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import type { getPages } from "@/lib/i18n/pages";
 
-const CATEGORIES: { value: string; label: string }[] = [
-  { value: "payment", label: "Payment issue" },
-  { value: "report", label: "Report issue" },
-  { value: "email", label: "Email issue" },
-  { value: "technical", label: "Technical issue" },
-  { value: "content", label: "Content issue" },
-];
+const CATEGORIES = ["payment", "report", "email", "technical", "content"] as const;
 
-/** FASE 33 §SUPPORT — a separate, general issue-report form alongside the "resend my report" flow above it. No answer content is ever collected. */
-export function IssueReportForm() {
+type Copy = Pick<ReturnType<typeof getPages>["support"], "intro" | "kind" | "kinds" | "email" | "message" | "send" | "sending" | "done" | "err">;
+
+/** General issue form. No quiz answers are ever collected here. */
+export function IssueReportForm({ t }: { t: Copy }) {
   const [category, setCategory] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -32,10 +29,10 @@ export function IssueReportForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ category, email, message: message.trim() }),
       });
-      if (!res.ok) throw new Error((await res.json().catch(() => null))?.error ?? "Couldn't send that — please try again.");
+      if (!res.ok) throw new Error();
       setDone(true);
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "Something went wrong.");
+    } catch {
+      setError(t.err);
     } finally {
       setSubmitting(false);
     }
@@ -44,28 +41,28 @@ export function IssueReportForm() {
   if (done) {
     return (
       <div className="mt-10 rounded-[var(--inner-radius-lg)] border border-[var(--inner-line)] bg-[var(--inner-card)] p-5">
-        <p className="text-[14px] text-[var(--inner-ink-soft)]">Thanks — we&apos;ve got it and will follow up by email.</p>
+        <p className="text-[14px] text-[var(--inner-ink-soft)]">{t.done}</p>
       </div>
     );
   }
 
   return (
-    <div className="mt-10 border-t border-[var(--inner-line)] pt-8">
-      <h2 className="font-display text-[20px] text-[var(--inner-ink)]">Something else wrong?</h2>
-      <p className="mt-2 text-[14px] leading-relaxed text-[var(--inner-ink-soft)]">
-        Tell us what happened and we&apos;ll follow up by email.
+    <div className="mt-8">
+      <p className="text-[16px] leading-relaxed text-[var(--inner-ink-soft)]">
+        {t.intro}
       </p>
 
       <div className="mt-5 space-y-3">
         <select
+          aria-label={t.kind}
           value={category}
           onChange={(e) => setCategory(e.target.value)}
-          className="w-full rounded-[var(--inner-radius-md)] border border-[var(--inner-line)] bg-[var(--inner-card)] px-4 py-3 text-[14px] text-[var(--inner-ink)]"
+          className="w-full rounded-[var(--inner-radius-md)] border border-[var(--inner-line)] bg-[var(--inner-card)] px-4 py-3 text-[16px] text-[var(--inner-ink)]"
         >
-          <option value="">What kind of issue?</option>
+          <option value="">{t.kind}</option>
           {CATEGORIES.map((c) => (
-            <option key={c.value} value={c.value}>
-              {c.label}
+            <option key={c} value={c}>
+              {t.kinds[c]}
             </option>
           ))}
         </select>
@@ -73,25 +70,27 @@ export function IssueReportForm() {
           type="email"
           inputMode="email"
           autoComplete="email"
-          placeholder="you@example.com"
+          placeholder={t.email}
+          aria-label={t.email}
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="w-full rounded-[var(--inner-radius-md)] border border-[var(--inner-line)] bg-[var(--inner-card)] px-4 py-3 text-[14px] text-[var(--inner-ink)] placeholder:text-[var(--inner-muted)]"
+          className="w-full rounded-[var(--inner-radius-md)] border border-[var(--inner-line)] bg-[var(--inner-card)] px-4 py-3 text-[16px] text-[var(--inner-ink)] placeholder:text-[var(--inner-muted)]"
         />
         <textarea
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           rows={4}
-          placeholder="What happened?"
-          className="w-full rounded-[var(--inner-radius-md)] border border-[var(--inner-line)] bg-[var(--inner-card)] px-4 py-3 text-[14px] text-[var(--inner-ink)] placeholder:text-[var(--inner-muted)]"
+          placeholder={t.message}
+          aria-label={t.message}
+          className="w-full rounded-[var(--inner-radius-md)] border border-[var(--inner-line)] bg-[var(--inner-card)] px-4 py-3 text-[16px] text-[var(--inner-ink)] placeholder:text-[var(--inner-muted)]"
         />
         <button
           type="button"
           onClick={handleSubmit}
           disabled={!canSubmit}
-          className="rounded-[var(--inner-radius-pill)] bg-[var(--inner-accent)] px-5 py-3 text-[14px] font-medium text-[var(--inner-accent-contrast)] disabled:opacity-50"
+          className="w-full rounded-[var(--inner-radius-pill)] bg-[var(--inner-accent)] px-5 py-4 text-[16px] font-medium text-[var(--inner-accent-contrast)] disabled:opacity-50"
         >
-          {submitting ? "Sending…" : "Send"}
+          {submitting ? t.sending : t.send}
         </button>
         {error && <p className="text-[13px] text-[var(--inner-accent)]">{error}</p>}
       </div>

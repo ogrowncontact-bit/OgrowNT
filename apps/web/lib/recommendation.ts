@@ -2,7 +2,8 @@ import { prisma } from "@inner/db";
 import { generateRecommendationCopy } from "@inner/ai";
 import { dimensionPool } from "@inner/content/dimensions";
 import type { AssessmentConfig } from "@inner/assessment-engine";
-import { getAssessmentConfig, listPublishedSlugs } from "./assessments";
+import { getAssessmentConfig } from "./assessments";
+import { listQuizSlugsFor } from "./visibleQuizzes";
 import { ensureAiTelemetryRegistered } from "./aiTelemetry";
 import { matchesCondition } from "./conditionMatching";
 import { getAiModelConfig } from "./aiConfig";
@@ -40,7 +41,7 @@ export async function selectRecommendation(params: {
     include: { assessment: true },
   });
   const completedSlugs = new Set(completedSessions.map((s) => s.assessment.slug));
-  const publishedSlugs = await listPublishedSlugs();
+  const publishedSlugs = await listQuizSlugsFor(params.language ?? "en");
 
   const eligible = params.fromConfig.recommendedNext.filter(
     (c) => publishedSlugs.includes(c.assessmentSlug) && !completedSlugs.has(c.assessmentSlug)

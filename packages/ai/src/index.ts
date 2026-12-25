@@ -9,6 +9,8 @@ export { enrichProfileWithAI } from "./profileEnrichmentAI";
 export type { ProfileEnrichment, EnrichedInsight, InsightType, DimensionInput, TensionInput, ContradictionInput } from "./profileEnrichmentAI";
 export { generateReport, deriveStrengthsAndFriction, REPORT_ENGINE_VERSION, REPORT_PROMPT_VERSION } from "./reportAI";
 export type { ReportSectionSpec, GeneratedReportSection, ReportContext, ReportTension, ReportContradiction, GenerateReportResult } from "./reportAI";
+export { buildPracticalGuide } from "./practicalGuide";
+export type { PracticalGuideItem } from "./practicalGuide";
 export { bucketConfidence } from "./confidence";
 export type { ConfidenceBucket } from "./confidence";
 export { validateReportQuality, validateReportDocument, containsAbsoluteClaim } from "./reportQualityValidator";

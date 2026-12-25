@@ -23,7 +23,7 @@ export function FaqAccordion({ items, assessmentId }: { items: FaqItem[]; assess
     <div className="mt-4 divide-y divide-[var(--inner-line)]">
       {items.map((item) => (
         <details key={item.question} className="group py-4" onToggle={(e) => handleToggle(item.question, e)}>
-          <summary className="cursor-pointer list-none text-[15px] font-medium text-[var(--inner-ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--inner-accent)]">
+          <summary className="cursor-pointer list-none text-[16px] font-medium text-[var(--inner-ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--inner-accent)]">
             <span className="inline-block w-4 text-[var(--inner-muted)] group-open:hidden" aria-hidden>
               +
             </span>
@@ -32,7 +32,7 @@ export function FaqAccordion({ items, assessmentId }: { items: FaqItem[]; assess
             </span>{" "}
             {item.question}
           </summary>
-          <p className="mt-2 pl-6 text-[14px] leading-relaxed text-[var(--inner-ink-soft)]">{item.answer}</p>
+          <p className="mt-2 pl-6 text-[16px] leading-relaxed text-[var(--inner-ink-soft)]">{item.answer}</p>
         </details>
       ))}
     </div>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { Screen } from "@inner/ui";
 import { PublicNav } from "@/components/PublicNav";
 import { listPublishedJournalPosts } from "@/lib/journal";
@@ -24,6 +25,7 @@ function formatDate(d: Date) {
 
 export default async function JournalIndexPage() {
   const posts = await listPublishedJournalPosts();
+  if (posts.length === 0) notFound(); // an empty journal looks abandoned
 
   return (
     <Screen align="top" eyebrow={<PublicNav />}>
@@ -44,9 +46,6 @@ export default async function JournalIndexPage() {
             <p className="mt-2 text-[14px] leading-relaxed text-[var(--inner-ink-soft)]">{post.excerpt}</p>
           </Link>
         ))}
-        {posts.length === 0 && (
-          <p className="text-[14px] text-[var(--inner-muted)]">Nothing published here yet — check back soon.</p>
-        )}
       </div>
     </Screen>
   );

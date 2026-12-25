@@ -20,16 +20,27 @@ function optionalMatchCount(rule: ProfileMatchingRule, scores: Record<DimensionK
   return Object.entries(rule.optionalConditions ?? {}).filter(([dimKey, range]) => !!range && inRange(scoreOf(scores, dimKey), range)).length;
 }
 
-/** Distance from a profile's required-range midpoints — used as a tiebreaker/fallback so every session lands on *some* primary profile even without an exact rule match. */
-function distanceToProfile(profile: ProfileDefinition, scores: Record<DimensionKey, DimensionState>): number {
-  const entries = Object.entries(profile.matchingRule.dimensionRanges);
+/** The worst miss against a profile's required ranges, in points. 0 when every one is met. One clear contradiction is enough to rule a profile out. */
+function gapToProfile(rule: ProfileMatchingRule, scores: Record<DimensionKey, DimensionState>): number {
+  const entries = Object.entries(rule.dimensionRanges).filter((e): e is [DimensionKey, [number, number]] => !!e[1]);
   if (entries.length === 0) return Infinity;
-  let total = 0;
-  for (const [dimKey, range] of entries) {
-    if (!range) continue;
-    const midpoint = (range[0] + range[1]) / 2;
-    total += Math.abs(scoreOf(scores, dimKey) - midpoint);
-  }
+  return Math.max(...entries.map(([dimKey, [min, max]]) => Math.max(0, min - scoreOf(scores, dimKey), scoreOf(scores, dimKey) - max)));
+}
+
+/**
+ * How clearly the scores express a profile, 0..1. "60 to 100" is met more
+ * strongly at 90 than at 61; a middle range is met best at its centre.
+ */
+function strengthOf(rule: ProfileMatchingRule, scores: Record<DimensionKey, DimensionState>): number {
+  const entries = Object.entries(rule.dimensionRanges).filter((e): e is [DimensionKey, [number, number]] => !!e[1]);
+  if (entries.length === 0) return 0;
+  const total = entries.reduce((sum, [dimKey, [min, max]]) => {
+    const score = scoreOf(scores, dimKey);
+    const span = Math.max(1, max - min);
+    if (max >= 100) return sum + (score - min) / span;
+    if (min <= 0) return sum + (max - score) / span;
+    return sum + (1 - Math.abs(score - (min + max) / 2) / (span / 2)) * 0.5;
+  }, 0);
   return total / entries.length;
 }
 
@@ -38,36 +49,43 @@ export interface RankedProfile {
   satisfiesRequired: boolean;
   excluded: boolean;
   optionalMatches: number;
-  distance: number;
+  /** Worst miss against the required ranges, in points (0 = all met). */
+  gap: number;
+  fit: number;
 }
 
+const OPTIONAL_WEIGHT = 0.12;
+const PRIORITY_WEIGHT = 0.01;
+
 /**
- * Ranks every profile — not just the ones that match — so a primary and
- * meaningfully-ordered secondary list both fall out of one pass. Order:
- * satisfies required (and not excluded) beats not; among those, more
- * satisfied optional conditions wins (distinguishes similar profiles);
- * then authored priority; then closeness to each profile's range
- * midpoints as a final, always-available tiebreak.
+ * Ranks every profile, so a primary and an ordered secondary list both fall
+ * out of one pass. Profiles whose required ranges are met come first,
+ * ordered by how clearly the scores express them; the rest follow by how
+ * close they come. Authored priority only settles near-ties: letting it
+ * decide outright gave most people the same profile, and let optional
+ * matches pick one that contradicted the person's own scores.
  */
 export function rankProfiles(config: AssessmentConfig, scores: Record<DimensionKey, DimensionState>): RankedProfile[] {
   return config.profiles
     .map((profile) => {
-      const excluded = violatesExclusion(profile.matchingRule, scores);
-      const satisfies = !excluded && satisfiesRequired(profile.matchingRule, scores);
+      const rule = profile.matchingRule;
+      const excluded = violatesExclusion(rule, scores);
+      const optionalMatches = optionalMatchCount(rule, scores);
+      const optionalTotal = Object.values(rule.optionalConditions ?? {}).filter(Boolean).length;
+      const optionalShare = optionalTotal > 0 ? optionalMatches / optionalTotal : 0;
       return {
         profile,
-        satisfiesRequired: satisfies,
+        satisfiesRequired: !excluded && satisfiesRequired(rule, scores),
         excluded,
-        optionalMatches: optionalMatchCount(profile.matchingRule, scores),
-        distance: distanceToProfile(profile, scores),
+        optionalMatches,
+        gap: gapToProfile(rule, scores) + (excluded ? 15 : 0),
+        fit: strengthOf(rule, scores) + optionalShare * OPTIONAL_WEIGHT + (profile.priority ?? 0) * PRIORITY_WEIGHT,
       };
     })
     .sort((a, b) => {
       if (a.satisfiesRequired !== b.satisfiesRequired) return a.satisfiesRequired ? -1 : 1;
-      if (a.optionalMatches !== b.optionalMatches) return b.optionalMatches - a.optionalMatches;
-      const priorityDiff = (b.profile.priority ?? 0) - (a.profile.priority ?? 0);
-      if (priorityDiff !== 0) return priorityDiff;
-      return a.distance - b.distance;
+      if (!a.satisfiesRequired && Math.abs(a.gap - b.gap) > 0.5) return a.gap - b.gap;
+      return b.fit - a.fit;
     });
 }
 

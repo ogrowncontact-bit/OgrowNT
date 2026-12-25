@@ -22,6 +22,32 @@ export async function getAssessmentConfig(slug: string, lang?: Lang): Promise<As
   return localizeConfig(raw, lang ?? (await getRequestLang()));
 }
 
+/**
+ * Profile rules corrected after simulating 4,000 people per quiz: with the
+ * stored version, more than half got "reassurance_seeker" on /relationship.
+ */
+const RULE_FIXES: Record<string, Record<string, Partial<AssessmentConfig["profiles"][number]["matchingRule"]>>> = {
+  relationship: { reassurance_seeker: { dimensionRanges: { connection: [68, 100], security: [0, 42] } } },
+};
+
+function applyRuleFixes(config: AssessmentConfig): AssessmentConfig {
+  const fixes = RULE_FIXES[config.slug];
+  if (!fixes) return config;
+  return { ...config, profiles: config.profiles.map((p) => (fixes[p.key] ? { ...p, matchingRule: { ...p.matchingRule, ...fixes[p.key] } } : p)) };
+}
+
+/** Typing on a phone is where people leave, so each quiz asks for it once, not twice. */
+function keepOneWrittenQuestion(config: AssessmentConfig): AssessmentConfig {
+  let kept = false;
+  const core = config.questionBank.core.filter((q) => {
+    if (q.type !== "open_text") return true;
+    if (kept) return false;
+    kept = true;
+    return true;
+  });
+  return { ...config, questionBank: { ...config.questionBank, core } };
+}
+
 async function getRawAssessmentConfig(slug: string): Promise<AssessmentConfig | null> {
   const assessment = await prisma.assessment.findUnique({ where: { slug } });
   if (!assessment || assessment.status !== "published") return null;
@@ -43,7 +69,7 @@ async function getRawAssessmentConfig(slug: string): Promise<AssessmentConfig | 
   // loader, so it stays visible (and re-enable-able) there.
   const activeVersion = { ...version, questions: version.questions.filter((q) => !q.disabledAt) };
 
-  return mapVersionToConfig(assessment, activeVersion, recommendations, prices);
+  return keepOneWrittenQuestion(applyRuleFixes(mapVersionToConfig(assessment, activeVersion, recommendations, prices)));
 }
 
 export async function listPublishedSlugs(): Promise<string[]> {

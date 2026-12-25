@@ -1,4 +1,5 @@
-import type { ReportDocument, ReportDocumentSection } from "@inner/ai";
+import type { PracticalGuideItem, ReportDocument, ReportDocumentSection } from "@inner/ai";
+import { ArtTile, profileArt } from "@/components/Art";
 
 const REPORT_UI: Record<string, { full: string; dims: string; dimsNote: string }> = {
   en: { full: "Full Report", dims: "Your Dimensions", dimsNote: "Relative pattern based on your responses — not a clinical measurement." },
@@ -9,7 +10,21 @@ const REPORT_UI: Record<string, { full: string; dims: string; dimsNote: string }
 /** Same rule as cleanModelText in @inner/ai, applied on display so reports already sold are fixed too. */
 const clean = (text: string) => text.replace(/\*\*/g, "").replace(/^[\s:>#*•–—-]+/, "");
 
+const GUIDE_UI = {
+  title: "Situaciones que probablemente vives",
+  intro: "Elegidas por lo más marcado en tus respuestas. En cada una: qué te pasa, qué probar y qué decir.",
+  inside: "Qué te pasa",
+  tryThis: "Qué probar",
+  phrase: "Qué puedes decir",
+  plan: "Tu plan para esta semana",
+  planIntro: "Pequeño a propósito. Con hacer uno ya has empezado.",
+};
+
 interface ReportViewProps {
+  profileKey?: string;
+  tagline?: string;
+  /** The person's own situations (Spanish only for now); empty hides the block. */
+  guide?: PracticalGuideItem[];
   assessmentLabel: string;
   document: ReportDocument;
   /**
@@ -24,7 +39,6 @@ interface ReportViewProps {
 }
 
 export const CARD = "rounded-[var(--inner-radius-lg)] border border-[var(--inner-line)] bg-[var(--inner-card)] p-6";
-export const EYEBROW = "mb-2 text-xs font-medium uppercase tracking-[0.2em] text-[var(--inner-muted)]";
 
 /**
  * The single renderer both the web report page and (via packages/pdf's
@@ -35,7 +49,7 @@ export const EYEBROW = "mb-2 text-xs font-medium uppercase tracking-[0.2em] text
  * on its `role` rather than the document repeating the same observation
  * once as a teaser and again as a dedicated section.
  */
-export function ReportView({ assessmentLabel, document, recommendationSlot }: ReportViewProps) {
+export function ReportView({ assessmentLabel, document, recommendationSlot, profileKey, tagline, guide = [] }: ReportViewProps) {
   const nonSignatureSections = document.sections.filter((s) => s.role !== "signature");
   const reflectionSection = nonSignatureSections.find((s) => s.role === "reflection");
   const otherSections = nonSignatureSections.filter((s) => s !== reflectionSection);
@@ -45,21 +59,23 @@ export function ReportView({ assessmentLabel, document, recommendationSlot }: Re
 
   return (
     <div>
-      <p className={EYEBROW}>{assessmentLabel} — {ui.full}</p>
-      <h1 className="font-display text-[30px] leading-tight text-[var(--inner-ink)]">{document.profile.name}</h1>
+      {profileKey && <ArtTile piece={profileArt(profileKey)} className="mb-5 h-[200px] rounded-[var(--inner-radius-lg)]" />}
+      <p className="text-[15px] text-[var(--inner-muted)]">{assessmentLabel} · {ui.full}</p>
+      <h1 className="mt-1 font-display text-[34px] leading-[1.12] text-[var(--inner-ink)]">{document.profile.name}</h1>
+      {tagline && <p className="mt-2 text-[19px] leading-snug text-[var(--inner-accent)]">{tagline}</p>}
 
-      <p className="mt-6 font-display text-[18px] leading-relaxed text-[var(--inner-ink-soft)]">{clean(document.summary)}</p>
+      <p className="mt-5 text-[18px] leading-relaxed text-[var(--inner-ink)]">{clean(document.summary)}</p>
 
       {document.dimensions.length > 0 && (
         <div className="mt-10">
-          <p className={EYEBROW}>{ui.dims}</p>
-          <p className="mb-5 text-[12px] text-[var(--inner-muted)]">{ui.dimsNote}</p>
+          <h2 className="mb-1 font-display text-[24px] text-[var(--inner-ink)]">{ui.dims}</h2>
+          <p className="mb-5 text-[14px] text-[var(--inner-muted)]">{ui.dimsNote}</p>
           <div className="space-y-3">
             {[...document.dimensions]
               .sort((a, b) => b.normalized - a.normalized)
               .map((d) => (
                 <div key={d.key} className="flex items-center gap-3">
-                  <span className="w-32 shrink-0 text-[13px] font-medium text-[var(--inner-ink)]">{d.label}</span>
+                  <span className="w-32 shrink-0 text-[15px] leading-tight text-[var(--inner-ink)]">{d.label}</span>
                   <span className="h-2 flex-1 overflow-hidden rounded-full bg-[var(--inner-line)]">
                     <span className="block h-full rounded-full bg-[var(--inner-accent)]" style={{ width: `${Math.max(0, Math.min(100, Math.round(d.normalized)))}%` }} />
                   </span>
@@ -70,20 +86,55 @@ export function ReportView({ assessmentLabel, document, recommendationSlot }: Re
         </div>
       )}
 
-      <div className="mt-10 space-y-6">
+      <div className="mt-12 space-y-9">
         {bodySections.map((section) => (
           <ReportSectionBlock key={section.key} section={section} />
         ))}
       </div>
 
+      {guide.length > 0 && (
+        <>
+          <section className="mt-12">
+            <h2 className="font-display text-[24px] leading-tight text-[var(--inner-ink)]">{GUIDE_UI.title}</h2>
+            <p className="mt-2 text-[16px] leading-relaxed text-[var(--inner-ink-soft)]">{GUIDE_UI.intro}</p>
+            <div className="mt-5 space-y-4">
+              {guide.map((g) => (
+                <article key={g.dimensionKey} className={`${CARD} break-inside-avoid !p-5`}>
+                  <h3 className="font-display text-[20px] leading-snug text-[var(--inner-ink)]">{g.title}</h3>
+                  <p className="mt-2 text-[17px] leading-relaxed text-[var(--inner-ink)]">{g.scene}</p>
+                  <h4 className="mt-4 text-[15px] font-semibold text-[var(--inner-ink)]">{GUIDE_UI.inside}</h4>
+                  <p className="mt-1 text-[16px] leading-relaxed text-[var(--inner-ink-soft)]">{g.inside}</p>
+                  <h4 className="mt-4 text-[15px] font-semibold text-[var(--inner-ink)]">{GUIDE_UI.tryThis}</h4>
+                  <p className="mt-1 text-[16px] leading-relaxed text-[var(--inner-ink-soft)]">{g.tryThis}</p>
+                  <h4 className="mt-4 text-[15px] font-semibold text-[var(--inner-ink)]">{GUIDE_UI.phrase}</h4>
+                  <p className="mt-2 rounded-[var(--inner-radius-md)] bg-[var(--inner-paper-dim)] px-4 py-3 text-[17px] leading-relaxed text-[var(--inner-ink)]">«{g.phrase}»</p>
+                </article>
+              ))}
+            </div>
+          </section>
+          <section className="mt-12 break-inside-avoid">
+            <h2 className="font-display text-[24px] leading-tight text-[var(--inner-ink)]">{GUIDE_UI.plan}</h2>
+            <p className="mt-2 text-[16px] leading-relaxed text-[var(--inner-ink-soft)]">{GUIDE_UI.planIntro}</p>
+            <ol className="mt-4 space-y-3">
+              {guide.slice(0, 3).map((g, i) => (
+                <li key={g.dimensionKey} className="flex gap-3">
+                  <span aria-hidden className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--inner-accent)] text-[15px] font-semibold text-[var(--inner-accent-contrast)]">{i + 1}</span>
+                  <span className="pt-0.5 text-[17px] leading-relaxed text-[var(--inner-ink)]">{g.action}</span>
+                </li>
+              ))}
+            </ol>
+          </section>
+        </>
+      )}
+
       {reflectionSection && (
         <div className="mt-10">
-          <h2 className="font-display text-[19px] text-[var(--inner-accent)]">{reflectionSection.title}</h2>
-          {reflectionSection.body && <p className="mt-2 text-[15px] leading-relaxed text-[var(--inner-ink-soft)]">{clean(reflectionSection.body)}</p>}
+          <h2 className="font-display text-[24px] text-[var(--inner-ink)]">{reflectionSection.title}</h2>
+          {reflectionSection.body && document.reflectionQuestions.length === 0 && <p className="mt-2 text-[17px] leading-relaxed text-[var(--inner-ink-soft)]">{clean(reflectionSection.body)}</p>}
           {document.reflectionQuestions.length > 0 && (
             <ol className="mt-4 space-y-3">
               {document.reflectionQuestions.map((q, i) => (
-                <li key={i} className="flex gap-3 text-[15px] leading-relaxed text-[var(--inner-ink)]">
+                <li key={i} className="flex gap-3 text-[17px] leading-relaxed text-[var(--inner-ink)]">
                   <span className="text-[var(--inner-accent)]">{i + 1}.</span>
                   <span>{clean(q)}</span>
                 </li>
@@ -97,56 +148,19 @@ export function ReportView({ assessmentLabel, document, recommendationSlot }: Re
 
       {closingSection && (
         <div className={`${CARD} mt-10 bg-[var(--inner-paper)]`}>
-          <p className="text-[15px] italic leading-relaxed text-[var(--inner-ink-soft)]">{clean(closingSection.body)}</p>
+          <p className="text-[17px] leading-relaxed text-[var(--inner-ink-soft)]">{clean(closingSection.body)}</p>
         </div>
       )}
     </div>
   );
 }
 
-/** Exported for app/[slug]/session/[id]/report-preview/page.tsx — the same real per-section visual treatment, reused rather than reinvented for a smaller, pre-purchase set of sections. */
-export function ReportSectionBlock({ section }: { section: ReportDocumentSection }) {
-  if (section.role === "core_pattern") {
-    return (
-      <div className="border-l-2 border-[var(--inner-accent)] pl-4">
-        <h2 className="font-display text-[19px] text-[var(--inner-accent)]">{section.title}</h2>
-        <p className="mt-2 text-[16px] leading-relaxed text-[var(--inner-ink)]">{clean(section.body)}</p>
-      </div>
-    );
-  }
-
-  if (section.role === "tension") {
-    return (
-      <div className={CARD}>
-        <p className={EYEBROW}>{section.title}</p>
-        <p className="text-[15px] leading-relaxed text-[var(--inner-ink)]">{clean(section.body)}</p>
-      </div>
-    );
-  }
-
-  if (section.role === "strengths" || section.role === "friction") {
-    const accent = section.role === "strengths" ? "border-[var(--inner-accent)]" : "border-[var(--inner-line)]";
-    return (
-      <div className={`rounded-[var(--inner-radius-lg)] border-l-4 ${accent} border-y border-r border-[var(--inner-line)] bg-[var(--inner-card)] p-5`}>
-        <p className="mb-1.5 text-[13px] font-medium text-[var(--inner-ink)]">{section.title}</p>
-        <p className="text-[14px] leading-relaxed text-[var(--inner-ink-soft)]">{clean(section.body)}</p>
-      </div>
-    );
-  }
-
-  if (section.role === "how_you_come_across" || section.role === "under_pressure") {
-    return (
-      <div>
-        <p className={EYEBROW}>{section.title}</p>
-        <p className="text-[15px] leading-relaxed text-[var(--inner-ink-soft)]">{clean(section.body)}</p>
-      </div>
-    );
-  }
-
+function ReportSectionBlock({ section }: { section: ReportDocumentSection }) {
+  const boxed = section.role === "core_pattern" || section.role === "tension";
   return (
-    <div>
-      <h2 className="font-display text-[19px] text-[var(--inner-accent)]">{section.title}</h2>
-      <p className="mt-2 text-[15px] leading-relaxed text-[var(--inner-ink-soft)]">{clean(section.body)}</p>
-    </div>
+    <section className={boxed ? "rounded-[var(--inner-radius-lg)] bg-[var(--inner-paper-dim)] p-5" : ""}>
+      <h2 className="font-display text-[22px] leading-snug text-[var(--inner-ink)]">{section.title}</h2>
+      <p className="mt-2 text-[17px] leading-relaxed text-[var(--inner-ink-soft)]">{clean(section.body)}</p>
+    </section>
   );
 }

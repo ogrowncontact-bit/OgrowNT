@@ -39,7 +39,7 @@ export function ShareResultButton({ shareTitle, shareText, shareUrl, label = "Sh
   }
 
   return (
-    <Button variant="ghost" onClick={handleShare} className="!w-auto px-0">
+    <Button variant="ghost" onClick={handleShare} className="!w-auto !px-0">
       {copied ? copiedLabel : label}
     </Button>
   );

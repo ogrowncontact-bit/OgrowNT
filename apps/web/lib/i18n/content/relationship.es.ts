@@ -244,18 +244,18 @@ export const relationshipEs: ContentOverlay = {
     lockedInsightsLabel: "Tus respuestas también revelaron 3 patrones más en cómo vives las relaciones.",
   },
   shareTemplate: {
-    shareTitleTemplate: "Descubrí mi Patrón en las Relaciones INNER:",
-    shareTextTemplate: "Descubrí mi Patrón en las Relaciones INNER: {{profileName}}. Descubre el tuyo.",
+    shareTitleTemplate: "He descubierto mi patrón en las relaciones:",
+    shareTextTemplate: "He descubierto mi patrón en las relaciones: {{profileName}}. Descubre el tuyo.",
   },
   tensions: {
     connection_independence: "querer cercanía de verdad mientras mantienes una independencia real",
     expectations_low_security: "pedir a la relación un estándar claro mientras te sientes inseguro/a de en qué punto estás",
   },
   sections: {
-    signature: "Tu Firma INNER",
+    signature: "Tu Firma",
     dominant_pattern: "Tu Patrón Dominante",
     how_you_connect: "Cómo Conectas",
-    security_and_expectations: "Qué Significa la Seguridad Para Ti",
+    security_and_expectations: "Lo Que Esperas de una Relación",
     your_independence: "Tu Independencia",
     trust_in_relationships: "Cómo Confías",
     communication_and_conflict: "Comunicación y Conflicto",
@@ -263,7 +263,7 @@ export const relationshipEs: ContentOverlay = {
     friction_points: "Tus Posibles Puntos de Fricción",
     inner_tension: "La Tensión Dentro de Tu Patrón",
     reflection: "Tu Reflexión Personal",
-    final_note: "Nota Final INNER",
+    final_note: "Nota Final",
   },
   recommendations: {
     communication: "Tus respuestas tocaron lo directamente que te comunicas en una relación: ¿quieres ver el patrón completo detrás de eso?",

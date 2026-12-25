@@ -6,7 +6,7 @@ import type { Lang } from "./lang";
  * components can import it too. Functions take the dynamic parts.
  */
 const en = {
-  nav: { explore: "Explore", howItWorks: "How it works", myDiscoveries: "My results", about: "About", privacy: "Privacy" },
+  nav: { explore: "Quizzes", howItWorks: "How it works", myDiscoveries: "My results", about: "About us", support: "Help", terms: "Terms", privacy: "Privacy", cookies: "Cookies", refunds: "Refunds" },
   landing: {
     meta: (n: number) => `Free · about ${n} short questions · 4–7 minutes · private, no account needed`,
     discover: "What you'll discover",
@@ -22,14 +22,14 @@ const en = {
     finalTitle: "Ready to see your pattern?",
     finalBody: "A few minutes, no account needed — your free result is waiting on the other side.",
     insideReport: "Inside the complete report",
-    reportFormats: "Available as a private web page and a downloadable PDF, both yours to keep.",
+    reportFormats: "A private page you can save to your WhatsApp or as a PDF.",
   },
   cta: { start: "Start the Free Quiz", continue: "Continue Where I Left Off", view_result: "View My Result", open_report: "Open My Report", loading: "One moment...", startError: "Could not start the quiz. Please try again." },
   trust: [
     "No account required to start",
-    "Your email is only used to deliver your report and, only with your consent, occasional relevant updates",
+    "We only use your email for your purchase and, if you say yes, occasional news",
     "Your responses are private — never sold or publicly exposed",
-    "Access your reports anytime through a secure link sent to your email",
+    "Open your report on any device with your private link",
   ],
   faq: {
     whatIs: (name: string) => (/[?!.]$/.test(name) ? `What is "${name}"` : `What is "${name}"?`),
@@ -42,9 +42,9 @@ const en = {
     afterQ: "What happens after I finish?",
     afterA: "You'll see a free result immediately, with the option to unlock a deeper, personalized report if you'd like to go further.",
     receiveQ: "How do I receive my report?",
-    receiveA: "It's available right away on the page, and we also email you a PDF copy along with a link back to it.",
+    receiveA: "It opens on the same screen about a minute after you pay. From there you can save it to your WhatsApp or as a PDF.",
     laterQ: "Can I access my report later?",
-    laterA: "Yes. Use the same email you purchased with to request a secure access link anytime from the site's access page.",
+    laterA: "Yes. Save your private link: it opens the report on any device for 90 days. If you also save the PDF, you keep it for good.",
     therapyQ: "Is this therapy?",
     therapyA: "No. It doesn't replace therapy or professional support. It's a self-reflection tool — if you're working through something serious, a licensed professional is the right place for that.",
   },
@@ -62,6 +62,9 @@ const en = {
     next: "Your next discovery",
   },
   flow: {
+    analyzing: ["Reading your answers", "Finding your patterns", "Preparing your result"],
+    back: "Back",
+    last: "Almost done",
     progress: (n: number, total: number) => `Question ${n} of about ${total}`,
     continue: "Continue",
     skip: "Prefer not to answer",
@@ -73,6 +76,13 @@ const en = {
   },
   result: {
     unlock: "Unlock My Full Profile",
+    rings: "Does this sound familiar?",
+    surprise: "What you may not expect",
+    contrast: (high: string, low: string) => `${high} is your strongest signal. ${low} comes out much lower. Both are part of how you love.`,
+    inside: "In your full report",
+    sayIt: "What to say when it happens",
+    plan: "Your plan for this week",
+    more: "And also",
     noticed: "What we noticed",
     tension: "A tension worth noticing",
     tensionBody: (label: string) => `Your answers show a pull between ${label}.`,
@@ -83,8 +93,10 @@ const en = {
     shareFallbackTitle: "I discovered my profile:",
     shareFallbackText: "I discovered my profile: {{profileName}}. Discover yours.",
     share: "Share my result",
+    storyCard: "Save my card for Stories",
     copied: "Copied to clipboard",
   },
+  paywallUnlock: "Unlock",
   paywall: {
     tryAgain: "Try Again",
     preview: "See a Free Preview of Your Report",
@@ -154,7 +166,7 @@ const en = {
 export type Messages = typeof en;
 
 const pt: Messages = {
-  nav: { explore: "Explorar", howItWorks: "Como funciona", myDiscoveries: "Meus resultados", about: "Sobre", privacy: "Privacidade" },
+  nav: { explore: "Quizzes", howItWorks: "Como funciona", myDiscoveries: "Meus resultados", about: "Sobre nós", support: "Ajuda", terms: "Termos", privacy: "Privacidade", cookies: "Cookies", refunds: "Reembolsos" },
   landing: {
     meta: (n: number) => `Grátis · cerca de ${n} perguntas rápidas · 4–7 minutos · privado, sem cadastro`,
     discover: "O que você vai descobrir",
@@ -170,14 +182,14 @@ const pt: Messages = {
     finalTitle: "Pronto(a) pra ver o seu padrão?",
     finalBody: "Poucos minutos, sem cadastro — seu resultado grátis está te esperando do outro lado.",
     insideReport: "Dentro do relatório completo",
-    reportFormats: "Disponível numa página privada e em PDF pra baixar, os dois são seus pra sempre.",
+    reportFormats: "Uma página privada que você pode guardar no seu WhatsApp ou em PDF.",
   },
   cta: { start: "Fazer o Quiz Grátis", continue: "Continuar de Onde Parei", view_result: "Ver Meu Resultado", open_report: "Abrir Meu Relatório", loading: "Só um momento...", startError: "Não foi possível começar o quiz. Tente de novo." },
   trust: [
     "Não precisa de cadastro pra começar",
-    "Seu e-mail só é usado pra enviar seu relatório e, apenas com sua permissão, novidades ocasionais",
+    "Só usamos seu e-mail para a sua compra e, se você quiser, novidades de vez em quando",
     "Suas respostas são privadas — nunca vendidas nem expostas",
-    "Acesse seus relatórios quando quiser por um link seguro enviado ao seu e-mail",
+    "Abra seu relatório em qualquer aparelho com seu link privado",
   ],
   faq: {
     whatIs: (name: string) => (/[?!.]$/.test(name) ? `O que é "${name}"` : `O que é "${name}"?`),
@@ -190,9 +202,9 @@ const pt: Messages = {
     afterQ: "O que acontece quando eu terminar?",
     afterA: "Você vê um resultado grátis na hora, com a opção de desbloquear um relatório mais profundo e personalizado se quiser ir além.",
     receiveQ: "Como eu recebo o relatório?",
-    receiveA: "Ele aparece na hora na página, e também enviamos uma cópia em PDF pro seu e-mail, com um link pra voltar a ele.",
+    receiveA: "Ele abre na mesma tela cerca de um minuto depois do pagamento. Dali você pode guardar no seu WhatsApp ou em PDF.",
     laterQ: "Posso acessar o relatório depois?",
-    laterA: "Sim. Use o mesmo e-mail da compra pra pedir um link de acesso seguro quando quiser, na página de acesso do site.",
+    laterA: "Sim. Guarde seu link privado: ele abre o relatório em qualquer aparelho por 90 dias. Se guardar também o PDF, fica com ele para sempre.",
     therapyQ: "Isso é terapia?",
     therapyA: "Não. Não substitui terapia nem acompanhamento profissional. É uma ferramenta de autoconhecimento — se você está passando por algo sério, o lugar certo é um profissional habilitado.",
   },
@@ -210,6 +222,9 @@ const pt: Messages = {
     next: "Sua próxima descoberta",
   },
   flow: {
+    analyzing: ["Lendo suas respostas", "Procurando seus padrões", "Preparando seu resultado"],
+    back: "Voltar",
+    last: "Quase lá",
     progress: (n: number, total: number) => `Pergunta ${n} de cerca de ${total}`,
     continue: "Continuar",
     skip: "Prefiro não responder",
@@ -221,6 +236,13 @@ const pt: Messages = {
   },
   result: {
     unlock: "Desbloquear Meu Perfil Completo",
+    rings: "Isso soa familiar?",
+    surprise: "O que talvez você não espere",
+    contrast: (high: string, low: string) => `${high} é o seu sinal mais forte. ${low} aparece bem mais baixo. Os dois fazem parte do seu jeito de se relacionar.`,
+    inside: "No seu relatório completo",
+    sayIt: "O que dizer quando acontece",
+    plan: "Seu plano para esta semana",
+    more: "E também",
     noticed: "O que percebemos",
     tension: "Uma tensão que vale notar",
     tensionBody: (label: string) => `Suas respostas mostram um conflito entre ${label}.`,
@@ -231,8 +253,10 @@ const pt: Messages = {
     shareFallbackTitle: "Descobri meu perfil:",
     shareFallbackText: "Descobri meu perfil: {{profileName}}. Descubra o seu.",
     share: "Compartilhar meu resultado",
+    storyCard: "Baixar meu cartão para os Stories",
     copied: "Copiado!",
   },
+  paywallUnlock: "Desbloquear",
   paywall: {
     tryAgain: "Tentar de Novo",
     preview: "Ver uma Prévia Grátis do Seu Relatório",
@@ -300,7 +324,7 @@ const pt: Messages = {
 };
 
 const es: Messages = {
-  nav: { explore: "Explorar", howItWorks: "Cómo funciona", myDiscoveries: "Mis resultados", about: "Sobre nosotros", privacy: "Privacidad" },
+  nav: { explore: "Tests", howItWorks: "Cómo funciona", myDiscoveries: "Mis resultados", about: "Sobre nosotros", support: "Ayuda", terms: "Términos", privacy: "Privacidad", cookies: "Cookies", refunds: "Reembolsos" },
   landing: {
     meta: (n: number) => `Gratis · unas ${n} preguntas breves · 4–7 minutos · privado, sin registro`,
     discover: "Lo que vas a descubrir",
@@ -316,14 +340,14 @@ const es: Messages = {
     finalTitle: "¿Listo/a para ver tu patrón?",
     finalBody: "Unos minutos, sin registro — tu resultado gratis te espera al otro lado.",
     insideReport: "Dentro del informe completo",
-    reportFormats: "Disponible en una página privada y en PDF descargable, ambos son tuyos para siempre.",
+    reportFormats: "Una página privada que puedes guardar en tu WhatsApp o en PDF.",
   },
   cta: { start: "Hacer el Test Gratis", continue: "Seguir Donde Lo Dejé", view_result: "Ver Mi Resultado", open_report: "Abrir Mi Informe", loading: "Un momento...", startError: "No se pudo empezar el test. Inténtalo de nuevo." },
   trust: [
     "No necesitas registrarte para empezar",
-    "Tu email solo se usa para enviarte el informe y, solo con tu permiso, novedades ocasionales",
+    "Solo usamos tu email para tu compra y, si tú quieres, novedades de vez en cuando",
     "Tus respuestas son privadas — nunca se venden ni se publican",
-    "Accede a tus informes cuando quieras con un enlace seguro enviado a tu email",
+    "Abre tu informe en cualquier dispositivo con tu enlace privado",
   ],
   faq: {
     whatIs: (name: string) => (/[?!.]$/.test(name) ? `¿Qué es "${name}"` : `¿Qué es "${name}"?`),
@@ -336,9 +360,9 @@ const es: Messages = {
     afterQ: "¿Qué pasa cuando termino?",
     afterA: "Verás un resultado gratis al instante, con la opción de desbloquear un informe más profundo y personalizado si quieres ir más allá.",
     receiveQ: "¿Cómo recibo el informe?",
-    receiveA: "Está disponible al momento en la página, y además te enviamos una copia en PDF por email con un enlace para volver a él.",
+    receiveA: "Se abre en la misma pantalla alrededor de un minuto después de pagar. Desde ahí puedes guardarlo en tu WhatsApp o en PDF.",
     laterQ: "¿Puedo ver el informe más tarde?",
-    laterA: "Sí. Con el mismo email de la compra puedes pedir un enlace de acceso seguro cuando quieras, desde la página de acceso.",
+    laterA: "Sí. Guarda tu enlace privado: abre el informe en cualquier dispositivo durante 90 días. Si además guardas el PDF, lo tienes para siempre.",
     therapyQ: "¿Esto es terapia?",
     therapyA: "No. No sustituye a la terapia ni al apoyo profesional. Es una herramienta de autoconocimiento — si estás pasando por algo serio, lo adecuado es acudir a un profesional.",
   },
@@ -356,6 +380,9 @@ const es: Messages = {
     next: "Tu próximo descubrimiento",
   },
   flow: {
+    analyzing: ["Leyendo tus respuestas", "Buscando tus patrones", "Preparando tu resultado"],
+    back: "Atrás",
+    last: "Ya casi está",
     progress: (n: number, total: number) => `Pregunta ${n} de unas ${total}`,
     continue: "Continuar",
     skip: "Prefiero no responder",
@@ -367,6 +394,13 @@ const es: Messages = {
   },
   result: {
     unlock: "Desbloquear Mi Perfil Completo",
+    rings: "Seguro que esto te suena",
+    surprise: "Lo que quizá no esperabas",
+    contrast: (high: string, low: string) => `«${high}» es lo más marcado en tus respuestas. «${low}» sale mucho más bajo. Las dos cosas hablan de ti a la vez.`,
+    inside: "En tu informe completo",
+    sayIt: "Qué decir cuando te pasa",
+    plan: "Tu plan para esta semana",
+    more: "Y también",
     noticed: "Lo que hemos notado",
     tension: "Una tensión que merece atención",
     tensionBody: (label: string) => `Tus respuestas muestran un conflicto entre ${label}.`,
@@ -377,8 +411,10 @@ const es: Messages = {
     shareFallbackTitle: "He descubierto mi perfil:",
     shareFallbackText: "He descubierto mi perfil: {{profileName}}. Descubre el tuyo.",
     share: "Compartir mi resultado",
+    storyCard: "Descargar mi tarjeta para Stories",
     copied: "¡Copiado!",
   },
+  paywallUnlock: "Desbloquear",
   paywall: {
     tryAgain: "Intentar de Nuevo",
     preview: "Ver una Vista Previa Gratis de Tu Informe",

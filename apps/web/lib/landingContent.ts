@@ -65,8 +65,6 @@ export function getFaqItems(config: AssessmentConfig, extraFaqItems: FaqItem[] =
 }
 
 /** Shared trust copy — identical on every /[slug] landing page and the homepage. */
-export const TRUST_POINTS = getMessages("en").trust;
-
 export function getTrustPoints(lang: Lang = "en"): string[] {
   return getMessages(lang).trust;
 }

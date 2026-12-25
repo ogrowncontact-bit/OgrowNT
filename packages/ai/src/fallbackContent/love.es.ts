@@ -83,7 +83,7 @@ export const loveEs: FallbackPack = {
     },
   },
   t: {
-    signature: (name, description) => `${name}. ${description}`,
+    signature: (_name, description) => description,
     dominant: (name, label, score) =>
       `La señal más fuerte en tus respuestas es ${label.toLowerCase()} (${score}/100). Marca buena parte de cómo aparece el patrón "${name}" en tu día a día — en quién te atrae, en lo rápido que dejas entrar a alguien y en lo que necesitas para sentirte bien.`,
     tension: (label) =>

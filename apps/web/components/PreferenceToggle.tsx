@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Checkbox } from "@inner/ui";
 
-export function PreferenceToggle({ initialSubscribed }: { initialSubscribed: boolean }) {
+export function PreferenceToggle({ initialSubscribed, label, errText }: { initialSubscribed: boolean; label: string; errText: string }) {
   const router = useRouter();
   const [subscribed, setSubscribed] = useState(initialSubscribed);
   const [submitting, setSubmitting] = useState(false);
@@ -20,11 +20,11 @@ export function PreferenceToggle({ initialSubscribed }: { initialSubscribed: boo
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ subscribed: next }),
       });
-      if (!res.ok) throw new Error("Couldn't save that — please try again.");
+      if (!res.ok) throw new Error();
       router.refresh();
-    } catch (e) {
+    } catch {
       setSubscribed(!next); // revert on failure
-      setError(e instanceof Error ? e.message : "Something went wrong.");
+      setError(errText);
     } finally {
       setSubmitting(false);
     }
@@ -33,7 +33,7 @@ export function PreferenceToggle({ initialSubscribed }: { initialSubscribed: boo
   return (
     <div>
       <Checkbox checked={subscribed} onChange={(checked) => !submitting && handleChange(checked)}>
-        I&apos;d like to receive new INNER experiences, recommendations and updates by email.
+        {label}
       </Checkbox>
       {error && (
         <p role="alert" className="mt-2 text-sm text-[var(--inner-accent)]">

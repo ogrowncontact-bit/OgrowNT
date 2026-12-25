@@ -82,7 +82,7 @@ export async function completeOrder(orderId: string): Promise<void> {
       subject: purchaseConfirmationSubject(config.name, orderLang),
       html: renderPurchaseConfirmationEmail({
         assessmentName: config.name,
-        priceLabel: formatPrice(order.amountCents, order.currency),
+        priceLabel: formatPrice(order.amountCents, order.currency, orderLang),
         purchaseDateLabel: new Date().toLocaleDateString({ en: "en-IE", es: "es-ES", pt: "pt-BR" }[orderLang], { year: "numeric", month: "long", day: "numeric" }),
         statusUrl,
         lang: orderLang,

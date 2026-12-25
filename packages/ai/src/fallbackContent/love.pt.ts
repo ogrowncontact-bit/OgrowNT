@@ -83,7 +83,7 @@ export const lovePt: FallbackPack = {
     },
   },
   t: {
-    signature: (name, description) => `${name}. ${description}`,
+    signature: (_name, description) => description,
     dominant: (name, label, score) =>
       `O sinal mais forte nas suas respostas é ${label.toLowerCase()} (${score}/100). Ele molda boa parte de como o padrão "${name}" aparece no seu dia a dia — em quem te atrai, em quão rápido você deixa alguém entrar e no que você precisa pra se sentir bem.`,
     tension: (label) =>

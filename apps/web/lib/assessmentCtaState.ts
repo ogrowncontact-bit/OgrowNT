@@ -42,10 +42,3 @@ export async function getAssessmentCtaState(params: { anonymousSessionId: string
   // abandoned — treat like a fresh start rather than resuming a dead session.
   return { kind: "start", href: `/${params.slug}` };
 }
-
-export const CTA_LABELS: Record<AssessmentCtaKind, string> = {
-  start: "Start Discovery",
-  continue: "Continue Discovery",
-  view_result: "View Result",
-  open_report: "Open Report",
-};

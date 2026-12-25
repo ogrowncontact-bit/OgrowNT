@@ -436,7 +436,7 @@ export const relationshipAssessment: AssessmentConfig = {
       descriptionTemplate:
         "Your responses suggest you invest fully in connection, but your sense of security appears to lean on how sure you feel about where things stand — more than on your own steadiness. Uncertainty about the relationship's status seems to cost you more than it might for others.",
       matchingRule: {
-        dimensionRanges: { connection: [55, 100], security: [0, 50] },
+        dimensionRanges: { connection: [68, 100], security: [0, 42] },
         optionalConditions: { expectations: [55, 100] },
       },
       priority: 5,

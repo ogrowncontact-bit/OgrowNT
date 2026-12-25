@@ -7,6 +7,7 @@ import { Screen, ProgressBar, OptionCard, Button, ScaleInput, OpenTextArea } fro
 import type { ClientQuestion } from "@/lib/clientQuestion";
 import type { Lang } from "@/lib/i18n/lang";
 import { getMessages } from "@/lib/i18n/messages";
+import { AnalyzingScreen } from "@/components/AnalyzingScreen";
 
 interface Progress {
   asked: number;
@@ -35,6 +36,16 @@ export function AssessmentFlow({ slug, assessmentSessionId, initialQuestion, ini
   const [error, setError] = useState<string | null>(null);
   const [supportMessage, setSupportMessage] = useState<string | null>(null);
   const inFlight = useRef(false);
+  const [finishing, setFinishing] = useState(false);
+  const [slow, setSlow] = useState(false);
+
+  // Past the usual length, a save that takes over a second is the result being prepared: say so instead of "...".
+  const nearEnd = progress.asked + 1 >= progress.recommended - 1;
+  useEffect(() => {
+    if (!submitting || !nearEnd || question.type === "open_text") return setSlow(false);
+    const timer = setTimeout(() => setSlow(true), 1500);
+    return () => clearTimeout(timer);
+  }, [submitting, nearEnd, question.type]);
 
   function toggleOption(key: string) {
     if (question.type === "multi_select") {
@@ -59,6 +70,37 @@ export function AssessmentFlow({ slug, assessmentSessionId, initialQuestion, ini
     // Only re-fire when the question actually changes, not on every render.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [question.key]);
+
+  function chooseScale(value: number) {
+    setScaleValue(value);
+    if (!inFlight.current) {
+      const questionKey = question.key;
+      setTimeout(() => submitAnswer({ questionKey, scaleValue: value }), 220);
+    }
+  }
+
+  async function handleBack() {
+    if (submitting || inFlight.current) return;
+    inFlight.current = true;
+    setSubmitting(true);
+    setError(null);
+    try {
+      const res = await fetch(`/api/sessions/${assessmentSessionId}/back`, { method: "POST" });
+      if (!res.ok) throw new Error();
+      const data = await res.json();
+      setSupportMessage(null);
+      setQuestion(data.question);
+      setProgress(data.progress);
+      setSelected(data.previous?.selectedOptionKeys ?? []);
+      setScaleValue(data.previous?.scaleValue);
+      setOpenText("");
+    } catch {
+      setError(m.genericError);
+    } finally {
+      inFlight.current = false;
+      setSubmitting(false);
+    }
+  }
 
   const canContinue =
     question.type === "open_text"
@@ -85,6 +127,7 @@ export function AssessmentFlow({ slug, assessmentSessionId, initialQuestion, ini
       setSupportMessage(data.supportResources ?? null);
 
       if (data.isComplete) {
+        setFinishing(true);
         router.push(`/${slug}/session/${assessmentSessionId}/result`);
         return;
       }
@@ -115,27 +158,46 @@ export function AssessmentFlow({ slug, assessmentSessionId, initialQuestion, ini
     submitAnswer({ questionKey: question.key, skipped: true });
   }
 
+  if (finishing || slow) return <AnalyzingScreen steps={m.analyzing} />;
+
+  // Choice and scale answers move on with the tap; Continue is only needed to confirm typing, several choices, or an answer already marked after going back.
+  const needsContinue = question.type === "open_text" || question.type === "multi_select" || canContinue;
+
   return (
     <Screen
       align="top"
       eyebrow={
-        <ProgressBar
-          current={progress.asked + 1}
-          approxTotal={progress.recommended}
-          label={m.progress(progress.asked + 1, progress.recommended)}
-        />
+        <div>
+          <ProgressBar
+            current={progress.asked + 1}
+            approxTotal={progress.recommended + 1}
+            label={progress.asked + 1 >= progress.recommended ? m.last : m.progress(progress.asked + 1, progress.recommended)}
+          />
+          {progress.asked > 0 && (
+            <button
+              type="button"
+              onClick={handleBack}
+              disabled={submitting}
+              className="-mb-4 mt-1 flex min-h-[44px] items-center gap-1 text-[15px] text-[var(--inner-muted)] disabled:opacity-40"
+            >
+              <span aria-hidden>←</span> {m.back}
+            </button>
+          )}
+        </div>
       }
       footer={
-        <>
-          <Button onClick={handleContinue} disabled={!canContinue || submitting}>
-            {submitting ? "..." : m.continue}
-          </Button>
+        !needsContinue && !error && !question.sensitive ? undefined : <>
+          {needsContinue && (
+            <Button onClick={handleContinue} disabled={!canContinue || submitting}>
+              {m.continue}
+            </Button>
+          )}
           {(question.sensitive || question.type === "open_text") && (
             <button
               type="button"
               onClick={handleSkip}
               disabled={submitting}
-              className="mt-3 w-full text-center text-[13px] text-[var(--inner-muted)] underline underline-offset-2 disabled:opacity-40"
+              className="mt-1 min-h-[44px] w-full text-center text-[15px] text-[var(--inner-ink-soft)] underline underline-offset-4 disabled:opacity-40"
             >
               {m.skip}
             </button>
@@ -187,7 +249,7 @@ export function AssessmentFlow({ slug, assessmentSessionId, initialQuestion, ini
                 <ScaleInput
                   max={question.scaleMax}
                   value={scaleValue}
-                  onChange={setScaleValue}
+                  onChange={chooseScale}
                   lowLabel={m.scaleLow}
                   highLabel={m.scaleHigh}
                 />

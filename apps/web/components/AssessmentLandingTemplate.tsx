@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { HeartCircles } from "@/components/HeartCircles";
+import { ArtTile, quizArt } from "@/components/Art";
 import type { AssessmentConfig } from "@inner/assessment-engine";
 import { Screen } from "@inner/ui";
 import { LandingViewTracker } from "@/components/LandingViewTracker";
@@ -8,7 +8,7 @@ import type { Lang } from "@/lib/i18n/lang";
 import { getMessages } from "@/lib/i18n/messages";
 import { getContentOverlay } from "@/lib/i18n/content";
 import type { AssessmentCtaState } from "@/lib/assessmentCtaState";
-import { PublicNav } from "@/components/PublicNav";
+import { PublicFooter, PublicNav } from "@/components/PublicNav";
 import { ExampleInsight } from "@/components/landing/ExampleInsight";
 import { FaqAccordion } from "@/components/landing/FaqAccordion";
 import { PremiumReportPreview } from "@/components/landing/PremiumReportPreview";
@@ -62,10 +62,10 @@ export function AssessmentLandingTemplate({ slug, assessmentId, config, landingC
       <ScrollDepthTracker slug={slug} />
 
       {/* SECTION 1 — Hero */}
-      <HeartCircles className="mb-4" />
+      <ArtTile piece={quizArt(slug)} className="-mt-2 mb-5 h-[132px] rounded-[var(--inner-radius-lg)]" />
       <h1 className="font-display text-[34px] leading-[1.15] text-[var(--inner-ink)]">{headline}</h1>
-      <p className="mt-5 text-[18px] leading-relaxed text-[var(--inner-ink-soft)]">{subheadline}</p>
-      <p className="mt-6 text-sm text-[var(--inner-muted)]">
+      <p className="mt-3 text-[18px] leading-relaxed text-[var(--inner-ink-soft)]">{subheadline}</p>
+      <p className="mt-4 text-[15px] leading-relaxed text-[var(--inner-muted)]">
         {m.landing.meta(config.recommendedQuestions)}
       </p>
 
@@ -79,12 +79,12 @@ export function AssessmentLandingTemplate({ slug, assessmentId, config, landingC
       {/* SECTION 3 — What You'll Discover */}
       {discoveryPoints.length > 0 && (
         <section className="mt-12">
-          <h2 className="font-display text-[13px] font-medium uppercase tracking-[0.15em] text-[var(--inner-muted)]">
+          <h2 className="font-display text-[24px] text-[var(--inner-ink)]">
             {m.landing.discover}
           </h2>
           <ul className="mt-4 space-y-3">
             {discoveryPoints.map((point) => (
-              <li key={point.title} className="flex items-start gap-3 text-[15px] leading-relaxed text-[var(--inner-ink-soft)]">
+              <li key={point.title} className="flex items-start gap-3 text-[16px] leading-relaxed text-[var(--inner-ink-soft)]">
                 <span aria-hidden className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--inner-accent)]" />
                 {point.title}
               </li>
@@ -95,7 +95,7 @@ export function AssessmentLandingTemplate({ slug, assessmentId, config, landingC
 
       {/* SECTION 4 — How It Works */}
       <section className="mt-12">
-        <h2 className="font-display text-[13px] font-medium uppercase tracking-[0.15em] text-[var(--inner-muted)]">{m.landing.howItWorks}</h2>
+        <h2 className="font-display text-[24px] text-[var(--inner-ink)]">{m.landing.howItWorks}</h2>
         <ol className="mt-4 space-y-3">
           {m.landing.steps.map((step, i) => (
             <li key={step} className="flex items-start gap-3 text-[15px] leading-relaxed text-[var(--inner-ink-soft)]">
@@ -127,10 +127,10 @@ export function AssessmentLandingTemplate({ slug, assessmentId, config, landingC
 
       {/* SECTION 7 — Privacy & Trust */}
       <section className="mt-12">
-        <h2 className="font-display text-[13px] font-medium uppercase tracking-[0.15em] text-[var(--inner-muted)]">{m.landing.privacy}</h2>
+        <h2 className="font-display text-[24px] text-[var(--inner-ink)]">{m.landing.privacy}</h2>
         <ul className="mt-4 space-y-2">
           {getTrustPoints(lang).map((point) => (
-            <li key={point} className="text-[14px] leading-relaxed text-[var(--inner-ink-soft)]">
+            <li key={point} className="text-[15px] leading-relaxed text-[var(--inner-ink-soft)]">
               {point}
             </li>
           ))}
@@ -139,7 +139,7 @@ export function AssessmentLandingTemplate({ slug, assessmentId, config, landingC
 
       {/* SECTION 8 — FAQ */}
       <section className="mt-12">
-        <h2 className="font-display text-[13px] font-medium uppercase tracking-[0.15em] text-[var(--inner-muted)]">
+        <h2 className="font-display text-[24px] text-[var(--inner-ink)]">
           {m.landing.faq}
         </h2>
         <FaqAccordion items={faqItems} assessmentId={assessmentId} />
@@ -148,7 +148,7 @@ export function AssessmentLandingTemplate({ slug, assessmentId, config, landingC
       {/* SECTION 9 — Final CTA */}
       <section className="mb-8 mt-14 rounded-[var(--inner-radius-lg)] border border-[var(--inner-line)] bg-[var(--inner-paper-dim)] p-6 text-center">
         <p className="font-display text-[19px] text-[var(--inner-ink)]">{m.landing.finalTitle}</p>
-        <p className="mt-2 text-[14px] leading-relaxed text-[var(--inner-ink-soft)]">
+        <p className="mt-2 text-[15px] leading-relaxed text-[var(--inner-ink-soft)]">
           {m.landing.finalBody}
         </p>
         <div className="mt-5">
@@ -157,6 +157,7 @@ export function AssessmentLandingTemplate({ slug, assessmentId, config, landingC
           </Suspense>
         </div>
       </section>
+      <PublicFooter lang={lang} />
     </Screen>
   );
 }
