@@ -61,3 +61,5 @@ O Neto ligou a @inner.quiz ao Meta Business Suite (portfólio Neto). De 26/12 a 
 - Só espanhol nesta conta. Os posts em inglês e português estão em `guardados-en-pt.json`, sem data.
 - No Business Suite, a página do Facebook "ogrow_neto" aparece marcada junto: desmarcar sempre, postar só no Instagram.
 - Nunca clicar em "Turbinar" (anúncio pago).
+- YouTube: um Short por dia às 13:00 de 26/12 a 01/01, já programados no YouTube Studio. Pinterest: três pins por dia (10:00, 12:00, 20:30), já programados. Não repetir nenhum.
+- Sobram para a semana seguinte: es-9-tenemos-que-hablar e es-10-despues-de-discutir (reels/), ainda sem legenda aprovada.

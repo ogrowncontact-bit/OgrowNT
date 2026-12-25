@@ -19,7 +19,7 @@ def wrap(d, t, f, mw):
             else: out.append(cur); cur = w
         out.append(cur)
     return out
-def fit(d, t, mw, mh, big=128, small=60):
+def fit(d, t, mw, mh, big=128, small=36):
     for s in range(big, small, -4):
         f = K.serif(s); ls = wrap(d, t, f, mw * S)
         if len(ls) * s * 1.16 <= mh and all(d.textlength(l, font=f) <= mw * S for l in ls): return f, ls, s * 1.16
