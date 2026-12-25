@@ -55,3 +55,9 @@ Bio: quem chega em /love pelo link da bio vê no topo um botão para o Test de c
 
 ## Pinterest (desde 25/12/2026)
 A ligação automática com o Instagram caiu com o bloqueio da conta: em settings/claim aparece "Reconnect". Enquanto aparecer, trate como NÃO ligado e publique o pin direto, com o `link` da entrada. Marque "AI-Modified" nos vídeos feitos por nós.
+
+## Programação nativa (desde 25/12/2026): NÃO POSTAR PELA ROTINA
+O Neto ligou a @inner.quiz ao Meta Business Suite (portfólio Neto). De 26/12 a 01/01 os 3 posts por dia (13:00 carrossel, 18:58 Reel, 21:30 imagem) já estão programados lá, em `semana-2026-12-26/programado.json`. Como `schedule.json` não tem entradas nesses dias, a rotina não posta nada: só confere se saíram, responde comentários e registra métricas.
+- Só espanhol nesta conta. Os posts em inglês e português estão em `guardados-en-pt.json`, sem data.
+- No Business Suite, a página do Facebook "ogrow_neto" aparece marcada junto: desmarcar sempre, postar só no Instagram.
+- Nunca clicar em "Turbinar" (anúncio pago).
