@@ -37,8 +37,15 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
-export default async function ExperienceLanding({ params }: { params: Promise<{ slug: string }> }) {
+export default async function ExperienceLanding({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const { slug } = await params;
+  const fromBio = (await searchParams).utm_medium === "bio";
   const config = await getAssessmentConfig(slug);
   if (!config) notFound();
 
@@ -65,6 +72,15 @@ export default async function ExperienceLanding({ params }: { params: Promise<{ 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      {/* The Instagram bio holds one link (to this quiz), while some videos ask people to pick the jealousy test. */}
+      {fromBio && slug === "love" && lang === "es" && (
+        <a
+          href="/celos"
+          className="flex min-h-[48px] items-center justify-center gap-2 bg-[var(--inner-accent)] px-4 text-center text-[15px] font-semibold text-white"
+        >
+          ¿Vienes por el Test de celos? Ábrelo aquí →
+        </a>
+      )}
       <AssessmentLandingTemplate
         slug={slug}
         assessmentId={assessment.id}
