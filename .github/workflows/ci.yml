@@ -9,6 +9,7 @@ env:
   # Dummy credentials, only ever used against the ephemeral CI Postgres
   # service below — never a real database.
   DATABASE_URL: postgresql://inner_ci:inner_ci@localhost:5432/inner_ci?schema=public
+  DIRECT_URL: postgresql://inner_ci:inner_ci@localhost:5432/inner_ci?schema=public
   SESSION_SECRET: ci-dummy-secret
   ENCRYPTION_KEY: ci-dummy-secret
 
