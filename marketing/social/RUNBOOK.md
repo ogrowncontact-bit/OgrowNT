@@ -44,3 +44,9 @@ Com os números, identifique ONDE está o maior vazamento (alcance → clique �
 ## Música dos vídeos (pedido do Neto, 25/12/2026)
 Cada vídeo novo leva uma trilha própria e suave, sem bateria: `python3 scripts/soft_music.py VIDEO.mp4 piano|guitar|celesta NÚMERO`. Nunca repetir instrumento + número já usado, e alternar o instrumento de um dia para o outro.
 Usados: guitar 5 26 32 41, celesta 10 29 38, piano 7 23 35 44.
+
+## Vídeos de ciúmes (YouTube, já programados no próprio YouTube: não repostar)
+- es-7-celos-una-foto: publicado 25/12 — youtube.com/shorts/_9SUNiKamfA
+- es-5-celos-borrador: 26/12 13:00 — youtube.com/shorts/6p7nY_ah7rg
+- es-6-celos-like: 27/12 13:00 — youtube.com/shorts/rFnlp7wGoOQ
+Instagram: só depois que a bio tiver o link "Test de celos" (https://ogrownt.vercel.app/celos).
