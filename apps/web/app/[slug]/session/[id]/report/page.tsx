@@ -6,7 +6,7 @@ import type { ReportDocument } from "@inner/ai";
 import { getAssessmentConfig } from "@/lib/assessments";
 import { hasPaidOrderInProgress } from "@/lib/paidOrder";
 import { readAnonymousSessionId } from "@/lib/anonymousSession";
-import { readAccessUserId } from "@/lib/access";
+import { readAccessUserId, reportAccessUrl } from "@/lib/access";
 import { selectRecommendation } from "@/lib/recommendation";
 import { track } from "@/lib/analytics";
 import { ReportPolling } from "@/components/ReportPolling";
@@ -16,14 +16,15 @@ import { getQuizLang } from "@/lib/i18n/content";
 import { getMessages } from "@/lib/i18n/messages";
 import { ReportFeedbackForm } from "@/components/ReportFeedbackForm";
 import { PurchaseFeedbackForm } from "@/components/PurchaseFeedbackForm";
+import { SaveToWhatsAppButton } from "@/components/SaveToWhatsAppButton";
 import { PrintReportButton } from "@/components/PrintReportButton";
 
 export const metadata = { robots: { index: false, follow: false } };
 
 const REPORT_PAGE_UI = {
-  en: { save: "Save as PDF", saveNote: "Save it now: that way you keep it even if you change phone or browser.", next: "Next discovery", go: "Explore", explore: "Explore all INNER experiences" },
-  es: { save: "Guardar como PDF", saveNote: "Guárdalo ahora: así lo conservas aunque cambies de móvil o de navegador.", next: "Tu siguiente test", go: "Hacer", explore: "Ver todos los tests de INNER" },
-  pt: { save: "Salvar como PDF", saveNote: "Salve agora: assim você não perde, mesmo se trocar de celular ou de navegador.", next: "Seu próximo teste", go: "Fazer", explore: "Ver todos os testes da INNER" },
+  en: { save: "Save as PDF", wa: "Save to my WhatsApp", waText: "My INNER report. Private link, works for 90 days:", saveNote: "Send it to your own chat so you can open it on any device for 90 days. The link is personal: don't share it.", next: "Next discovery", go: "Explore", explore: "Explore all INNER experiences" },
+  es: { save: "Guardar como PDF", wa: "Guardar en mi WhatsApp", waText: "Mi informe de INNER. Enlace privado, funciona 90 días:", saveNote: "Envíatelo a tu propio chat y podrás abrirlo en cualquier dispositivo durante 90 días. El enlace es personal: no lo compartas.", next: "Tu siguiente test", go: "Hacer", explore: "Ver todos los tests de INNER" },
+  pt: { save: "Salvar como PDF", wa: "Guardar no meu WhatsApp", waText: "Meu relatório da INNER. Link privado, funciona por 90 dias:", saveNote: "Envie para a sua própria conversa e abra em qualquer aparelho por 90 dias. O link é pessoal: não compartilhe.", next: "Seu próximo teste", go: "Fazer", explore: "Ver todos os testes da INNER" },
 };
 
 export default async function ReportPage({
@@ -151,8 +152,11 @@ export default async function ReportPage({
 
   return (
     <Screen align="top">
-      <PrintReportButton label={ui.save} />
-      <p className="-mt-3 mb-8 text-[14px] leading-relaxed text-[var(--inner-ink-soft)] print:hidden">{ui.saveNote}</p>
+      <div className="mb-8 print:hidden">
+        <SaveToWhatsAppButton label={ui.wa} text={`${ui.waText} ${reportAccessUrl(entitlement.userId, `/${slug}/session/${id}/report`, reportLang)}`} />
+        <p className="mb-5 mt-3 text-[14px] leading-relaxed text-[var(--inner-ink-soft)]">{ui.saveNote}</p>
+        <PrintReportButton label={ui.save} />
+      </div>
 
       <ReportView
         assessmentLabel={config.name}

@@ -8,6 +8,7 @@ const ALLOWED_CLIENT_EVENTS = new Set([
   "paywall_viewed",
   "checkout_started",
   "share_clicked",
+  "report_saved_whatsapp",
   "recommendation_viewed",
   "hero_cta_clicked",
   "scroll_depth",
