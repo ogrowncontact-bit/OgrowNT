@@ -1,6 +1,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
+import { appSecret } from "./secret";
 
-const secret = process.env.SESSION_SECRET ?? "dev-only-change-me";
+const secret = appSecret("session");
 
 function hmac(value: string): string {
   return createHmac("sha256", secret).update(value).digest("hex");

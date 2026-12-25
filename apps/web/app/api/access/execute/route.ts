@@ -11,7 +11,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "This link is invalid or has expired." }, { status: 400 });
   }
 
-  const claimed = await consumeAccessToken(token);
+  const claimed = payload.kind === "report" || (await consumeAccessToken(token));
   if (!claimed) {
     return NextResponse.json({ error: "This link is invalid or has expired." }, { status: 400 });
   }
@@ -23,5 +23,5 @@ export async function POST(request: NextRequest) {
     await track({ anonymousSessionId, eventName: "magic_link_used", userId: payload.userId });
   }
 
-  return NextResponse.json({ ok: true });
+  return NextResponse.json({ ok: true, next: payload.next ?? "/access/reports" });
 }

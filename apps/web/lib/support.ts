@@ -1,7 +1,9 @@
 import { getSiteUrl } from "./siteUrl";
 import { prisma } from "@inner/db";
-import { renderReportDeliveryEmail } from "@inner/email";
+import { renderReportDeliveryEmail, reportDeliverySubject } from "@inner/email";
 import { getAssessmentConfig } from "./assessments";
+import { reportAccessUrl } from "./access";
+import { isLang } from "./i18n/lang";
 import { getEmailProvider } from "./email";
 import { readReportPdf } from "./reportStorage";
 import { recordEmailEvent } from "./emailEvents";
@@ -32,28 +34,30 @@ export async function resendMostRecentReport(email: string): Promise<void> {
     orderBy: { generatedAt: "desc" },
     include: { order: { include: { price: { include: { assessment: true } } } }, assessmentSession: true },
   });
-  if (!report || !report.pdfObjectKey) return;
+  if (!report || report.status !== "ready") return;
 
   const recentResend = await prisma.emailEvent.findFirst({
     where: { userId: user.id, type: "report_resend", sentAt: { gt: new Date(Date.now() - RESEND_COOLDOWN_MS) } },
   });
   if (recentResend) return;
 
+  const lang = isLang(report.language) ? report.language : "en";
   const [profileResult, config] = await Promise.all([
     prisma.profileResult.findUnique({ where: { assessmentSessionId: report.assessmentSessionId } }),
-    getAssessmentConfig(report.assessmentSession.sourceSlug),
+    getAssessmentConfig(report.assessmentSession.sourceSlug, lang),
   ]);
   const profileName =
     config?.profiles.find((p) => p.key === profileResult?.primaryProfileKey)?.name ?? report.order.price.assessment.name;
 
-  const pdf = await readReportPdf(report.pdfObjectKey);
-  const reportViewUrl = `${appBaseUrl()}/${report.assessmentSession.sourceSlug}/session/${report.assessmentSessionId}/report`;
+  const pdf = report.pdfObjectKey ? await readReportPdf(report.pdfObjectKey).catch(() => null) : null;
+  const assessmentName = config?.name ?? report.order.price.assessment.name;
+  const reportViewUrl = reportAccessUrl(user.id, `/${report.assessmentSession.sourceSlug}/session/${report.assessmentSessionId}/report`, lang);
 
   const sendResult = await getEmailProvider().send({
     to: user.email,
-    subject: `${report.order.price.assessment.name} — your report, resent`,
-    html: renderReportDeliveryEmail({ assessmentName: report.order.price.assessment.name, profileName, reportViewUrl }),
-    attachments: [{ filename: "inner-report.pdf", content: pdf, contentType: "application/pdf" }],
+    subject: reportDeliverySubject(assessmentName, lang),
+    html: renderReportDeliveryEmail({ assessmentName, profileName, reportViewUrl, hasPdf: !!pdf, lang }),
+    attachments: pdf ? [{ filename: "inner-report.pdf", content: pdf, contentType: "application/pdf" }] : [],
   });
 
   await recordEmailEvent({

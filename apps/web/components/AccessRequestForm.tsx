@@ -1,10 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { Screen, Button } from "@inner/ui";
 
-export function AccessRequestForm() {
+const T = {
+  en: { doneTitle: "Check your inbox", done: "If you bought a report with that email, we've sent you a link to open it. It can take a few minutes; check spam too.", send: "Send me the link", title: "Open your reports", intro: "New phone, or lost the page? Enter the email you paid with and we'll send you a link to every INNER report you've bought.", many: "Too many requests. Wait a few minutes and try again." },
+  es: { doneTitle: "Revisa tu correo", done: "Si compraste un informe con ese correo, te hemos enviado un enlace para abrirlo. Puede tardar unos minutos; mira también en spam.", send: "Enviarme el enlace", title: "Accede a tus informes", intro: "¿Has cambiado de móvil o perdiste la página? Escribe el correo con el que pagaste y te enviamos un enlace a todos tus informes de INNER.", many: "Demasiadas solicitudes. Espera unos minutos e inténtalo de nuevo." },
+  pt: { doneTitle: "Confira seu e-mail", done: "Se você comprou um relatório com esse e-mail, enviamos um link para abri-lo. Pode levar alguns minutos; olhe também o spam.", send: "Enviar o link", title: "Acesse seus relatórios", intro: "Trocou de celular ou perdeu a página? Digite o e-mail da compra e enviamos um link para todos os seus relatórios da INNER.", many: "Muitas tentativas. Espere alguns minutos e tente de novo." },
+};
+
+export function AccessRequestForm({ lang }: { lang: keyof typeof T }) {
+  const t = T[lang];
   const [email, setEmail] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
@@ -23,8 +29,7 @@ export function AccessRequestForm() {
         body: JSON.stringify({ email }),
       });
       if (res.status === 429) {
-        const data = await res.json().catch(() => null);
-        setError(data?.error ?? "Too many requests — please wait a few minutes and try again.");
+        setError(t.many);
         return;
       }
       setDone(true);
@@ -36,10 +41,9 @@ export function AccessRequestForm() {
   if (done) {
     return (
       <Screen>
-        <h1 className="font-display text-[24px] text-[var(--inner-ink)]">Check your inbox</h1>
+        <h1 className="font-display text-[24px] text-[var(--inner-ink)]">{t.doneTitle}</h1>
         <p className="mt-3 text-[15px] text-[var(--inner-ink-soft)]">
-          If that address has purchased reports on file, we&apos;ve sent a link to access them — give it a few
-          minutes to arrive, and check spam if it doesn&apos;t show up.
+          {t.done}
         </p>
       </Screen>
     );
@@ -49,14 +53,13 @@ export function AccessRequestForm() {
     <Screen
       footer={
         <Button onClick={handleSubmit} disabled={!emailValid || submitting}>
-          {submitting ? "..." : "Send Access Link"}
+          {submitting ? "..." : t.send}
         </Button>
       }
     >
-      <h1 className="font-display text-[26px] leading-snug text-[var(--inner-ink)]">Access your reports</h1>
+      <h1 className="font-display text-[26px] leading-snug text-[var(--inner-ink)]">{t.title}</h1>
       <p className="mt-3 text-[15px] leading-relaxed text-[var(--inner-ink-soft)]">
-        New device, or it&apos;s been a while? Enter the email you paid with and we&apos;ll send you a link to every
-        INNER report you&apos;ve purchased.
+        {t.intro}
       </p>
 
       <div className="mt-8">
@@ -73,14 +76,6 @@ export function AccessRequestForm() {
           onChange={(e) => setEmail(e.target.value)}
           className="w-full rounded-[var(--inner-radius-md)] border border-[var(--inner-line)] bg-[var(--inner-card)] px-4 py-4 text-[16px] text-[var(--inner-ink)] placeholder:text-[var(--inner-muted)] focus:border-[var(--inner-accent)] focus:outline-none"
         />
-
-        <p className="mt-4 text-xs leading-relaxed text-[var(--inner-muted)]">
-          Only need your most recent report resent to the inbox you&apos;re already checking?{" "}
-          <Link href="/support" className="underline">
-            Use the quicker resend flow
-          </Link>{" "}
-          instead.
-        </p>
 
         {error && (
           <p role="alert" className="mt-4 text-sm text-[var(--inner-accent)]">

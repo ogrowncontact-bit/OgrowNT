@@ -44,7 +44,10 @@ export default async function ReportPage({
   if (!session) notFound();
 
   const ownsViaCurrentSession = currentAnonymousSessionId !== null && session.anonymousSessionId === currentAnonymousSessionId;
-  const ownsViaMagicLink = accessUserId !== null && session.anonymousSession.userId === accessUserId;
+  const ownsViaMagicLink = accessUserId !== null &&
+    (session.anonymousSession.userId === accessUserId ||
+      // Bought with this email even if the quiz browser is now tied to another one.
+      (await prisma.entitlement.count({ where: { assessmentSessionId: id, userId: accessUserId } })) > 0);
   if (!ownsViaCurrentSession && !ownsViaMagicLink) notFound();
 
   // Attribute analytics/recommendation to the session's own anonymous session, not the

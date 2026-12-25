@@ -1,6 +1,6 @@
 import os from "node:os";
 import path from "node:path";
-import { LocalProvider, ResendProvider, type EmailProvider } from "@inner/email";
+import { GmailProvider, LocalProvider, ResendProvider, type EmailProvider } from "@inner/email";
 
 let provider: EmailProvider | undefined;
 
@@ -25,6 +25,13 @@ function safe(inner: EmailProvider): EmailProvider {
 
 export function getEmailProvider(): EmailProvider {
   if (provider) return provider;
+
+  const gmailUser = process.env.GMAIL_USER;
+  const gmailPassword = process.env.GMAIL_APP_PASSWORD;
+  if (gmailUser && gmailPassword) {
+    provider = safe(new GmailProvider(gmailUser, gmailPassword));
+    return provider;
+  }
 
   const apiKey = process.env.RESEND_API_KEY;
   // Without a verified domain Resend only delivers from its shared test

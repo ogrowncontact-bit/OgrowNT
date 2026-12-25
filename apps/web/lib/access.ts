@@ -2,7 +2,7 @@ import { getSiteUrl } from "./siteUrl";
 import { createHash } from "node:crypto";
 import { cookies } from "next/headers";
 import { prisma, Prisma } from "@inner/db";
-import { renderAccessLinkEmail } from "@inner/email";
+import { accessLinkSubject, renderAccessLinkEmail } from "@inner/email";
 import { getEmailProvider } from "./email";
 import { signToken, verifyToken } from "./security/signedToken";
 import { recordEmailEvent } from "./emailEvents";
@@ -28,8 +28,21 @@ const LINK_TTL_MS = 30 * 60 * 1000;
 const ACCESS_COOKIE_MAX_AGE_SECONDS = 60 * 60 * 24 * 180; // matches SESSION_COOKIE in anonymousSession.ts
 const REQUEST_RATE_LIMIT = { maxAttempts: 5, windowMs: 15 * 60 * 1000 }; // 5 requests / 15min per email, regardless of whether it's on file
 
+const REPORT_LINK_TTL_MS = 90 * 24 * 60 * 60 * 1000;
+
 interface AccessTokenPayload extends Record<string, string> {
   userId: string;
+}
+
+/**
+ * Link for the purchase and report emails: opens the report on any device, not
+ * only in the browser that paid. Reusable for 90 days (kind "report"), unlike
+ * the 30-minute single-use links people request themselves. Still lands on the
+ * confirm page, so an email scanner's pre-fetch grants nothing.
+ */
+export function reportAccessUrl(userId: string, reportPath: string, lang: string): string {
+  const token = signToken({ userId, kind: "report", next: reportPath, lang }, REPORT_LINK_TTL_MS);
+  return `${appBaseUrl()}/access/confirm?token=${token}`;
 }
 
 function appBaseUrl(): string {
@@ -42,7 +55,7 @@ function appBaseUrl(): string {
  * checked first and applies regardless, since a flood of requests for an
  * email that doesn't exist is just as much abuse as one that does.
  */
-export async function requestAccessLink(email: string): Promise<{ rateLimited: boolean }> {
+export async function requestAccessLink(email: string, lang = "en"): Promise<{ rateLimited: boolean }> {
   const normalized = email.trim().toLowerCase();
   const { allowed } = await checkRateLimit("access_link_request", normalized, REQUEST_RATE_LIMIT);
   if (!allowed) return { rateLimited: true };
@@ -50,13 +63,13 @@ export async function requestAccessLink(email: string): Promise<{ rateLimited: b
   const user = await prisma.user.findUnique({ where: { email: normalized } });
   if (!user) return { rateLimited: false };
 
-  const token = signToken({ userId: user.id }, LINK_TTL_MS);
+  const token = signToken({ userId: user.id, lang }, LINK_TTL_MS);
   const confirmUrl = `${appBaseUrl()}/access/confirm?token=${token}`;
 
   const result = await getEmailProvider().send({
     to: user.email,
-    subject: "Access your INNER reports",
-    html: renderAccessLinkEmail({ confirmUrl }),
+    subject: accessLinkSubject(lang),
+    html: renderAccessLinkEmail({ confirmUrl, lang }),
   });
   await recordEmailEvent({
     userId: user.id,

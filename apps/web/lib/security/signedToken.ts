@@ -1,10 +1,11 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
+import { appSecret } from "./secret";
 
 // General-purpose signed, optionally-expiring token for links that must
 // prove possession of an email inbox without a login system (unsubscribe,
 // GDPR export/delete confirmation) — same HMAC approach as sessionToken.ts,
 // generalized to carry an arbitrary payload.
-const secret = process.env.SESSION_SECRET ?? "dev-only-change-me";
+const secret = appSecret("session");
 
 function hmac(value: string): string {
   return createHmac("sha256", secret).update(value).digest("hex");

@@ -1,8 +1,10 @@
 import { getSiteUrl } from "../siteUrl";
 import { prisma } from "@inner/db";
-import { renderReportDeliveryEmail, renderReportPreparingEmail } from "@inner/email";
+import { renderReportDeliveryEmail, reportDeliverySubject, renderReportPreparingEmail } from "@inner/email";
 import { completeOrder } from "../commerce";
 import { getAssessmentConfig } from "../assessments";
+import { reportAccessUrl } from "../access";
+import { isLang } from "../i18n/lang";
 import { getEmailProvider } from "../email";
 import { readReportPdf } from "../reportStorage";
 import { recordEmailEvent } from "../emailEvents";
@@ -54,22 +56,24 @@ export async function retryReportEmail(reportId: string): Promise<{ ok: true } |
     include: { order: { include: { user: true, price: { include: { assessment: true } } } }, assessmentSession: true },
   });
   if (!report) return { ok: false, error: "Report not found" };
-  if (report.status !== "ready" || !report.pdfObjectKey) return { ok: false, error: "Report isn't ready to send yet" };
+  if (report.status !== "ready") return { ok: false, error: "Report isn't ready to send yet" };
 
+  const lang = isLang(report.language) ? report.language : "en";
   const [profileResult, config] = await Promise.all([
     prisma.profileResult.findUnique({ where: { assessmentSessionId: report.assessmentSessionId } }),
-    getAssessmentConfig(report.assessmentSession.sourceSlug),
+    getAssessmentConfig(report.assessmentSession.sourceSlug, lang),
   ]);
   const profileName =
     config?.profiles.find((p) => p.key === profileResult?.primaryProfileKey)?.name ?? report.order.price.assessment.name;
-  const reportViewUrl = `${appBaseUrl()}/${report.assessmentSession.sourceSlug}/session/${report.assessmentSessionId}/report`;
+  const assessmentName = config?.name ?? report.order.price.assessment.name;
+  const reportViewUrl = reportAccessUrl(report.order.userId, `/${report.assessmentSession.sourceSlug}/session/${report.assessmentSessionId}/report`, lang);
 
-  const pdf = await readReportPdf(report.pdfObjectKey);
+  const pdf = report.pdfObjectKey ? await readReportPdf(report.pdfObjectKey).catch(() => null) : null;
   const sendResult = await getEmailProvider().send({
     to: report.order.user.email,
-    subject: `${report.order.price.assessment.name} — your report is ready`,
-    html: renderReportDeliveryEmail({ assessmentName: report.order.price.assessment.name, profileName, reportViewUrl }),
-    attachments: [{ filename: "inner-report.pdf", content: pdf, contentType: "application/pdf" }],
+    subject: reportDeliverySubject(assessmentName, lang),
+    html: renderReportDeliveryEmail({ assessmentName, profileName, reportViewUrl, hasPdf: !!pdf, lang }),
+    attachments: pdf ? [{ filename: "inner-report.pdf", content: pdf, contentType: "application/pdf" }] : [],
   });
   await recordEmailEvent({
     userId: report.order.userId,

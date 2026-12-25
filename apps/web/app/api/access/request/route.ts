@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requestAccessLink } from "@/lib/access";
 import { readAnonymousSessionId } from "@/lib/anonymousSession";
+import { getRequestLang } from "@/lib/i18n/lang";
 import { track } from "@/lib/analytics";
 
 export async function POST(request: NextRequest) {
@@ -10,7 +11,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "A valid email is required" }, { status: 400 });
   }
 
-  const { rateLimited } = await requestAccessLink(email);
+  const { rateLimited } = await requestAccessLink(email, await getRequestLang());
   if (rateLimited) {
     // Distinct from the neutral success response, but safe to reveal: the
     // rate limit is keyed by the email string itself regardless of whether

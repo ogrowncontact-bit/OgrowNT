@@ -1,8 +1,8 @@
-import { getSiteUrl } from "./siteUrl";
 import { prisma, Prisma } from "@inner/db";
 import { generateReport, assembleReportDocument, validateReportDocument, type ReportContext, type ReportTension, type ReportContradiction, type ReportDocumentRecommendation } from "@inner/ai";
 import { renderReportPdf } from "@inner/pdf";
-import { renderReportDeliveryEmail, renderPurchaseConfirmationEmail } from "@inner/email";
+import { renderReportDeliveryEmail, reportDeliverySubject, renderPurchaseConfirmationEmail, purchaseConfirmationSubject } from "@inner/email";
+import { reportAccessUrl } from "./access";
 import { dimensionPool } from "@inner/content/dimensions";
 import { getAssessmentConfig } from "./assessments";
 import { isLang } from "./i18n/lang";
@@ -24,10 +24,6 @@ import { getEmergencyControls, applyAiForceFallback } from "./emergencyControls"
 ensureAiTelemetryRegistered();
 
 const englishDimensionLabels = Object.fromEntries(dimensionPool.map((d) => [d.key, d.label]));
-
-function appBaseUrl(): string {
-  return getSiteUrl();
-}
 
 /**
  * The one place that turns a paid order into a delivered report — called
@@ -80,15 +76,16 @@ export async function completeOrder(orderId: string): Promise<void> {
     // which can take a few seconds. Also serves as the "we're preparing it"
     // notice (see docs on renderPurchaseConfirmationEmail), so a customer
     // isn't left wondering between this and the separate report-ready email.
-    const statusUrl = `${appBaseUrl()}/${session.sourceSlug}/session/${session.id}/report`;
+    const statusUrl = reportAccessUrl(order.userId, `/${session.sourceSlug}/session/${session.id}/report`, orderLang);
     const confirmResult = await getEmailProvider().send({
       to: user.email,
-      subject: `${config.name} — purchase confirmed`,
+      subject: purchaseConfirmationSubject(config.name, orderLang),
       html: renderPurchaseConfirmationEmail({
         assessmentName: config.name,
         priceLabel: formatPrice(order.amountCents, order.currency),
-        purchaseDateLabel: new Date().toLocaleDateString("en-IE", { year: "numeric", month: "long", day: "numeric" }),
+        purchaseDateLabel: new Date().toLocaleDateString({ en: "en-IE", es: "es-ES", pt: "pt-BR" }[orderLang], { year: "numeric", month: "long", day: "numeric" }),
         statusUrl,
+        lang: orderLang,
       }),
     });
     await recordEmailEvent({
@@ -162,6 +159,7 @@ export async function completeOrder(orderId: string): Promise<void> {
         fromConfig: config,
         primaryProfileName: primary.name,
         dimensionScores,
+        language: orderLang,
       }),
     ]);
     const generated = await generateReport(reportContext, modelConfig, persona);
@@ -244,13 +242,13 @@ export async function completeOrder(orderId: string): Promise<void> {
         console.warn("[commerce] PDF storage failed", error);
       }
     }
-    const reportViewUrl = `${appBaseUrl()}/${session.sourceSlug}/session/${session.id}/report`;
+    const reportViewUrl = reportAccessUrl(order.userId, `/${session.sourceSlug}/session/${session.id}/report`, orderLang);
 
     const emailProvider = getEmailProvider();
     const sendResult = await emailProvider.send({
       to: user.email,
-      subject: `${config.name} — your report is ready`,
-      html: renderReportDeliveryEmail({ assessmentName: config.name, profileName: primary.name, reportViewUrl }),
+      subject: reportDeliverySubject(config.name, orderLang),
+      html: renderReportDeliveryEmail({ assessmentName: config.name, profileName: primary.name, reportViewUrl, hasPdf: !!pdf, lang: orderLang }),
       attachments: pdf ? [{ filename: "inner-report.pdf", content: pdf, contentType: "application/pdf" }] : [],
     });
     await recordEmailEvent({
