@@ -66,6 +66,11 @@ export async function selectRecommendation(params: {
   const topDimension = Object.entries(params.dimensionScores).sort((a, b) => b[1] - a[1])[0];
   const topDimensionLabel = topDimension ? (dimensionLabels[topDimension[0]] ?? topDimension[0]) : "your top pattern";
 
+  // Spanish has its own hand-written lines, so no model call (and no wait) there.
+  if (params.language === "es") {
+    return { slug: targetConfig.slug, name: targetConfig.name, hook: targetConfig.hook, bridgeCopy: staticBridgeCopy ?? targetConfig.hook };
+  }
+
   const modelConfig = await getAiModelConfig();
   const generated = await generateRecommendationCopy(
     {

@@ -27,3 +27,20 @@ describe("Spanish report areas", () => {
     for (const areas of Object.values(SECTION_AREA)) for (const area of Object.values(areas)) expect(love.dims[area] ?? areasEs[area], area).toBeTruthy();
   });
 });
+
+describe("Spanish report", () => {
+  it("is written without the model, from the person's own mix", async () => {
+    const { generateReport } = await import("../reportAI");
+    const base = {
+      assessmentSlug: "jealousy", primaryProfileKey: "x", assessmentName: "¿Cómo Vives los Celos?", assessmentVersion: 1, primaryProfileName: "Quien Confía", primaryProfileDescription: "Descripción.",
+      secondaryProfileNames: [], dimensionConfidence: {}, dimensionLabels: {}, tensions: [], contradictions: [], openAnswerThemes: [], language: "es", reportType: "individual" as const,
+      sections: ["signature", "dominant_pattern", "what_triggers_it", "reflection"].map((key) => ({ key, title: key })),
+    };
+    const a = await generateReport({ ...base, dimensionScores: { comparison: 90, trust: 20, control: 70, communication: 45 } });
+    const b = await generateReport({ ...base, dimensionScores: { comparison: 10, trust: 80, control: 30, communication: 60 } });
+    expect(a.modelVersion).toBe("hand-written-es");
+    expect(a.sections[0].body).not.toBe(b.sections[0].body);
+    expect(a.sections.every((s) => s.body.length > 40)).toBe(true);
+    expect(a.reflectionQuestions).toHaveLength(4);
+  });
+});

@@ -220,15 +220,15 @@ export const intimacyEs: ContentOverlay = {
     lockedInsightsLabel: "Tus respuestas también revelaron 3 patrones más en cómo vives la intimidad.",
   },
   shareTemplate: {
-    shareTitleTemplate: "Descubrí mi Perfil de Intimidad INNER:",
-    shareTextTemplate: "Descubrí mi Perfil de Intimidad INNER: {{profileName}}. Descubre el tuyo.",
+    shareTitleTemplate: "He descubierto mi perfil de intimidad:",
+    shareTextTemplate: "He descubierto mi perfil de intimidad: {{profileName}}. Descubre el tuyo.",
   },
   tensions: {
     connection_high_boundaries: "querer cercanía de verdad mientras mantienes límites personales bastante firmes",
     trust_low_vulnerability: "confiar en la gente con cierta facilidad mientras mantienes tu mundo interior casi todo en privado",
   },
   sections: {
-    signature: "Tu Firma INNER",
+    signature: "Tu Firma",
     dominant_pattern: "Tu Patrón Dominante",
     trust_and_vulnerability: "Confianza y Vulnerabilidad",
     how_closeness_feels_safe: "Qué Hace Que la Cercanía Se Sienta Segura",
@@ -239,7 +239,7 @@ export const intimacyEs: ContentOverlay = {
     friction_points: "Tus Posibles Puntos de Fricción",
     inner_tension: "La Tensión Dentro de Tu Patrón",
     reflection: "Tu Reflexión Personal",
-    final_note: "Nota Final INNER",
+    final_note: "Nota Final",
   },
   recommendations: {
     vulnerability: "Tus respuestas mostraron que la vulnerabilidad da forma a gran parte de este patrón: ¿quieres verlo completo, por sí solo?",

@@ -4,7 +4,9 @@ import { validateReportQuality } from "./reportQualityValidator";
 import { resolveModelConfig, type AIModelConfig } from "./modelConfig";
 import { bucketConfidence } from "./confidence";
 import { getFallbackPack, levelOf, type FallbackPack } from "./fallbackContent";
+import { strongestSignals } from "./practicalGuide";
 import { areasEs, SECTION_AREA } from "./practicalGuide/areas.es";
+import { voiceEs } from "./practicalGuide/voice.es";
 import { compilePrompt, resolvedLanguage, sectionObjectiveFor, type AssessmentPersona, type ReportLanguage } from "./promptEngine";
 
 export interface ReportSectionSpec {
@@ -32,9 +34,6 @@ export interface ReportContradiction {
 
 export const REPORT_ENGINE_VERSION = 1;
 export const REPORT_PROMPT_VERSION = 4; // bumped: system prompt now composed via the PromptEngine (Global + Persona + Framework + Section Objectives), not one inline string
-
-/** Sections worth asking the model for even when hand-written text exists: they combine several answers. */
-const AI_SECTIONS = new Set(["signature", "dominant_pattern", "inner_tension"]);
 
 /** Neutral default used only if a caller doesn't pass a real persona (e.g. an older test) — apps/web always fetches the assessment's published one via lib/promptTemplates.ts. */
 const GENERIC_PERSONA: AssessmentPersona = {
@@ -127,7 +126,13 @@ const REPORT_MODULE_INSTRUCTIONS =
 function buildFallbackReflectionQuestions(context: ReportContext): string[] {
   const sorted = Object.entries(context.dimensionScores).sort((a, b) => b[1] - a[1]);
   const language = resolvedLanguage(context.language);
-  const authored = getFallbackPack(context.assessmentSlug, language) ?? (language === "es" ? getFallbackPack("love", "es") : null);
+  if (hasSpanishText(context)) {
+    return strongestSignals(context.assessmentSlug ?? "", context.dimensionScores)
+      .filter((s) => voiceEs[s.key])
+      .slice(0, 5)
+      .map((s) => voiceEs[s.key][s.level].question);
+  }
+  const authored = getFallbackPack(context.assessmentSlug, language);
   if (authored) {
     const topKey = sorted[0]?.[0];
     const topLabel = topKey ? humanize(topKey, context.dimensionLabels) : context.primaryProfileName;
@@ -203,14 +208,16 @@ export async function generateReport(
 
   const fallbackReflectionQuestions = buildFallbackReflectionQuestions(context);
 
-  if (!isAiEnabled()) {
+  // Spanish is fully hand-written. Tested in production: the free model claims "eres...", genders the
+  // reader and asks about things the person scored zero on, next to paragraphs that do none of that.
+  if (!isAiEnabled() || hasSpanishText(context)) {
     return {
       sections: fallback,
       reflectionQuestions: fallbackReflectionQuestions,
       language,
       reportEngineVersion: REPORT_ENGINE_VERSION,
       promptVersion: REPORT_PROMPT_VERSION,
-      modelVersion: "none",
+      modelVersion: hasSpanishText(context) ? "hand-written-es" : "none",
       personaVersion: persona.version,
     };
   }
@@ -225,13 +232,7 @@ export async function generateReport(
     moduleInstructions: REPORT_MODULE_INSTRUCTIONS,
   });
 
-  // Where we have hand-written text for this person's level, it beats the model: use it and
-  // ask the model only for what depends on how this person's answers combine.
-  const authoredPack = getFallbackPack(context.assessmentSlug, language);
-  const isAuthored = (key: string) => (authoredPack ? !AI_SECTIONS.has(key) : language === "es" && !!spanishAreaText(context, key));
-  const aiSpecs = context.sections.filter((s) => !isAuthored(s.key));
-
-  const sectionsWithObjectives = aiSpecs
+  const sectionsWithObjectives = context.sections
     .map((s) => `- ${s.key}: "${s.title}" — Goal: ${sectionObjectiveFor(s.key, s.title).objective}`)
     .join("\n");
 
@@ -248,10 +249,10 @@ export async function generateReport(
     inputSchema: {
       type: "object",
       properties: {
-        ...Object.fromEntries(aiSpecs.map((s) => [s.key, { type: "string", maxLength: 900 }])),
+        ...Object.fromEntries(context.sections.map((s) => [s.key, { type: "string", maxLength: 900 }])),
         reflection_questions: { type: "array", items: { type: "string", maxLength: 220 }, minItems: 4, maxItems: 6 },
       },
-      required: [...aiSpecs.map((s) => s.key), "reflection_questions"],
+      required: [...context.sections.map((s) => s.key), "reflection_questions"],
     },
     maxTokens: 3400,
     ceilingTokens: config.maxTokens,
@@ -273,7 +274,6 @@ export async function generateReport(
     : [];
 
   let sections = context.sections.map((spec, i) => {
-    if (isAuthored(spec.key)) return fallback[i];
     const raw = result.data[spec.key];
     if (typeof raw !== "string" || !raw.trim()) return fallback[i];
     const filtered = enforceNonDiagnostic(stripRepeatedTitle(raw.trim(), spec.title));
@@ -293,7 +293,7 @@ export async function generateReport(
     primaryProfileName: context.primaryProfileName,
     language,
   });
-  let flaggedSectionKeys = new Set(quality.issues.map((i) => i.sectionKey).filter((k): k is string => !!k && !isAuthored(k)));
+  let flaggedSectionKeys = new Set(quality.issues.map((i) => i.sectionKey).filter((k): k is string => !!k));
 
   if (flaggedSectionKeys.size > 0) {
     const retried = await retryFlaggedSections(context, compiled.system, Array.from(flaggedSectionKeys), config, modelVersion);
@@ -439,6 +439,24 @@ function buildAuthoredSections(context: ReportContext, pack: FallbackPack): Gene
   }));
 }
 
+function hasSpanishText(context: ReportContext): boolean {
+  const slug = context.assessmentSlug ?? "";
+  return resolvedLanguage(context.language) === "es" && (slug === "love" || !!SECTION_AREA[slug]);
+}
+
+/** Opening and main pattern, built from how this person's strongest signals combine. */
+function spanishOpening(context: ReportContext): { signature: string; dominant: string } | null {
+  const signals = strongestSignals(context.assessmentSlug ?? "", context.dimensionScores).filter((s) => voiceEs[s.key]);
+  if (signals.length < 3) return null;
+  const [a, b, c] = signals.map((s) => voiceEs[s.key][s.level].clause);
+  const label = humanize(signals[0].key, context.dimensionLabels).toLowerCase();
+  const score = Math.round(context.dimensionScores[signals[0].key]);
+  return {
+    signature: `Si hubiera que resumirlo en una frase, tus respuestas dicen dos cosas a la vez: ${a}, y ${b}. Lo que sigue explica cómo se nota en tu día a día y qué puedes hacer con ello.`,
+    dominant: `De todo lo que has respondido, lo más marcado es tu puntuación en «${label}», que sale ${score > 50 ? "alta" : "baja"} (${score} de 100): ${a}. Justo detrás aparecen otras dos cosas: ${b}, y ${c}. Por separado son rasgos de mucha gente. La mezcla de las tres es lo que hace que tu forma de vivirlo sea la tuya.`,
+  };
+}
+
 /** Hand-written Spanish paragraph for one section of a quiz without its own pack, if there is one. */
 function spanishAreaText(context: ReportContext, sectionKey: string): string | undefined {
   const area = SECTION_AREA[context.assessmentSlug ?? ""]?.[sectionKey];
@@ -462,9 +480,12 @@ function buildSpanishSections(context: ReportContext): GeneratedReportSection[] 
   const helpful = sorted.filter(([key]) => !["comparison", "control", "validation", "expectations", "conflict", "distance_response"].includes(key)).map(([key]) => humanize(key, context.dimensionLabels));
   const tension = context.tensions[0];
   const contradiction = context.contradictions[0];
+  const opening = spanishOpening(context);
   const byKey: Record<string, string> = {
-    signature: context.primaryProfileDescription,
-    dominant_pattern: sorted[0]
+    signature: opening?.signature ?? context.primaryProfileDescription,
+    dominant_pattern: opening
+      ? opening.dominant
+      : sorted[0]
       ? `Lo que más destaca en tus respuestas es ${joinEs([topLabel])}, con ${Math.round(sorted[0][1])} sobre 100. Es lo primero que se pone en marcha cuando algo te importa, y ayuda a entender por qué reaccionas como reaccionas antes de haberlo pensado.`
       : context.primaryProfileDescription,
     strengths: `Lo que más juega a tu favor es ${joinEs(helpful.slice(0, 2))}. No es algo que tengas que fabricar: aparece en tus respuestas una y otra vez, y es donde te puedes apoyar cuando una relación se complica.`,
@@ -483,7 +504,12 @@ function buildSpanishSections(context: ReportContext): GeneratedReportSection[] 
 
 function buildFallbackSections(context: ReportContext): GeneratedReportSection[] {
   const authored = getFallbackPack(context.assessmentSlug, resolvedLanguage(context.language));
-  if (authored) return buildAuthoredSections(context, authored);
+  if (authored) {
+    const sections = buildAuthoredSections(context, authored);
+    const opening = hasSpanishText(context) ? spanishOpening(context) : null;
+    if (!opening) return sections;
+    return sections.map((x) => (x.key === "signature" ? { ...x, body: opening.signature } : x.key === "dominant_pattern" ? { ...x, body: opening.dominant } : x));
+  }
   if (resolvedLanguage(context.language) === "es") return buildSpanishSections(context);
 
   const entries = Object.entries(context.dimensionScores);

@@ -360,7 +360,7 @@ const es: Messages = {
     afterQ: "¿Qué pasa cuando termino?",
     afterA: "Verás un resultado gratis al instante, con la opción de desbloquear un informe más profundo y personalizado si quieres ir más allá.",
     receiveQ: "¿Cómo recibo el informe?",
-    receiveA: "Se abre en la misma pantalla alrededor de un minuto después de pagar. Desde ahí puedes guardarlo en tu WhatsApp o en PDF.",
+    receiveA: "Se abre en la misma pantalla menos de un minuto después de pagar. Desde ahí puedes guardarlo en tu WhatsApp o en PDF.",
     laterQ: "¿Puedo ver el informe más tarde?",
     laterA: "Sí. Guarda tu enlace privado: abre el informe en cualquier dispositivo durante 90 días. Si además guardas el PDF, lo tienes para siempre.",
     therapyQ: "¿Esto es terapia?",
@@ -444,7 +444,7 @@ const es: Messages = {
     product: (name: string) => `${name} — Informe Personal`,
     pay: (price: string) => `Ir al pago seguro — ${price}`,
     title: "Desbloquea tu informe completo",
-    intro: "Tu informe se abre en esta misma pantalla, uno o dos minutos después de pagar.",
+    intro: "Tu informe se abre en esta misma pantalla, menos de un minuto después de pagar.",
     consent: "Quiero recibir nuevos tests, recomendaciones y novedades por email.",
     consentNote: "Usamos tu email para esta compra. La casilla de arriba solo afecta a emails futuros y puedes darte de baja cuando quieras.",
     withdrawal:
@@ -477,7 +477,7 @@ const es: Messages = {
     failedBody:
       "Tu pago se ha realizado — no se ha perdido nada. Ya estamos en ello y esta página se actualizará sola. Si en unos minutos sigue igual, contacta con soporte y lo solucionamos.",
     pendingTitle: "Tu perfil se está creando.",
-    pendingBody: "Tarda alrededor de un minuto. No cierres esta página: se actualiza sola.",
+    pendingBody: "Tarda menos de un minuto. No cierres esta página: se actualiza sola.",
   },
 };
 
