@@ -20,6 +20,7 @@ const row = "flex items-center justify-between border-b border-[var(--inner-line
 export default async function AdminSettingsPage() {
   const stripeConfigured = !!process.env.STRIPE_SECRET_KEY;
   const stripeWebhookConfigured = !!process.env.STRIPE_WEBHOOK_SECRET;
+  const gmailConfigured = !!process.env.GMAIL_USER && !!process.env.GMAIL_APP_PASSWORD; // takes priority over Resend, see lib/email.ts
   const resendConfigured = !!process.env.RESEND_API_KEY;
   const anthropicConfigured = !!process.env.ANTHROPIC_API_KEY;
   const cronConfigured = !!process.env.CRON_SECRET;
@@ -117,10 +118,10 @@ export default async function AdminSettingsPage() {
           </div>
           <div className={row}>
             <span className="flex items-center text-[var(--inner-ink-soft)]">
-              <StatusDot ok={resendConfigured} />
-              Email (Resend)
+              <StatusDot ok={gmailConfigured || resendConfigured} />
+              Email ({gmailConfigured ? "Gmail" : "Resend"})
             </span>
-            <span className="text-[var(--inner-ink)]">{resendConfigured ? "Configured" : "Not configured (using dev local)"}</span>
+            <span className="text-[var(--inner-ink)]">{gmailConfigured ? `Sending from ${process.env.GMAIL_USER}` : resendConfigured ? "Configured" : "Not configured (using dev local)"}</span>
           </div>
           <div className={row}>
             <span className="flex items-center text-[var(--inner-ink-soft)]">
