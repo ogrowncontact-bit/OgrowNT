@@ -68,3 +68,13 @@ O Neto ligou a @inner.quiz ao Meta Business Suite (portfólio Neto). De 26/12 a 
 - Tudo em `temporada-1/`: por dia, carrossel, enquete, vídeo de mensagens e `plan.json` com legendas. **APROVADO em 25/12 e PROGRAMADO direto nas redes: a rotina NÃO deve repostar.** Instagram: 42 posts (10:30 carrossel, 14:00 mensagens, 17:30 enquete). Pinterest: 28 pins (12:00 mensagens, 20:30 enquete). YouTube: 0 de 14 vídeos de mensagens, por limite diário de envio; falta programar às 14:00.
 - Capítulos animados com voz são feitos no Muse (conversa "Create INNER couple animation video"), arquivos `inner-cNN-...-15s`. Os 14 estão prontos; falta o dono ligar o Google Drive no Muse para trazê-los e programar às 21:00.
 - Refazer imagens: `scripts/season1.py`; legendas e roteiros: `scripts/season1_plan.py`; desenhos: `scripts/cast.py`.
+
+## Atrair público: conferir antes de publicar ou programar (pedido do Neto, 26/12/2026)
+Vale para posts novos. Não mexer sozinho no que já está programado.
+1. Gancho no primeiro segundo e na primeira linha da legenda: uma situação concreta de casal, não uma frase genérica.
+2. Um pedido só por post: comentar A/B/C/D, ou marcar alguém, ou salvar.
+3. Palavras que as pessoas buscam no título e na descrição, principalmente no Pinterest (ex.: "test de pareja", "celos en la pareja").
+4. História em capítulos: dizer o número do capítulo e terminar com o que vem amanhã.
+5. Não repetir o mesmo vídeo ou imagem na mesma rede.
+6. Depois de publicar, responder os comentários novos.
+7. Comparar por formato (vídeo, carrossel, enquete) e fazer mais do que rende. Nada de seguidores comprados, troca de curtidas ou comentários em massa.
